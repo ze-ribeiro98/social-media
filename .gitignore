@@ -2,3 +2,9 @@ node_modules/
 .env
 .DS_Store
 outputs/
+
+# Instagram session cookies (secret)
+data/cookies.txt
+
+# Graphify knowledge graph (generated, contains local machine paths)
+graphify-out/

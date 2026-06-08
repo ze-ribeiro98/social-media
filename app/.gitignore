@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# yt-dlp standalone binary (large, platform-specific — download per machine)
+/bin/yt-dlp

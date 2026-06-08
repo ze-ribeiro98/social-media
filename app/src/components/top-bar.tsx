@@ -4,10 +4,11 @@ import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 const pageTitles: Record<string, string> = {
-  "/videos": "Videos",
-  "/run": "Run Pipeline",
-  "/creators": "Creators",
-  "/configs": "Configs",
+  "/": "Como Funciona",
+  "/videos": "Vídeos",
+  "/recolher": "Recolher Vídeos",
+  "/sintese": "Síntese",
+  "/configuracoes": "Configurações",
 };
 
 export function TopBar() {

@@ -17,6 +17,7 @@ export async function POST(request: Request) {
     creatorsCategory: body.creatorsCategory,
     analysisInstruction: body.analysisInstruction,
     newConceptsInstruction: body.newConceptsInstruction,
+    structuredAnalysis: body.structuredAnalysis === true,
   };
   configs.push(newConfig);
   writeConfigs(configs);

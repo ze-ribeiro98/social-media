@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { v4 as uuid } from "uuid";
 import { readCreators, writeCreators } from "@/lib/csv";
-import { scrapeCreatorStats } from "@/lib/apify";
+import { scrapeCreatorStatsYtdlp } from "@/lib/ytdlp-stats";
 import type { Creator } from "@/lib/types";
 
 export async function GET(request: Request) {
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
 
   // Try to scrape stats (non-blocking for the response)
   try {
-    const stats = await scrapeCreatorStats(body.username);
+    const stats = await scrapeCreatorStatsYtdlp(body.username);
     const updated = readCreators();
     const idx = updated.findIndex((c) => c.id === newCreator.id);
     if (idx !== -1) {

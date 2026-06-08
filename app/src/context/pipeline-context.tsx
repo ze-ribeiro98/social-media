@@ -1,12 +1,20 @@
 "use client";
 
 import { createContext, useContext, useState, useRef, useCallback } from "react";
-import type { PipelineProgress } from "@/lib/types";
+import type { DiscoveryMethod, PipelineProgress } from "@/lib/types";
 
 interface PipelineContextValue {
   running: boolean;
   progress: PipelineProgress | null;
-  runPipeline: (params: { configName: string; maxVideos: number; topK: number; nDays: number }) => void;
+  runPipeline: (params: {
+    configName: string;
+    maxVideos: number;
+    topK: number;
+    nDays: number;
+    geminiDelayMs?: number;
+    videoConcurrency?: number;
+    discoveryMethod?: DiscoveryMethod;
+  }) => void;
 }
 
 const PipelineContext = createContext<PipelineContextValue | null>(null);
@@ -16,7 +24,15 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgress] = useState<PipelineProgress | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const runPipeline = useCallback(async (params: { configName: string; maxVideos: number; topK: number; nDays: number }) => {
+  const runPipeline = useCallback(async (params: {
+    configName: string;
+    maxVideos: number;
+    topK: number;
+    nDays: number;
+    geminiDelayMs?: number;
+    videoConcurrency?: number;
+    discoveryMethod?: DiscoveryMethod;
+  }) => {
     if (running) return;
     setRunning(true);
     setProgress(null);

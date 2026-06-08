@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCreators, writeCreators } from "@/lib/csv";
-import { scrapeCreatorStats } from "@/lib/apify";
+import { scrapeCreatorStatsYtdlp } from "@/lib/ytdlp-stats";
 
 export const maxDuration = 300;
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
             encoder.encode(`data: ${JSON.stringify({ type: "progress", username: creator.username, status: "scraping" })}\n\n`)
           );
 
-          const stats = await scrapeCreatorStats(creator.username);
+          const stats = await scrapeCreatorStatsYtdlp(creator.username);
           const current = readCreators();
           const idx = current.findIndex((c) => c.id === creator.id);
           if (idx !== -1) {
