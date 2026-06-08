@@ -17,6 +17,8 @@ import {
   ExternalLink,
   Map,
   Wand2,
+  Video,
+  GitBranch,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,7 +33,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { MarkdownContent } from "@/components/markdown-content";
-import type { Category, ProductionBrief } from "@/lib/types";
+import type { Category, ProductionBrief, ProductionRefinement } from "@/lib/types";
+
+type BriefWithRefinements = ProductionBrief & { refinements: ProductionRefinement[] };
 
 type CategoryWithCount = Category & { creatorsCount: number };
 
@@ -190,7 +194,11 @@ function ContextRow({ field }: { field: ContextField }) {
 export default function ProducaoPage() {
   const [scripts, setScripts] = useState<Script[]>([]);
   const [categories, setCategories] = useState<CategoryWithCount[]>([]);
-  const [briefs, setBriefs] = useState<ProductionBrief[]>([]);
+  const [briefs, setBriefs] = useState<BriefWithRefinements[]>([]);
+  const [briefVersions, setBriefVersions] = useState<Record<string, number>>({});
+  const [briefRefineInput, setBriefRefineInput] = useState<Record<string, string>>({});
+  const [briefRefining, setBriefRefining] = useState<Record<string, boolean>>({});
+  const [briefRefineError, setBriefRefineError] = useState<Record<string, string>>({});
   const [readiness, setReadiness] = useState<Readiness | null>(null);
   const [contextFields, setContextFields] = useState<ContextField[]>([]);
   const [loading, setLoading] = useState(true);
@@ -352,6 +360,63 @@ export default function ProducaoPage() {
   async function handleDelete(id: string) {
     await fetch(`/api/production?id=${id}`, { method: "DELETE" });
     setBriefs((prev) => prev.filter((b) => b.id !== id));
+  }
+
+  async function handleToggleReady(id: string) {
+    const res = await fetch("/api/production", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setBriefs((prev) => prev.map((b) => b.id === id ? { ...b, readyForVideo: data.readyForVideo } : b));
+    }
+  }
+
+  async function handleHistoryRefine(brief: BriefWithRefinements) {
+    const input = briefRefineInput[brief.id]?.trim();
+    if (!input) return;
+    const versionIdx = briefVersions[brief.id] ?? -1;
+    const source = versionIdx >= 0 ? brief.refinements.find((r) => r.version === versionIdx + 1) ?? brief : brief;
+    setBriefRefining((p) => ({ ...p, [brief.id]: true }));
+    setBriefRefineError((p) => ({ ...p, [brief.id]: "" }));
+    try {
+      const res = await fetch("/api/production/refine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          briefId: brief.id,
+          scriptReescrito: source.scriptReescrito,
+          filmingGuide: source.filmingGuide,
+          editingSpec: source.editingSpec,
+          instructions: input,
+          scriptTitle: brief.scriptTitle,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setBriefRefineError((p) => ({ ...p, [brief.id]: data.error || "Erro" })); return; }
+      setBriefs((prev) => prev.map((b) => {
+        if (b.id !== brief.id) return b;
+        const newRef: ProductionRefinement = {
+          id: data.refinementId,
+          briefId: brief.id,
+          version: data.version,
+          timestamp: new Date().toISOString(),
+          userPrompt: input,
+          scriptReescrito: data.scriptReescrito,
+          filmingGuide: data.filmingGuide,
+          editingSpec: data.editingSpec,
+        };
+        return { ...b, refinements: [...b.refinements, newRef] };
+      }));
+      setBriefVersions((p) => ({ ...p, [brief.id]: (brief.refinements.length) }));
+      setBriefRefineInput((p) => ({ ...p, [brief.id]: "" }));
+    } catch (e) {
+      setBriefRefineError((p) => ({ ...p, [brief.id]: e instanceof Error ? e.message : "Erro" }));
+    } finally {
+      setBriefRefining((p) => ({ ...p, [brief.id]: false }));
+    }
   }
 
   async function handleRefine() {
@@ -850,7 +915,7 @@ export default function ProducaoPage() {
 
           {/* SECÇÃO 0 — Script Reescrito */}
           {result.scriptReescrito && (
-            <div className="rounded-2xl border border-indigo-500/25 bg-indigo-950/20 overflow-hidden">
+            <div className="rounded-2xl border border-indigo-500/25 bg-indigo-950/20">
               <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-500/10">
                 <span className="text-xs font-semibold uppercase tracking-wide text-indigo-300">Secção 0 — Script Reescrito</span>
                 <CopyButton text={result.scriptReescrito} label="Copiar Script" />
@@ -859,7 +924,7 @@ export default function ProducaoPage() {
             </div>
           )}
 
-          <div className="rounded-2xl border border-amber-500/20 bg-amber-950/20 overflow-hidden">
+          <div className="rounded-2xl border border-amber-500/20 bg-amber-950/20">
             <div className="flex items-center justify-between px-4 py-3 border-b border-amber-500/10">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-amber-300">Secção A — Filming Guide</span>
@@ -869,7 +934,7 @@ export default function ProducaoPage() {
             </div>
             <div className="p-4"><MarkdownContent content={result.filmingGuide} variant="concepts" /></div>
           </div>
-          <div className="rounded-2xl border border-zinc-600/30 bg-zinc-900/50 overflow-hidden">
+          <div className="rounded-2xl border border-zinc-600/30 bg-zinc-900/50">
             <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-600/20">
               <span className="text-xs font-semibold uppercase tracking-wide text-zinc-300">Secção B — Editing Spec</span>
               <CopyButton text={result.editingSpec} label="Copiar B" />
@@ -919,21 +984,50 @@ export default function ProducaoPage() {
           {briefs.map((brief) => {
             const isExp = expanded.has(brief.id);
             const cats = (() => { try { return JSON.parse(brief.categoriesUsed) as string[]; } catch { return [brief.categoriesUsed]; } })();
+            const sortedRefs = [...brief.refinements].sort((a, b) => a.version - b.version);
+            const activeVerIdx = briefVersions[brief.id] ?? -1; // -1 = original
+            const activeSource: { scriptReescrito: string; filmingGuide: string; editingSpec: string; userPrompt?: string } =
+              activeVerIdx >= 0
+                ? (sortedRefs[activeVerIdx] ?? brief)
+                : brief;
+
             return (
-              <Card key={brief.id} className="group">
+              <Card key={brief.id} className={`group ${brief.readyForVideo ? "ring-1 ring-purple-500/30" : ""}`}>
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{brief.scriptTitle}</p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-medium truncate">{brief.scriptTitle}</p>
+                        {brief.readyForVideo && (
+                          <Badge className="text-[9px] bg-purple-500/20 text-purple-300 border-purple-500/30 shrink-0">
+                            Pronto para Vídeo
+                          </Badge>
+                        )}
+                      </div>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {cats.map((c) => <Badge key={c} variant="secondary" className="text-[10px]">{c}</Badge>)}
                         <Badge variant="outline" className="text-[10px]">{brief.targetDuration}</Badge>
                         <Badge variant="outline" className="text-[10px]">{brief.platform}</Badge>
                         <Badge variant="outline" className="text-[10px]">{brief.videosUsed} vídeos</Badge>
                         <span className="text-[10px] text-muted-foreground self-center">{new Date(brief.dateGenerated).toLocaleDateString("pt-PT")}</span>
+                        {sortedRefs.length > 0 && (
+                          <Badge variant="outline" className="text-[10px] gap-1">
+                            <GitBranch className="h-2.5 w-2.5" />{sortedRefs.length} versão{sortedRefs.length > 1 ? "ões" : ""}
+                          </Badge>
+                        )}
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <Button
+                        size="sm"
+                        variant={brief.readyForVideo ? "default" : "outline"}
+                        className={`h-7 px-2 text-[10px] gap-1 transition-all ${brief.readyForVideo ? "bg-purple-600 hover:bg-purple-500 text-white" : "opacity-0 group-hover:opacity-100"}`}
+                        onClick={() => handleToggleReady(brief.id)}
+                        title={brief.readyForVideo ? "Remover do Editor" : "Marcar como Pronto para Vídeo"}
+                      >
+                        <Video className="h-3 w-3" />
+                        {brief.readyForVideo ? "No Editor" : "→ Editor"}
+                      </Button>
                       <Button size="sm" variant="ghost" className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-400 transition-opacity" onClick={() => handleDelete(brief.id)}>
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -944,29 +1038,85 @@ export default function ProducaoPage() {
                   </div>
                 </CardHeader>
                 {isExp && (
-                  <CardContent className="pt-0 border-t border-white/[0.06] mt-2 space-y-4">
-                    {brief.scriptReescrito && (
-                      <div className="rounded-xl border border-indigo-500/25 bg-indigo-950/20 p-4 mt-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-300">Secção 0 — Script Reescrito</span>
-                          <CopyButton text={brief.scriptReescrito} label="Copiar Script" />
-                        </div>
-                        <MarkdownContent content={brief.scriptReescrito} variant="concepts" />
+                  <CardContent className="pt-0 border-t border-white/[0.06] mt-2 space-y-4 overflow-visible">
+                    {/* Version tabs */}
+                    {sortedRefs.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-3">
+                        <button
+                          onClick={() => setBriefVersions((p) => ({ ...p, [brief.id]: -1 }))}
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${activeVerIdx === -1 ? "bg-white/10 text-white" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
+                        >
+                          v0 original
+                        </button>
+                        {sortedRefs.map((ref, i) => (
+                          <button
+                            key={ref.id}
+                            onClick={() => setBriefVersions((p) => ({ ...p, [brief.id]: i }))}
+                            className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors max-w-[160px] truncate ${activeVerIdx === i ? "bg-purple-500/20 text-purple-300" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
+                            title={ref.userPrompt}
+                          >
+                            v{ref.version} &ldquo;{ref.userPrompt.slice(0, 20)}&rdquo;
+                          </button>
+                        ))}
                       </div>
                     )}
-                    <div className="rounded-xl border border-amber-500/20 bg-amber-950/20 p-4">
-                      <div className="flex items-center justify-between mb-3">
+                    {/* Prompt used for this version */}
+                    {activeVerIdx >= 0 && sortedRefs[activeVerIdx]?.userPrompt && (
+                      <div className="rounded-lg bg-white/[0.03] border border-white/[0.06] px-3 py-2">
+                        <p className="text-[10px] text-muted-foreground/60 uppercase tracking-wider mb-1">Prompt usado nesta versão</p>
+                        <p className="text-xs text-muted-foreground italic">&ldquo;{sortedRefs[activeVerIdx].userPrompt}&rdquo;</p>
+                      </div>
+                    )}
+                    {/* Content sections */}
+                    {activeSource.scriptReescrito && (
+                      <div className="rounded-xl border border-indigo-500/25 bg-indigo-950/20 mt-4">
+                        <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-500/10">
+                          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-300">Secção 0 — Script Reescrito</span>
+                          <CopyButton text={activeSource.scriptReescrito} label="Copiar Script" />
+                        </div>
+                        <div className="p-4">
+                          <MarkdownContent content={activeSource.scriptReescrito} variant="concepts" />
+                        </div>
+                      </div>
+                    )}
+                    <div className="rounded-xl border border-amber-500/20 bg-amber-950/20">
+                      <div className="flex items-center justify-between px-4 py-3 border-b border-amber-500/10">
                         <span className="text-xs font-semibold uppercase tracking-wide text-amber-300">Secção A — Filming Guide</span>
-                        <CopyButton text={brief.filmingGuide} label="Copiar A" />
+                        <CopyButton text={activeSource.filmingGuide} label="Copiar A" />
                       </div>
-                      <MarkdownContent content={brief.filmingGuide} variant="concepts" />
+                      <div className="p-4">
+                        <MarkdownContent content={activeSource.filmingGuide} variant="concepts" />
+                      </div>
                     </div>
-                    <div className="rounded-xl border border-zinc-600/30 bg-zinc-900/50 p-4">
-                      <div className="flex items-center justify-between mb-3">
+                    <div className="rounded-xl border border-zinc-600/30 bg-zinc-900/50">
+                      <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-600/20">
                         <span className="text-xs font-semibold uppercase tracking-wide text-zinc-300">Secção B — Editing Spec</span>
-                        <CopyButton text={brief.editingSpec} label="Copiar B" />
+                        <CopyButton text={activeSource.editingSpec} label="Copiar B" />
                       </div>
-                      <pre className="text-xs text-zinc-200 whitespace-pre-wrap font-mono leading-relaxed">{brief.editingSpec}</pre>
+                      <div className="p-4">
+                        <pre className="text-xs text-zinc-200 whitespace-pre-wrap font-mono leading-relaxed">{activeSource.editingSpec}</pre>
+                      </div>
+                    </div>
+                    {/* History refine */}
+                    <div className="rounded-xl border border-white/[0.06] p-4 space-y-3">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Refinar esta versão</p>
+                      <Textarea
+                        value={briefRefineInput[brief.id] ?? ""}
+                        onChange={(e) => setBriefRefineInput((p) => ({ ...p, [brief.id]: e.target.value }))}
+                        placeholder={`Ex: "Torna o hook mais agressivo", "Reduz para máximo 4 clips"...`}
+                        className="text-sm resize-none h-16 bg-white/[0.03] border-white/[0.06]"
+                      />
+                      {briefRefineError[brief.id] && (
+                        <p className="text-xs text-red-400">{briefRefineError[brief.id]}</p>
+                      )}
+                      <Button
+                        size="sm"
+                        className="gap-1.5"
+                        disabled={briefRefining[brief.id] || !briefRefineInput[brief.id]?.trim()}
+                        onClick={() => handleHistoryRefine(brief)}
+                      >
+                        {briefRefining[brief.id] ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> A refinar…</> : <><Wand2 className="h-3.5 w-3.5" /> Refinar Brief</>}
+                      </Button>
                     </div>
                   </CardContent>
                 )}

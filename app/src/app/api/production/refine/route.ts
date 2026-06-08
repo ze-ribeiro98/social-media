@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { v4 as uuid } from "uuid";
+import { readRefinements, appendRefinement } from "@/lib/csv";
 
 export const maxDuration = 300;
 
@@ -8,6 +10,7 @@ const ANTI_SLOP_BRIEF = `PADRÕES PROIBIDOS: "Isso não é X, isso é Y", transi
 export async function POST(request: Request) {
   try {
     const body: {
+      briefId?: string;
       scriptReescrito: string;
       filmingGuide: string;
       editingSpec: string;
@@ -57,13 +60,37 @@ ${ANTI_SLOP_BRIEF}`;
     const sectionAIndex = fullText.search(/SECÇÃO A\s*[—–-]/i);
     const sectionBIndex = fullText.search(/SECÇÃO B\s*[—–-]/i);
 
+    const newScript = sectionAIndex === -1 ? "" : fullText.slice(0, sectionAIndex).trim();
+    const newFilming =
+      sectionAIndex === -1
+        ? fullText.trim()
+        : fullText.slice(sectionAIndex, sectionBIndex === -1 ? undefined : sectionBIndex).trim();
+    const newEditing = sectionBIndex === -1 ? "" : fullText.slice(sectionBIndex).trim();
+
+    // Persist refinement if briefId provided
+    let version = 1;
+    let refinementId: string | undefined;
+    if (body.briefId) {
+      const existing = readRefinements(body.briefId);
+      version = existing.length + 1;
+      refinementId = uuid();
+      appendRefinement({
+        id: refinementId,
+        briefId: body.briefId,
+        version,
+        timestamp: new Date().toISOString(),
+        userPrompt: body.instructions,
+        scriptReescrito: newScript,
+        filmingGuide: newFilming,
+        editingSpec: newEditing,
+      });
+    }
+
     return NextResponse.json({
-      scriptReescrito: sectionAIndex === -1 ? "" : fullText.slice(0, sectionAIndex).trim(),
-      filmingGuide:
-        sectionAIndex === -1
-          ? fullText.trim()
-          : fullText.slice(sectionAIndex, sectionBIndex === -1 ? undefined : sectionBIndex).trim(),
-      editingSpec: sectionBIndex === -1 ? "" : fullText.slice(sectionBIndex).trim(),
+      scriptReescrito: newScript,
+      filmingGuide: newFilming,
+      editingSpec: newEditing,
+      ...(refinementId && { refinementId, version }),
     });
   } catch (err) {
     console.error("[/api/production/refine] Error:", err);

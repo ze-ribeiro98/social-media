@@ -9,6 +9,8 @@ import {
   appendProductionBrief,
   readProductionBriefs,
   deleteProductionBrief,
+  toggleBriefReadyForVideo,
+  readRefinements,
 } from "@/lib/csv";
 import { generateProductionBrief, generateProductionBriefFromScratch } from "@/lib/claude";
 import { readProductionTemplate } from "@/lib/production-template";
@@ -68,7 +70,14 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const list = searchParams.get("list");
 
-  if (list === "briefs") return NextResponse.json(readProductionBriefs());
+  if (list === "briefs") {
+    const briefs = readProductionBriefs();
+    const withRefinements = briefs.map((b) => ({
+      ...b,
+      refinements: readRefinements(b.id),
+    }));
+    return NextResponse.json(withRefinements);
+  }
 
   if (list === "context") {
     const brand = readBrandProfile();
@@ -403,7 +412,15 @@ export async function POST(request: Request) {
   return NextResponse.json({ id: brief.id, scriptReescrito, filmingGuide, editingSpec, videosUsed });
 }
 
-/** GET /api/production?briefs=1 — list saved briefs */
+/** PATCH /api/production — toggle readyForVideo */
+export async function PATCH(request: Request) {
+  const { id } = await request.json();
+  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
+  const newValue = toggleBriefReadyForVideo(id);
+  if (newValue === null) return NextResponse.json({ error: "Brief not found" }, { status: 404 });
+  return NextResponse.json({ readyForVideo: newValue });
+}
+
 export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");

@@ -36,6 +36,18 @@ export interface ProductionBrief {
   scriptReescrito: string;
   filmingGuide: string;
   editingSpec: string;
+  readyForVideo?: boolean;
+}
+
+export interface ProductionRefinement {
+  id: string;
+  briefId: string;
+  version: number;
+  timestamp: string;
+  userPrompt: string;
+  scriptReescrito: string;
+  filmingGuide: string;
+  editingSpec: string;
 }
 
 export interface Synthesis {

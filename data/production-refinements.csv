@@ -1,0 +1,1241 @@
+id,briefId,version,timestamp,userPrompt,scriptReescrito,filmingGuide,editingSpec
+c6af1a89-aa6b-4617-a999-0a0dc6cfe9d8,a375b25a-a099-48c8-aa73-af4ac4c9fc04,1,2026-06-08T09:28:53.216Z,"O script em si parece-me bastante bem. No entanto, eu acho que pode fazer muito trabalho no que diz respeito à forma como o vídeo será editado, no que diz respeito aos cortes, às transições, às captions apareceram ao ecrã, aos efeitos de são, aos efeitos sonoros e a tudo mais. Para além disso, considero que, como sou apenas eu a fazer os vídeos, a filmar os vídeos e tudo mais, há que algum trabalho que pode ser feito a nível de simplificar pouco o processo de filmagem. Quero dizer que a quantidade de vídeos se calhar pode ser reduzida. Posso fazer uso mais inteligente do mesmo setup para o vídeo de fazer já várias secções, tudo isto, todos estes truques têm de ser usados para me ajudar, porque lá está, nunca fiz isto e quero reduzir aqui a complexidade pouco, nem que tenha que fazer menos corte e tudo no vídeo. No entanto, eu acho que com uma edição inteligente, mesmo com menos vídeos e menos material bruto, consigo fazer na mesma vídeo muito interessante. Portanto, quero trabalho nestas duas frentes, do que diz respeito a reduzir a complexidade e melhorar a facilidade de filmar os vídeos, fazendo com que sejam shots menos intensos a nível de recursos, menos outfits, diferentes., etc, e se calhar otimizar o processo de filmagem com menos setups diferentes, quero que faças este levantamento de efeitos sonores, de captions, de efeitos, de animações aparecendo no ecrá, etc., com base em todos os vídeos que tu tens à tua mercê analisadas. Eu fiz uma análise novamente a todos os vídeos e no que diz respeito à análise visual, os vídeos agora têm muito mais informação que tu deves ter em conta para repensar a estrutura de captions da parte visual, mesmo de efeitos sonoros dos vídeos, com efeitos vou dizer, usados de forma inteligente é muito importante porque dão uma dimensão completamente diferente ao vídeo, sem sons, sem efeitos e música por trás. Portanto, quero que tu revejas todos os vídeos no que diz respeito à análise visual e tenhas isso em conta para repensar a estratégia de edição dos vídeos. Eu quero que tu uses predominantemente vídeos desta conta como tua maior fonte de inspiração para a parte da edição do vídeo: @nudeproject e @ddennishan","# PRODUCTION BRIEF — DOORS V1
+## Script: ""Já Pagaste"" — Versão 2
+
+---
+
+# SECÇÃO 0 — SCRIPT REESCRITO
+
+## PASSO 1 — PADRÕES EXTRAÍDOS
+
+**1. Hook com contraste visual imediato (@nudeproject, @ddennishan)**
+Primeiro frame mostra o problema — não descreve. Estado antes é reconhecível à primeira vista sem contexto adicional.
+
+**2. Captions como camada de informação paralela (@nudeproject, @ddennishan)**
+Texto on-screen não repete o que se diz — acrescenta dados, números, ou contradições. As duas camadas (áudio + texto) trabalham em simultâneo com informação diferente.
+
+**3. Ritmo de corte ditado pelo stress emocional, não pelo relógio (@ddennishan)**
+Frases curtas têm cortes curtos. O momento de peso — o número, a assinatura — tem pausa visual. Nunca cortar durante uma pausa intencional.
+
+**4. Efeitos sonoros como pontuação (@nudeproject, @ddennishan)**
+Um som específico marca o momento de viragem — não música genérica. O whoosh, o ding, o silêncio abrupto têm função narrativa, não decorativa.
+
+**5. CTA que parece conversa, não anúncio (@nudeproject, @ddennishan)**
+A última frase soa como se o criador estivesse a falar com uma pessoa — não a um feed. Tom idêntico ao resto do vídeo.
+
+---
+
+## PASSO 2 — SCRIPT
+
+---
+
+###","SECÇÃO A — SCRIPT (leitura em voz alta)
+
+---
+
+**[00:00–00:03] HOOK**
+
+Pagas quarenta mil euros.
+E não sabes nada sobre quem contrataste.
+
+---
+
+**[00:03–00:10] BLOCO 1 — A REALIDADE DO ORÇAMENTO**
+
+Pedes orçamento a três empreiteiros.
+Dois ficam em silêncio.
+O terceiro manda uma mensagem.
+Quarenta mil euros. Sem mais nada.
+Sem discriminar. Sem detalhe.
+Só o número.
+
+---
+
+**[00:10–00:22] BLOCO 2 — O QUE FAZES A SEGUIR**
+
+E tu ficas ali.
+Sem saber se é caro.
+Sem saber o que está incluído.
+Vês uns trabalhos no Instagram.
+Falas com um primo de um amigo.
+Cruzas os dedos.
+E assinas.
+
+---
+
+**[00:22–00:35] BLOCO 3 — O QUE ACONTECE DEPOIS**
+
+[PLACEHOLDER: descreve um momento real de obra a atrasar ou coordenação a falhar]
+
+Da noite para o dia tornaste-te especialista de obra.
+A coordenar toda a gente.
+Para não atrasar meses o que prometeram no início.
+
+---
+
+**[00:35–00:45] BLOCO 4 — O DADO**
+
+Só no meu círculo conheço dois casos assim.
+E olha — quase três mil milhões por ano.
+É quanto se gasta em remodelações em Portugal.
+Sem garantia nenhuma.
+Sem ninguém do teu lado.
+
+---
+
+**[00:45–00:55] BLOCO 5 — O QUE ESTOU A CONSTRUIR**
+
+Estou a construir uma plataforma para mudar isto.
+Chama-se DOORS.
+Profissionais verificados com historial real.
+Propostas comparáveis — sem guerra de preços.
+O dinheiro só avança quando o trabalho avança.
+
+---
+
+**[00:55–01:03] CTA**
+
+Dez empresas já estão dentro.
+Estamos perto do lançamento.
+Se isto te diz alguma coisa —
+comenta LISTA.
+
+---
+
+---
+
+# SECÇÃO A — FILMING GUIDE
+
+> **Princípio de filmagem desta versão:** O vídeo inteiro filma-se em dois setups fixos. Setup 1 — mesa/secretária em casa. Setup 2 — José de frente à câmara, plano médio, mesmo sítio para todos os blocos de fala. Sem deslocação a obra. Sem outfit diferente. O Bloco 3 resolve-se com B-roll de arquivo ou stock footage de obra — não exige presença no local.
+
+---
+
+## SETUP 1 — MESA (filmar tudo de uma vez, nesta ordem)
+
+**Localização:** Mesa ou secretária em casa. Superfície de madeira ou neutra. Luz natural pela esquerda se possível — ou ring light a 45°.
+
+**O que filmar aqui:**
+
+---
+
+**CENA 1 — hook_assinatura_01.mp4**
+Câmara apontada para baixo em ângulo de 45°, fixa no tripé.
+Enquadramento: close-up da mão a assinar folhas A4. Sem rosto visível.
+Mão assina devagar. Deliberada. Não há urgência.
+4 takes — 2 com foco na caneta a mover, 2 com foco na assinatura a ficar completa.
+
+**CENA 2 — hook_assinatura_02.mp4**
+Mesmo setup exato. Câmara não se mexe.
+Variante: caneta a pousar sobre as folhas depois de assinar.
+2 takes.
+
+**CENA 3 — hook_telemovel_01.mp4**
+Câmara aponta para baixo, top-down. Telemóvel pousado na mesa.
+Ecrã mostra WhatsApp com mensagem: **""Valor total: €40.000""** — sem mais texto. Bolha de mensagem recebida. Fonte grande.
+Mão entra em campo e para. Não faz nada. Só fica.
+3 takes.
+
+**CENA 4 — bloco1_whatsapp_broll.mp4**
+Mesmo setup top-down. Câmara não mexe.
+Ecrã mostra conversa com 3 contactos: dois com vistos azuis sem resposta, um com a mensagem €40.000.
+Dedo faz scroll lento para baixo. Para no número.
+2 takes.
+
+**Props para o Setup 1:**
+- 3 folhas A4 com texto de aspecto contratual — pode ser qualquer documento impresso
+- Caneta preta simples
+- Telemóvel com WhatsApp configurado: uma conversa com o número €40.000 em campo, outra com 3 contactos configurados como descrito
+
+---
+
+## SETUP 2 — JOSÉ DE FRENTE À CÂMARA (filmar tudo de uma vez, nesta ordem)
+
+**Localização:** Mesmo sítio que o Setup 1, ou parede limpa em casa. O enquadramento é plano médio — José da cintura para cima. Câmara ao nível dos olhos, fixa no tripé. Luz consistente — não mudar entre blocos.
+
+**Nota de produção:** Todos os blocos de fala filmam-se aqui, no mesmo outfit, no mesmo dia. A câmara não mexe entre blocos. O que muda entre blocos é o enquadramento — Bloco 4 e CTA têm ligeiro zoom in feito em edição, não na filmagem. Não é necessário reposicionar.
+
+---
+
+**CENA 5 — bloco1_jose_frente.mp4**
+
+O que dizer (palavra a palavra):
+> *""Pedes orçamento a três empreiteiros. Dois ficam em silêncio. O terceiro manda uma mensagem. Quarenta mil euros. Sem mais nada. Sem discriminar. Só o número.""*
+
+Expressão e tom: Sério. Resignado. Não há raiva — é um facto. Pausa de 0.5s antes de ""Sem discriminar.""
+
+Takes: 5 — 3 completos, 1 só da segunda metade a partir de ""Quarenta mil euros"", 1 reação: José a olhar para o lado sem falar, 2 segundos.
+
+---
+
+**CENA 6 — bloco2_jose_frente.mp4**
+
+O que dizer (palavra a palavra):
+> *""E tu ficas ali. Sem saber se é caro. Sem saber o que está incluído. Vês uns trabalhos no Instagram. Falas com um primo de um amigo. Cruzas os dedos. E assinas.""*
+
+Expressão e tom: Confessional. Como se estivesse a descrever o espectador — não a julgar, a reconhecer. Na frase ""cruzas os dedos"" — pausa de 0.8s. Deixa respirar.
+
+Takes: 4 — 3 completos, 1 só da última frase ""Cruzas os dedos. E assinas."" mais devagar.
+
+---
+
+**CENA 7 — bloco2_instagram_broll.mp4**
+
+Não precisa de José. Câmara aponta para telemóvel na mão — plano médio de baixo, fundo desfocado.
+Ecrã: scroll em feed de Instagram com obras de remodelação.
+Movimento lento. Não acelerado.
+2 takes.
+
+**CENA 8 — bloco2_chamada_broll.mp4**
+
+Câmara top-down ou lateral. Telemóvel com ecrã de chamada em curso visível.
+2 takes.
+
+---
+
+**CENA 9 — bloco3_jose_parado.mp4**
+
+O que dizer (palavra a palavra):
+> *[PLACEHOLDER: momento real de obra a atrasar ou coordenação a falhar]*
+> *""Da noite para o dia tornaste-te especialista de obra. A coordenar toda a gente. Para não atrasar meses o que prometeram no início.""*
+
+Expressão e tom: Este é o bloco de maior tensão. Ritmo mais rápido. Frustração contida — não gritada. ""Da noite para o dia"" com ênfase na palavra ""noite"".
+
+Takes: 5 — 3 completos, 1 só do placeholder em versão mais pessoal, 1 só de ""Da noite para o dia tornaste-te especialista de obra.""
+
+**Nota:** O bloco 3 não exige filmagem em obra. O B-roll de andaimes e calendário resolve-se com stock footage ou arquivos. Se existir footage real de uma obra, usar — mas não é bloqueante para a produção.
+
+---
+
+**CENA 10 — bloco4_jose_dado.mp4**
+
+O que dizer (palavra a palavra):
+> *""Só no meu círculo conheço dois casos assim. E olha — quase três mil milhões por ano. É quanto se gasta em remodelações em Portugal. Sem garantia nenhuma. Sem ninguém do teu lado.""*
+
+Expressão e tom: Calmo. O número é dito com pausa antes e depois. ""E olha —"" pausa de 1s ""— quase três mil milhões."" Não é um grito. É um facto dito a um amigo.
+
+Takes: 4 — 3 completos, 1 só do número isolado para edição.
+
+---
+
+**CENA 11 — bloco5_jose_doors.mp4**
+
+O que dizer (palavra a palavra):
+> *""Estou a construir uma plataforma para mudar isto. Chama-se DOORS. Profissionais verificados com historial real. Propostas comparáveis — sem guerra de preços. O dinheiro só avança quando o trabalho avança.""*
+
+Expressão e tom: Mais directo. Mais confiante. ""Chama-se DOORS"" dito com pausa de 0.5s antes e depois.
+
+Takes: 4 — 3 completos, 1 só das três linhas finais.
+
+---
+
+**CENA 12 — cta_jose_camera.mp4**
+
+O que dizer (palavra a palavra):
+> *""Dez empresas já estão dentro. Estamos perto do lançamento. Se isto te diz alguma coisa — comenta LISTA.""*
+
+Expressão e tom: A frase mais curta do vídeo. Dita com confiança, sem urgência artificial. Contacto visual directo com a câmara durante toda a frase. ""Se isto te diz alguma coisa"" — pausa de 0.5s — ""comenta LISTA.""
+
+Takes: 5 — 3 completos, 2 só da última linha.
+
+---
+
+## SHOOTING LIST CONSOLIDADA
+
+| Ficheiro | Setup | Enquadramento | Takes | Notas |
+|---|---|---|---|---|
+| hook_assinatura_01.mp4 | Mesa | Close-up 45° | 4 | Mão a assinar, sem rosto |
+| hook_assinatura_02.mp4 | Mesa | Close-up 45° | 2 | Caneta a pousar |
+| hook_telemovel_01.mp4 | Mesa | Top-down | 3 | Ecrã WhatsApp €40.000 |
+| bloco1_whatsapp_broll.mp4 | Mesa | Top-down | 2 | 3 contactos, 2 sem resposta |
+| bloco1_jose_frente.mp4 | Câmara | Plano médio | 5 | Fala completa Bloco 1 |
+| bloco2_jose_frente.mp4 | Câmara | Plano médio | 4 | Fala completa Bloco 2 |
+| bloco2_instagram_broll.mp4 | Câmara | Médio/desfocado | 2 | Scroll Instagram |
+| bloco2_chamada_broll.mp4 | Câmara | Top-down ou lateral | 2 | Ecrã chamada em curso |
+| bloco3_jose_parado.mp4 | Câmara | Plano médio | 5 | Fala Bloco 3 — sem obra |
+| bloco4_jose_dado.mp4 | Câmara | Plano médio | 4 | Fala com dado |
+| bloco5_jose_doors.mp4 | Câmara | Plano médio | 4 | Fala DOORS |
+| cta_jose_camera.mp4 | Câmara | Plano médio | 5 | CTA |
+
+**B-roll de obra (Bloco 3) — resolver com stock footage:**
+- broll_andaimes.mp4 — andaimes ou materiais espalhados
+- broll_obra_parada.mp4 — espaço de obra sem ninguém
+- broll_calendario.mp4 — calendário físico, close-up
+
+**Props totais:**
+- 3 folhas A4 com aspecto contratual
+- Caneta preta simples
+- Telemóvel com WhatsApp: conversa €40.000 configurada
+- Telemóvel com WhatsApp: conversa com 3 contactos (2 sem resposta, 1 com €40.000)
+
+---
+
+#","SECÇÃO B — EDITING SPEC
+
+> **Referências visuais primárias para edição:** @nudeproject e @ddennishan. O estilo de edição destes criadores define o ritmo de corte, o tipo de captions, a relação entre texto e imagem, e o uso de efeitos sonoros. Não são decoração — são estrutura.
+
+---
+
+## PRINCÍPIOS DE EDIÇÃO DESTA VERSÃO
+
+**Captions como camada paralela, não repetição**
+O texto on-screen não repete o que José diz. Acrescenta o número, a contradição, ou o dado que reforça — como nos vídeos @nudeproject onde o caption responde ao áudio, não o duplica.
+
+**Efeitos sonoros com função narrativa**
+Cada efeito sonoro marca uma viragem. O silêncio abrupto antes do número. O som de notificação quando o €40.000 aparece. O whoosh seco antes do nome DOORS. Sem efeitos decorativos.
+
+**Ritmo de corte por intensidade emocional**
+Bloco 1 e 2 — cortes a cada 1.5–2s. Bloco 3 — cortes mais rápidos, 1–1.5s. Bloco 4 — pausa visual, corte mais lento para dar peso ao número. CTA — sem cortes, plano único até ao fim.
+
+---
+
+## TIMELINE COMPLETA
+
+---
+
+```
+CLIP 01 — HOOK VISUAL A
+data-track-index=""0""
+src=""hook_assinatura_01.mp4""
+data-start=""0""
+data-duration=""1.8""
+transition: cut
+Nota de edição: Corte seco a negro antes do primeiro frame.
+Som ambiente de papel começa imediato — sem fade-in. Volume 0.12.
+Sem música. Sem texto nos primeiros 1.8s.
+```
+
+```
+ÁUDIO SFX 01 — SOM DE PAPEL
+src=""sfx_papel_ambiente.mp3""
+data-volume=""0.12""
+data-start=""0""
+data-duration=""2.5""
+fade-out: começa em 2.0s, termina em 2.5s
+Nota de edição: Mono, não estéreo. Som documental — não ambiente de cinema.
+```
+
+```
+CLIP 02 — HOOK VISUAL B
+data-track-index=""0""
+src=""hook_telemovel_01.mp4""
+data-start=""1.8""
+data-duration=""1.2""
+transition: cut seco — sem transição suave
+Nota de edição: O número €40.000 entra com counter-up animation de 0 → 40.000
+em 0.5s (GSAP CountTo). Ocupa pelo menos 60% do ecrã.
+```
+
+```
+ÁUDIO SFX 02 — NOTIFICAÇÃO WHATSAPP
+src=""sfx_notificacao_mensagem.mp3""
+data-volume=""0.35""
+data-start=""1.8""
+data-duration=""0.5""
+Nota de edição: Som de mensagem recebida — exactamente quando o ecrã do
+telemóvel corta para campo. Seco, sem reverb. É o único som nos primeiros 3s
+para além do papel. Referência @nudeproject: os efeitos sonoros de notificação
+usados para marcar viragens de informação.
+```
+
+```
+TEXT OVERLAY 01 — HOOK PRINCIPAL
+data-track-index=""2""
+text: ""€40.000. Sem mais nada.""
+position: center
+style: Inter Black 800, branco #FFFFFF, 52px, sem sombra, sem outline
+data-start=""1.8""
+data-duration=""1.8""
+fade-in: 0.08s | fade-out: 0.15s
+Nota de edição: Aparece simultaneamente com o clip do telemóvel e o som de
+notificação. Maiúsculas no número. Sem background. Leitura em menos de 1s —
+intencional.
+```
+
+---
+
+```
+CLIP 03 — BLOCO 1 FALA JOSÉ (INÍCIO)
+data-track-index=""0""
+src=""bloco1_jose_frente.mp4""
+data-start=""3.0""
+data-duration=""2.0""
+transition: cut limpo
+Nota de edição: Primeiro frame de José. Sem transição do hook — corte directo.
+Se o take tiver luz inconsistente com os outros blocos, aplicar LUT neutro quente.
+```
+
+```
+ÁUDIO 02 — MÚSICA PRINCIPAL
+src=""musica_tensao_instrumental.mp3""
+data-volume=""0.16""
+data-start=""3.0""
+Nota de edição: Música entra aqui — baixo volume, instrumental, BPM 75–85.
+Referência sonora: o tipo de música de fundo usada por @ddennishan nos blocos
+de narração — presente mas nunca audível como elemento principal.
+Ducking automático: sempre -8dB quando José fala, recupera entre frases.
+```
+
+```
+CLIP 04 — BLOCO 1 B-ROLL WHATSAPP
+data-track-index=""0""
+src=""bloco1_whatsapp_broll.mp4""
+data-start=""5.0""
+data-duration=""1.8""
+transition: cut
+Nota de edição: Overlay sobre a fala. Ecrã ocupa 70% do frame.
+Os dois contactos sem resposta aparecem — pausa de 0.4s — depois €40.000.
+```
+
+```
+TEXT OVERLAY 02 — BLOCO 1
+data-track-index=""2""
+text: ""2 não responderam.""
+position: bottom-center
+style: Inter Regular 400, branco #FFFFFF, 34px, fundo preto 40% (pill shape)
+data-start=""5.2""
+data-duration=""1.5""
+fade-in: 0.1s | fade-out: 0.2s
+Nota de edição: Entra quando o B-roll do WhatsApp mostra os vistos azuis.
+Não repete o áudio — confirma-o visualmente com timing ligeiramente adiantado.
+Estilo de caption inspirado no @nudeproject: texto limpo, fundo mínimo,
+posição consistente.
+```
+
+```
+ÁUDIO SFX 03 — SOM DE LEITURA / SILÊNCIO DE BOLHA VAZIA
+src=""sfx_sem_resposta.mp3""
+data-volume=""0.28""
+data-start=""5.0""
+data-duration=""0.8""
+Nota de edição: Um som subtil de ausência — pode ser um ping de notificação
+que não chega, ou silêncio com ligeiro hiss. Marca o momento ""dois ficam em
+silêncio"" visualmente e sonoramente em simultâneo.
+```
+
+```
+CLIP 05 — BLOCO 1 CONTINUAÇÃO FALA JOSÉ
+data-track-index=""0""
+src=""bloco1_jose_frente.mp4""
+data-start=""6.8""
+data-duration=""1.5""
+transition: jump cut da mesma take ou take alternativa
+Nota de edição: Corte a cada 1.8–2s máximo neste bloco. Nunca deixar o mesmo
+plano de José mais de 2.5s seguidos aqui.
+```
+
+---
+
+```
+CLIP 06 — BLOCO 2 FALA JOSÉ (INÍCIO)
+data-track-index=""0""
+src=""bloco2_jose_frente.mp4""
+data-start=""8.3""
+data-duration=""2.2""
+transition: cut
+```
+
+```
+TEXT OVERLAY 03 — BLOCO 2 (CAPTION PARALELO)
+data-track-index=""2""
+text: ""Sem saber nada. Mesmo nada.""
+position: bottom-center
+style: Inter Regular 400, branco #FFFFFF, 34px, fundo preto 40%
+data-start=""8.5""
+data-duration=""2.0""
+fade-in: 0.1s | fade-out: 0.2s
+Nota de edição: Este caption NÃO repete o que José diz — acrescenta ênfase
+paralela. Referência directa ao estilo @nudeproject onde o texto on-screen
+tem voz própria, não é legenda.
+```
+
+```
+CLIP 07 — BLOCO 2 B-ROLL INSTAGRAM
+data-track-index=""0""
+src=""bloco2_instagram_broll.mp4""
+data-start=""10.5""
+data-duration=""2.0""
+transition: cut
+Nota de edição: Scroll lento, não acelerado. Bordas ligeiramente desfocadas.
+Quando José diz ""vês uns trabalhos no Instagram"" — o B-roll já está em campo,
+não chega depois.
+```
+
+```
+ÁUDIO SFX 04 — SOM DE SCROLL
+src=""sfx_scroll_telemovel.mp3""
+data-volume=""0.20""
+data-start=""10.5""
+data-duration=""1.0""
+Nota de edição: Som subtil de scroll — como o som que @nudeproject usa para
+marcar transições de ecrã. Um toque de realismo sonoro, não efeito de cinema.
+```
+
+```
+CLIP 08 — BLOCO 2 B-ROLL CHAMADA
+data-track-index=""0""
+src=""bloco2_chamada_broll.mp4""
+data-start=""12.5""
+data-duration=""1.5""
+transition: cut
+```
+
+```
+CLIP 09 — BLOCO 2 FALA JOSÉ FINAL (""Cruzas os dedos"")
+data-track-index=""0""
+src=""bloco2_jose_frente.mp4""
+data-start=""14.0""
+data-duration=""2.5""
+transition: cut
+Nota de edição: Na frase ""cruzas os dedos"" — freeze frame de 0.4s.
+GSAP: pausa a timeline de vídeo, retoma ao fim de 0.4s.
+O freeze cria suspense antes da assinatura.
+```
+
+```
+CLIP 10 — BLOCO 2 ASSINATURA (REPRISE DO HOOK)
+data-track-index=""0""
+src=""hook_assinatura_02.mp4""
+data-start=""16.5""
+data-duration=""1.8""
+transition: cut
+Nota de edição: Mesmo plano do hook — o espectador reconhece.
+Desta vez a assinatura está completa. Loop narrativo fechado visualmente.
+```
+
+```
+ÁUDIO SFX 05 — SOM DE CANETA / ASSINATURA
+src=""sfx_caneta_papel.mp3""
+data-volume=""0.30""
+data-start=""16.5""
+data-duration=""0.8""
+Nota de edição: Som de caneta a riscar papel. Seco. Pontual.
+Marca o momento da assinatura — é o ponto de não retorno na narrativa.
+Referência @ddennishan: efeitos sonoros diegéticos para marcar acções.
+```
+
+```
+MÚSICA — VOLUME SOBE
+data-start=""14.0""
+GSAP: fade de 0.16 para 0.26 ao longo de 3s
+Nota de edição: Subida gradual até ao freeze frame da assinatura.
+```
+
+---
+
+```
+CLIP 11 — BLOCO 3 FALA JOSÉ (PLACEHOLDER + INÍCIO)
+data-track-index=""0""
+src=""bloco3_jose_parado.mp4""
+data-start=""18.3""
+data-duration=""3.0""
+transition: cut
+Nota de edição: Bloco de maior tensão — cortes mais rápidos que nos blocos
+anteriores. 1–1.5s por plano. Intercalar com B-roll de stock footage de obra.
+```
+
+```
+CLIP 12 — BLOCO 3 B-ROLL OBRA PARADA
+data-track-index=""0""
+src=""broll_obra_parada.mp4""
+data-start=""21.3""
+data-duration=""2.0""
+transition: cut
+Nota de edição: Stock footage. Espaço de obra sem ninguém — o vazio é o
+argumento visual. Sem movimento de câmara.
+```
+
+```
+TEXT OVERLAY 04 — BLOCO 3
+data-track-index=""2""
+text: ""Meses a mais. Sem aviso.""
+position: bottom-center
+style: Inter Regular 400, branco #FFFFFF, 34px, fundo preto 40%
+data-start=""21.5""
+data-duration=""1.8""
+fade-in: 0.1s | fade-out: 0.2s
+Nota de edição: Caption sobre o B-roll de obra — não sobre José.
+Não repete a fala — acrescenta a consequência concreta.
+```
+
+```
+CLIP 13 — BLOCO 3 B-ROLL CALENDÁRIO
+data-track-index=""0""
+src=""broll_calendario.mp4""
+data-start=""23.3""
+data-duration=""2.0""
+transition: cut
+Nota de edição: Close-up fixo de calendário. Sem movimento. Câmara parada.
+O silêncio visual aqui cria peso. Não adicionar motion.
+```
+
+```
+ÁUDIO SFX 06 — SOM DE TENSÃO / SILÊNCIO ABRUPTO
+src=""sfx_silencio_corte.mp3""
+data-volume=""0.22""
+data-start=""23.3""
+data-duration=""1.5""
+Nota de edição: Um corte abrupto na música de fundo — 0.3s de silêncio quase
+total — seguido de retoma suave. Marca o momento de peso do calendário.
+Referência @ddennishan: silêncio intencional como efeito.
+```
+
+```
+CLIP 14 — BLOCO 3 FALA JOSÉ FINAL (""Da noite para o dia"")
+data-track-index=""0""
+src=""bloco3_jose_parado.mp4""
+data-start=""25.3""
+data-duration=""3.5""
+transition: cut
+```
+
+---
+
+```
+CLIP 15 — BLOCO 4 FALA JOSÉ (O DADO)
+data-track-index=""0""
+src=""bloco4_jose_dado.mp4""
+data-start=""28.8""
+data-duration=""5.5""
+transition: cut
+Nota de edição: Volta ao setup estático. Contraste com os cortes rápidos do
+Bloco 3 — este plano tem mais tempo de respiração. O corte mais lento dá
+peso ao número que vem a seguir.
+```
+
+```
+ÁUDIO SFX 07 — SILÊNCIO ANTES DO NÚMERO
+data-start=""31.5""
+data-duration=""0.8""
+Nota de edição: Música baixa abruptamente para 0.05 durante 0.8s — exactamente
+quando José faz a pausa antes de ""quase três mil milhões"". Não é silêncio total
+— é quase silêncio. O número respira.
+GSAP: volume.to(0.05, {duration:0.15}) em data-start=""31.5"",
+volume.to(0.22, {duration:0.5}) em data-start=""32.3""
+```
+
+```
+TEXT OVERLAY 05 — O NÚMERO
+data-track-index=""2""
+text: ""~€3.000.000.000/ano""
+position: center
+style: Inter Black 800, branco #FFFFFF, 52px, sem background
+data-start=""31.8""
+data-duration=""3.0""
+fade-in: 0.12s | fade-out: 0.25s
+Nota de edição: Aparece 0.3s depois do fim da palavra ""olha"".
+Counter-up animation: 0 → 3.000.000.000 em 0.8s (GSAP CountTo).
+O número é o pico visual do vídeo — ocupa o centro do ecrã sem competição.
+```
+
+```
+ÁUDIO SFX 08 — SOM IMPACTO NUMÉRICO
+src=""sfx_impact_low.mp3""
+data-volume=""0.28""
+data-start=""31.8""
+data-duration=""0.6""
+Nota de edição: Um som de impacto baixo e seco — não dramático, não cinematográfico.
+Marca a entrada do número. Referência @nudeproject: sons de impacto usados em
+momentos de dados para dar peso sem exagero.
+```
+
+```
+TEXT OVERLAY 06 — BLOCO 4 COMPLEMENTO
+data-track-index=""2""
+text: ""Sem ninguém do teu lado.""
+position: bottom-center
+style: Inter Regular 400, branco #FFFFFF, 34px, fundo preto 40%
+data-start=""33.8"""
+96049864-6759-42e0-ab5e-4c511e3c6e33,a375b25a-a099-48c8-aa73-af4ac4c9fc04,2,2026-06-08T10:36:28.254Z,"Faz-me uma restruturação destes ficheiros mas agora focado nos efeitos sonoros. Eu quero se calhar menos foco em sons como por exemplo o papel a virar, etc., porque isso até posso sentar a apanhar com o microfone, mas quero menos foco nisso e se calhar foco em sons de transição como um whoosh, um riser, um click, um pop, Esse tipo de sons virais muito usados em TikTok. Portanto, na geração destes briefs deixa bem claro na zona pelo menos do Editing spec, quais é que são os sons e feitos neste caso a usar e no final deixa todos listados quais é que são, qual é o seu propósito, qual é que é a duração espectáculo para o mesmo, tudo numa espécie de formato de tabela. Mais uma vez, restringe aquilo que é essencial e não inventes sons. Por exemplo, som de silêncio. Isso não faz qualquer sentido.","SECÇÃO 0 — SCRIPT REESCRITO
+
+# PASSO 1 — PADRÕES EXTRAÍDOS
+
+**1. Hook com contraste visual imediato (justus_reid, eduarda.granado)**
+Primeiro frame mostra ""o problema"" fisicamente — não descreve, mostra. O estado antes é indesejável e reconhecível à primeira vista.
+
+**2. Cadência confessional com pausas curtas (ddennishan, buildwithbert)**
+O fundador fala como se estivesse a pensar em voz alta — frases incompletas, silêncios antes da conclusão, nunca discurso preparado.
+
+**3. B-roll como prova, não decoração (justus_reid, ze_maozinhas)**
+Cada afirmação verbal tem um plano de corte que a confirma. O espectador vê antes de ouvir.
+
+**4. Número concreto como pico de atenção a meio do vídeo (homemdasobras, SaaS references)**
+Um dado real e específico aparece no momento em que o interesse pode baixar — ancora a atenção e dá credibilidade.
+
+**5. CTA integrado na narrativa, não colado no fim (nudeproject, ddennishan)**
+O convite à acção soa como continuação da história, não como um anúncio separado.
+
+---
+
+# PASSO 2 — SCRIPT
+
+---
+
+##","SECÇÃO A — SCRIPT (leitura em voz alta)
+
+---
+
+**[00:00–00:03] HOOK**
+
+Pagas quarenta mil euros.
+E não sabes nada sobre quem contrataste.
+
+---
+
+**[00:03–00:10] BLOCO 1 — A REALIDADE DO ORÇAMENTO**
+
+Pedes orçamento a três empreiteiros.
+Dois ficam em silêncio.
+O terceiro manda uma mensagem.
+Quarenta mil euros. Sem mais nada.
+Sem discriminar. Sem detalhe.
+Só o número.
+
+---
+
+**[00:10–00:22] BLOCO 2 — O QUE FAZES A SEGUIR**
+
+E tu ficas ali.
+Sem saber se é caro.
+Sem saber o que está incluído.
+Vês uns trabalhos no Instagram.
+Falas com um primo de um amigo.
+Cruzas os dedos.
+E assinas.
+
+---
+
+**[00:22–00:35] BLOCO 3 — O QUE ACONTECE DEPOIS**
+
+[PLACEHOLDER: descreve um momento real de obra a atrasar ou coordenação a falhar]
+
+Da noite para o dia tornaste-te especialista de obra.
+A coordenar toda a gente.
+Para não atrasar meses o que prometeram no início.
+
+---
+
+**[00:35–00:45] BLOCO 4 — O DADO**
+
+Só no meu círculo conheço dois casos assim.
+E olha — quase três mil milhões por ano.
+É quanto se gasta em remodelações em Portugal.
+Sem garantia nenhuma.
+Sem ninguém do teu lado.
+
+---
+
+**[00:45–00:55] BLOCO 5 — O QUE ESTOU A CONSTRUIR**
+
+Estou a construir uma plataforma para mudar isto.
+Chama-se DOORS.
+Profissionais verificados com historial real.
+Propostas comparáveis — sem guerra de preços.
+O dinheiro só avança quando o trabalho avança.
+
+---
+
+**[00:55–01:03] CTA**
+
+Dez empresas já estão dentro.
+Estamos perto do lançamento.
+Se isto te diz alguma coisa —
+comenta LISTA.
+
+---
+
+---
+
+##","SECÇÃO B — GUIA DE EDIÇÃO
+
+> Cada bloco tem: **duração | o que se ouve | o que se vê | notas de edição**
+
+---
+
+### 🎬 [00:00–00:03] HOOK
+
+**O que se ouve:**
+> *""Pagas quarenta mil euros. E não sabes nada sobre quem contrataste.""*
+
+**O que se vê:**
+- CLOSE UP — mão a assinar um contrato em papel. Caneta. Folhas. Nada glamoroso.
+- Corte seco para CLOSE UP — ecrã de telemóvel com mensagem de WhatsApp: **""Valor total: €40.000""** — sem mais texto.
+
+**Notas de edição:**
+- Zero música nos primeiros 2 segundos. Som ambiente captado em set.
+- O número €40.000 ocupa pelo menos 60% do ecrã.
+- Texto on-screen aparece simultaneamente com a fala: **""€40.000. Sem mais nada.""** — fonte pesada, branca, sem sombra.
+- Whoosh no corte de 00:02 — reforça a transição para o telemóvel.
+
+---
+
+### 🎬 [00:03–00:10] BLOCO 1 — A REALIDADE DO ORÇAMENTO
+
+**O que se ouve:**
+> *""Pedes orçamento a três empreiteiros. Dois ficam em silêncio. O terceiro manda uma mensagem. Quarenta mil euros. Sem mais nada. Sem discriminar. Só o número.""*
+
+**O que se vê:**
+- B-roll: print de conversa de WhatsApp — três contactos, dois com *visto azul* sem resposta, um com a mensagem do valor.
+- Animação simples on-screen: três bolhas de mensagem aparecem uma a uma. Duas ficam vazias. A terceira aparece com **""€40.000""**.
+- CLOSE UP — dedo a fazer scroll numa lista de contactos ou numa conversa — movimento lento, deliberado.
+
+**Notas de edição:**
+- Música começa aqui — baixo volume, instrumental low-fi ou som de tensão subtil.
+- Cortes rápidos entre cada ""empreiteiro"": 3 cortes em 4 segundos. Click seco em cada corte.
+- Texto on-screen: **""2 não responderam.""** — aparece e some em 1.5s.
+
+---
+
+### 🎬 [00:10–00:22] BLOCO 2 — O QUE FAZES A SEGUIR
+
+**O que se ouve:**
+> *""E tu ficas ali. Sem saber se é caro. Sem saber o que está incluído. Vês uns trabalhos no Instagram. Falas com um primo de um amigo. Cruzas os dedos. E assinas.""*
+
+**O que se vê:**
+- José à câmara — plano médio, luz natural, em casa. Expressão séria mas não dramática.
+- Corte para: ecrã de telemóvel com scroll de Instagram — obras de remodelação, imagens bonitas, tudo parece confiável.
+- Corte para: CLOSE UP de mão a segurar telemóvel numa chamada — câmara de baixo, fundo desfocado.
+- Corte para: mão a assinar papel — mesmo plano do hook, mas desta vez assinatura completa.
+
+**Notas de edição:**
+- Na frase *""cruzas os dedos""* — freeze frame de 0.5s na assinatura antes de cortar.
+- Sem texto on-screen neste bloco — deixa respirar.
+- Volume da música sobe ligeiramente aqui.
+- Whoosh suave na transição para o B-roll do Instagram.
+
+---
+
+### 🎬 [00:22–00:35] BLOCO 3 — O QUE ACONTECE DEPOIS
+
+**O que se ouve:**
+> *""[PLACEHOLDER: momento real de obra a atrasar ou coordenação a falhar]*
+> Da noite para o dia tornaste-te especialista de obra. A coordenar toda a gente. Para não atrasar meses o que prometeram no início.""*
+
+**O que se vê:**
+- [PLACEHOLDER: footage real de obra ou visita a estaleiro — José no local ou imagem de obra parada]
+- Corte para: série rápida de B-roll de obra — andaimes, materiais espalhados, ninguém a trabalhar.
+- Corte para: CLOSE UP de calendário.
+
+**Notas de edição:**
+- Riser curto (0.8s) antes de ""Da noite para o dia"" — constrói tensão antes da frase mais pesada do bloco.
+- Cortes rápidos no B-roll de obra acompanhados de clicks secos.
+
+---
+
+### 🎬 [00:35–00:45] BLOCO 4 — O DADO
+
+**O que se ouve:**
+> *""Só no meu círculo conheço dois casos assim. E olha — quase três mil milhões por ano. É quanto se gasta em remodelações em Portugal. Sem garantia nenhuma. Sem ninguém do teu lado.""*
+
+**O que se vê:**
+- José à câmara — plano médio estático. Volta ao setup do Bloco 1.
+- Text overlay com o número surge na pausa de José.
+
+**Notas de edição:**
+- Pop seco no momento exacto em que o número aparece on-screen — sincronizado com o text overlay.
+- Sem outros efeitos sonoros neste bloco. O número fala por si.
+
+---
+
+### 🎬 [00:45–00:55] BLOCO 5 — O QUE ESTOU A CONSTRUIR
+
+**O que se ouve:**
+> *""Estou a construir uma plataforma para mudar isto. Chama-se DOORS. Profissionais verificados com historial real. Propostas comparáveis — sem guerra de preços. O dinheiro só avança quando o trabalho avança.""*
+
+**O que se vê:**
+- José à câmara — plano ligeiramente mais aberto. Tom muda aqui: de problema para construção.
+- Laptop com interface DOORS em background desfocado, apenas presente.
+
+**Notas de edição:**
+- Whoosh curto na entrada do nome ""DOORS"" — sincronizado com o text overlay da marca.
+- Cada linha dos três diferenciais entra com um click leve — ritmo constante, uma por frase.
+- Volume da música baixa ligeiramente para a voz ficar mais limpa.
+
+---
+
+### 🎬 [00:55–01:03] CTA
+
+**O que se ouve:**
+> *""Dez empresas já estão dentro. Estamos perto do lançamento. Se isto te diz alguma coisa — comenta LISTA.""*
+
+**O que se vê:**
+- José à câmara — plano mais próximo do que em qualquer outro bloco. Contacto visual directo.
+- Text overlay ""Comenta LISTA"" entra quando José diz a palavra.
+
+**Notas de edição:**
+- Pop seco quando o text overlay ""Comenta LISTA"" aparece.
+- Música faz fade-out gradual nos últimos 4 segundos. Vídeo termina com a voz de José.
+
+---
+
+---
+
+SECÇÃO A — FILMING GUIDE
+
+# BRIEF TÉCNICO — DOORS V1
+## Script: ""Já Pagaste""
+**Plataforma:** Instagram Reels | **Duração alvo:** 60s | **Posição na escada:** V1 — SEM CTA de produto
+
+---
+
+# SECÇÃO A — FILMING GUIDE
+
+---
+
+## CENAS POR TIMESTAMP
+
+---
+
+**[00:00–00:03] HOOK**
+
+**Enquadramento:** Close-up fixo — mão a assinar contrato em papel. Câmara estática, apontada para baixo em ângulo de 45°. Sem rosto do José visível.
+
+**O que dizer:** SILÊNCIO. Sem fala nos primeiros 2 segundos. José fala apenas a partir do momento em que o text overlay aparece — e mesmo assim, a voz é sobreposta em edição, não gravada aqui.
+
+**Nota:** Este plano é 100% visual. A força do hook vem da imagem + text overlay. Nada mais.
+
+**Expressão e tom:** Neutro. A mão assina devagar, deliberada. Não há urgência. É exactamente assim que as pessoas assinam — sem perceber o que estão a assinar.
+
+**Props necessários:**
+- Folhas A4 com texto de aspecto contratual (não precisa de ser real — basta parecer)
+- Caneta preta, simples
+- Mesa de madeira ou secretária com superfície limpa
+- Telemóvel com mensagem de WhatsApp visível: **""Valor total: €40.000""** — sem mais texto. Fonte grande, bolha de mensagem recebida.
+
+**Takes recomendados:** 4–6
+- 2 takes com foco na caneta a assinar
+- 2 takes com foco no telemóvel — scroll lento até ao número aparecer
+- 1 take combinado: mão a assinar, corte seco para telemóvel
+
+---
+
+**[00:03–00:10] BLOCO 1 — A REALIDADE DO ORÇAMENTO**
+
+**Enquadramento:** Plano médio — José de frente à câmara. Câmara ligeiramente abaixo do nível dos olhos. Fundo: parede limpa ou espaço de trabalho real. Luz natural pela esquerda se possível.
+
+**O que dizer (palavra a palavra):**
+> *""Pedes orçamento a três empreiteiros. Dois ficam em silêncio. O terceiro manda uma mensagem. Quarenta mil euros. Sem mais nada. Sem discriminar. Só o número.""*
+
+**Expressão e tom:** Sério. Fala como quem já viu isto muitas vezes. Não há raiva — há resignação. Pausa de 0.5s antes de ""Sem discriminar.""
+
+**Props necessários:**
+- Telemóvel na mão (para o plano de corte do WhatsApp)
+- Print ou ecrã com conversa de WhatsApp: 3 contactos, 2 sem resposta (vistos azuis), 1 com mensagem ""€40.000""
+
+**Takes recomendados:** 4–5
+- 3 takes da fala completa
+- 1 take só da segunda metade (""Quarenta mil euros. Sem mais nada."")
+- 1 take reacção: José a olhar para o telemóvel, sem falar
+
+---
+
+**[00:10–00:22] BLOCO 2 — O QUE FAZES A SEGUIR**
+
+**Enquadramento:** Plano médio, câmara estática. José de frente. Mesmo setup do Bloco 1 — não mudar posição para manter continuidade.
+
+**O que dizer (palavra a palavra):**
+> *""E tu ficas ali. Sem saber se é caro. Sem saber o que está incluído. Vês uns trabalhos no Instagram. Falas com um primo de um amigo. Cruzas os dedos. E assinas.""*
+
+**Expressão e tom:** Confessional. Fala como se estivesse a descrever algo que já aconteceu a alguém que conhece — ou ao próprio espectador. Na frase ""cruzas os dedos"" — pausa de 0.8s. Deixa respirar.
+
+**Props necessários:**
+- Telemóvel para B-roll: scroll no Instagram (feeds de obra/interiores)
+- Telemóvel para B-roll: chamada em curso — câmara apanha ecrã de chamada de cima
+
+**Takes recomendados:** 4
+- 3 takes completos
+- 1 take só da última frase: ""Cruzas os dedos. E assinas."" — mais devagar
+
+---
+
+**[00:22–00:35] BLOCO 3 — O QUE ACONTECE DEPOIS**
+
+**Enquadramento:** Selfie / câmara ao ombro — movimento. José a andar num espaço de obra ou num corredor. Câmara instável é aceitável aqui — transmite realidade.
+
+**O que dizer (palavra a palavra):**
+> *[PLACEHOLDER: descreve um momento real de obra a atrasar ou coordenação a falhar]*
+> *""Da noite para o dia tornaste-te especialista de obra. A coordenar toda a gente. Para não atrasar meses o que prometeram no início.""*
+
+**Expressão e tom:** Este é o bloco de maior tensão. José fala mais rápido. Tom de frustração contida — não gritado, mas o ritmo acelera. ""Da noite para o dia"" dito com ênfase na palavra ""noite"".
+
+**Props necessários:**
+- Acesso a um espaço de obra (mesmo que simples — andaimes, materiais, paredes a descoberto)
+- Calendário físico ou impresso — para B-roll de close-up
+
+**Takes recomendados:** 5
+- 2 takes da fala completa em movimento
+- 2 takes parado (para alternativa de edição)
+- 1 take só do placeholder — versão mais pessoal, mais vulnerável
+
+---
+
+**[00:35–00:45] BLOCO 4 — O DADO**
+
+**Enquadramento:** Plano médio, câmara estática. José de frente. Volta ao setup do Bloco 1. Esta estabilidade após o movimento do Bloco 3 cria contraste e peso.
+
+**O que dizer (palavra a palavra):**
+> *""Só no meu círculo conheço dois casos assim. E olha — quase três mil milhões por ano. É quanto se gasta em remodelações em Portugal. Sem garantia nenhuma. Sem ninguém do teu lado.""*
+
+**Expressão e tom:** Calmo. O número é dito com pausa antes e depois — *""E olha —""* pausa de 1s *""— quase três mil milhões.""* Não é um grito. É um facto dito a um amigo.
+
+**Props necessários:** Nenhum além da câmara. Este plano funciona com José e a câmara.
+
+**Takes recomendados:** 4
+- 3 takes completos
+- 1 take só do número — isolar para edição
+
+---
+
+**[00:45–00:55] BLOCO 5 — O QUE ESTOU A CONSTRUIR**
+
+**Enquadramento:** Plano médio — ligeiramente mais aberto do que os anteriores. José pode estar sentado ou de pé. Câmara ao nível dos olhos. Tom muda aqui: de problema para construção.
+
+**O que dizer (palavra a palavra):**
+> *""Estou a construir uma plataforma para mudar isto. Chama-se DOORS. Profissionais verificados com historial real. Propostas comparáveis — sem guerra de preços. O dinheiro só avança quando o trabalho avança.""*
+
+**Expressão e tom:** Mais directo. Mais confiante. Não é um pitch — é uma constatação. ""Chama-se DOORS"" dito com pausa de 0.5s antes e depois. Como se fosse a primeira vez que o diz em voz alta.
+
+**Props necessários:**
+- Se possível: ecrã de laptop ou telemóvel com interface da DOORS visível em background desfocado — não em foco, apenas presente
+
+**Takes recomendados:** 4
+- 3 takes completos
+- 1 take só das três linhas finais (profissionais / propostas / dinheiro)
+
+---
+
+**[00:55–01:03] CTA**
+
+**Enquadramento:** Plano médio a close-up — câmara mais próxima do que em qualquer outro bloco. José olha directamente para a câmara. Câmara estática.
+
+**O que dizer (palavra a palavra):**
+> *""Dez empresas já estão dentro. Estamos perto do lançamento. Se isto te diz alguma coisa — comenta LISTA.""*
+
+**Expressão e tom:** A frase mais curta do vídeo. Dita com confiança mas sem urgência artificial. ""Se isto te diz alguma coisa"" — pausa de 0.5s — ""comenta LISTA."" Contacto visual directo na câmara durante toda a frase.
+
+**Props necessários:** Nenhum.
+
+**Takes recomendados:** 5
+- 3 takes completos
+- 2 takes só da última linha: ""Se isto te diz alguma coisa — comenta LISTA.""
+
+---
+
+## SHOOTING LIST POR LOCALIZAÇÃO
+
+---
+
+**LOCALIZAÇÃO: Interior — Mesa/Secretária (Casa ou Escritório)**
+- hook_assinatura_01.mp4 | Bloco Hook | Close-up fixo 45° | 3 takes | Mão a assinar, sem rosto visível
+- hook_assinatura_02.mp4 | Bloco Hook | Close-up fixo 45° | 3 takes | Variante — caneta a pousar após assinar
+- hook_telemovel_01.mp4 | Bloco Hook | Close-up topo | 3 takes | Ecrã WhatsApp com €40.000 em campo
+- hook_telemovel_02.mp4 | Bloco Hook | Close-up topo | 2 takes | Scroll lento até número aparecer
+- bloco1_jose_frente.mp4 | Bloco 1 | Plano médio estático | 5 takes | Fala completa ""Pedes orçamento...""
+- bloco1_whatsapp_broll.mp4 | Bloco 1 | Close-up ecrã | 2 takes | 3 contactos, 2 sem resposta, 1 com €40.000
+- bloco2_jose_frente.mp4 | Bloco 2 | Plano médio estático | 4 takes | Fala ""E tu ficas ali...""
+- bloco2_instagram_broll.mp4 | Bloco 2 | Close-up ecrã | 2 takes | Scroll em feed de obras no Instagram
+- bloco2_chamada_broll.mp4 | Bloco 2 | Close-up ecrã top | 2 takes | Ecrã de chamada em curso
+- bloco4_jose_dado.mp4 | Bloco 4 | Plano médio estático | 4 takes | Fala do número, pausa antes do dado
+- bloco5_jose_doors.mp4 | Bloco 5 | Plano médio + aberto | 4 takes | Fala ""Estou a construir...""
+- bloco5_laptop_bg.mp4 | Bloco 5 | B-roll desfocado | 2 takes | Ecrã DOORS em background
+- cta_jose_camera.mp4 | CTA | Plano médio/close | 5 takes | ""Dez empresas já estão dentro...""
+
+**LOCALIZAÇÃO: Espaço de Obra (exterior ou interior)**
+- bloco3_obra_movimento.mp4 | Bloco 3 | Selfie/ombro em movimento | 5 takes | José a andar, fala ""Da noite para o dia...""
+- bloco3_obra_parado.mp4 | Bloco 3 | Plano médio estático em obra | 3 takes | Alternativa parado
+- broll_andaimes.mp4 | Bloco 3 B-roll | Plano aberto | 3 takes | Andaimes ou materiais espalhados
+- broll_obra_parada.mp4 | Bloco 3 B-roll | Plano médio | 3 takes | Espaço de obra sem ninguém a trabalhar
+- broll_calendario.mp4 | Bloco 3 B-roll | Close-up | 2 takes | Calendário físico, folhas viradas
+
+---
+
+SECÇÃO B — EDITING SPEC
+
+## TIMELINE COMPLETA
+
+---
+
+```
+CLIP 01 — HOOK VISUAL A
+data-track-index=""0""
+src=""hook_assinatura_01.mp4""
+data-start=""0""
+data-duration=""1.8""
+transition: cut
+Nota Claude Code: Começa com som ambiente captado em set — sem música. Volume ambiente 0.15. Sem fade-in de imagem — corte seco a negro antes do primeiro frame.
+```
+
+```
+SFX 01 — WHOOSH (HOOK → TELEMÓVEL)
+src=""sfx_whoosh_short.mp3""
+data-start=""1.7""
+data-duration=""0.4""
+data-volume=""0.55""
+Nota Claude Code: Dispara 0.1s antes do corte para o clip do telemóvel. Reforça a transição abrupta entre a assinatura e o número €40.000. Não usar num cut qualquer — só aqui porque é o primeiro corte do vídeo e define o ritmo.
+```
+
+```
+CLIP 02 — HOOK VISUAL B
+data-track-index=""0""
+src=""hook_telemovel_01.mp4""
+data-start=""1.8""
+data-duration=""1.2""
+transition: cut a 1.8s — corte seco, sem transição suave
+Nota Claude Code: Este corte deve ser abrupto. O número €40.000 deve ocupar o ecrã pelo menos 0.8s antes do próximo corte.
+```
+
+```
+TEXT OVERLAY 01 — HOOK
+data-track-index=""2""
+text: ""€40.000. Sem mais nada.""
+position: center
+style: bold, branco puro #FFFFFF, fonte sans-serif peso 800, tamanho 52px
+data-start=""1.2""
+data-duration=""1.8""
+fade-in: 0.1s | fade-out: 0.2s
+Nota Claude Code: Texto aparece simultaneamente com o clip do telemóvel. Sem sombra. Sem outline. Letra maiúscula em ""€40.000"".
+```
+
+---
+
+```
+CLIP 03 — BLOCO 1 (FALA JOSÉ A)
+data-track-index=""0""
+src=""bloco1_jose_frente.mp4""
+data-start=""3.0""
+data-duration=""2.5""
+transition: cut
+Nota Claude Code: Primeiro frame de José. Corte limpo sem transição. Luz natural pela esquerda — se o take tiver luz inconsistente, aplicar LUT neutro quente.
+```
+
+```
+AUDIO 02 — MÚSICA PRINCIPAL
+src=""musica_tensao_lowfi.mp3""
+data-volume=""0.18""
+data-start=""3.0""
+Nota Claude Code: Música entra aqui — baixo volume, instrumental, tensão subtil. Sobe gradualmente até 0.25 durante o Bloco 2. Nunca deve competir com a voz.
+```
+
+```
+SFX 02 — CLICK (CORTE EMPREITEIRO 1)
+src=""sfx_click_dry.mp3""
+data-start=""3.8""
+data-duration=""0.08""
+data-volume=""0.45""
+Nota Claude Code: Click seco no corte entre o primeiro e segundo ""empreiteiro"". Repetir nos dois cortes seguintes (SFX 03 e SFX 04) com o mesmo ficheiro e volume. Não usar em mais nenhum corte deste bloco.
+```
+
+```
+SFX 03 — CLICK (CORTE EMPREITEIRO 2)
+src=""sfx_click_dry.mp3""
+data-start=""4.9""
+data-duration=""0.08""
+data-volume=""0.45""
+```
+
+```
+SFX 04 — CLICK (CORTE EMPREITEIRO 3)
+src=""sfx_click_dry.mp3""
+data-start=""5.8""
+data-duration=""0.08""
+data-volume=""0.45""
+```
+
+```
+CLIP 04 — BLOCO 1 B-ROLL WHATSAPP
+data-track-index=""1""
+src=""bloco1_whatsapp_broll.mp4""
+data-start=""4.5""
+data-duration=""1.8""
+transition: cut
+Nota Claude Code: Overlay sobre a fala de José. Ecrã do telemóvel ocupa 70% do frame. As duas mensagens sem resposta aparecem primeiro — pausa — depois a mensagem com €40.000.
+```
+
+```
+TEXT OVERLAY 02 — BLOCO 1
+data-track-index=""2""
+text: ""2 não responderam.""
+position: bottom
+style: regular, branco #FFFFFF, tamanho 36px, fundo semi-transparente preto 40%
+data-start=""5.0""
+data-duration=""1.5""
+fade-in: 0.1s | fade-out: 0.3s
+```
+
+```
+CLIP 05 — BLOCO 1 CONTINUAÇÃO (FALA JOSÉ B)
+data-track-index=""0""
+src=""bloco1_jose_frente.mp4""
+data-start=""6.3""
+data-duration=""1.2""
+transition: cut — corte a cada ~1.8s como nos vídeos de referência @homemdasobras
+Nota Claude Code: Jump cut da mesma take ou take alternativa. Mantém o ritmo staccato — nunca mais de 2.5s no mesmo plano neste bloco.
+```
+
+---
+
+```
+CLIP 06 — BLOCO 2 (FALA JOSÉ INÍCIO)
+data-track-index=""0""
+src=""bloco2_jose_frente.mp4""
+data-start=""7.5""
+data-duration=""2.0""
+transition: cut
+```
+
+```
+SFX 05 — WHOOSH SUAVE (TRANSIÇÃO PARA INSTAGRAM)
+src=""sfx_whoosh_soft.mp3""
+data-start=""9.3""
+data-duration=""0.5""
+data-volume=""0.35""
+Nota Claude Code: Dispara 0.2s antes do corte para o B-roll do Instagram. Versão mais suave do whoosh do hook — mesmo tipo de som mas com menos ataque. Não usar whoosh hard aqui.
+```
+
+```
+CLIP 07 — BLOCO 2 B-ROLL INSTAGRAM
+data-track-index=""0""
+src=""bloco2_instagram_broll.mp4""
+data-start=""9.5""
+data-duration=""2.2""
+transition: cut
+Nota Claude Code: Scroll de feed Instagram com obras de remodelação. Movimento lento — não acelerado. Câmara ligeiramente desfocada nas bordas.
+```
+
+```
+CLIP 08 — BLOCO 2 B-ROLL CHAMADA
+data-track-index=""0""
+src=""bloco2_chamada_broll.mp4""
+data-start=""11.7""
+data-duration=""1.8""
+transition: cut
+```
+
+```
+CLIP 09 — BLOCO 2 (FALA JOSÉ FINAL — ""Cruzas os dedos"")
+data-track-index=""0""
+src=""bloco2_jose_frente.mp4""
+data-start=""13.5""
+data-duration=""3.0""
+transition: cut
+Nota Claude Code: Na frase ""cruzas os dedos"" — freeze frame de 0.4s antes de cortar para o plano da assinatura. Implementar com GSAP pause na timeline de vídeo.
+```
+
+```
+CLIP 10 — BLOCO 2 ASSINATURA (REPRISE DO HOOK)
+data-track-index=""0""
+src=""hook_assinatura_02.mp4""
+data-start=""16.5""
+data-duration=""1.5""
+transition: cut
+Nota Claude Code: Mesmo plano do hook mas desta vez a assinatura completa. Sugere loop narrativo — o espectador reconhece o plano.
+```
+
+```
+AUDIO 02 — VOLUME SOBE
+Nota Claude Code: A partir de data-start=""14.0"" — fade gradual de 0.18 para 0.28 ao longo de 3s usando GSAP.volume.to()
+```
+
+---
+
+```
+SFX 06 — RISER (PR"

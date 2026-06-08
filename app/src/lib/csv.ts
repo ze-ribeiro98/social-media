@@ -2,7 +2,7 @@ import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import path from "path";
-import type { Config, Creator, Video, BrandProfile, Category, Synthesis, ProductionBrief } from "./types";
+import type { Config, Creator, Video, BrandProfile, Category, Synthesis, ProductionBrief, ProductionRefinement } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "..", "data");
 
@@ -302,6 +302,7 @@ const PRODUCTION_BRIEF_COLUMNS = [
   "scriptReescrito",
   "filmingGuide",
   "editingSpec",
+  "readyForVideo",
 ];
 
 export function readProductionBriefs(): ProductionBrief[] {
@@ -317,11 +318,13 @@ export function readProductionBriefs(): ProductionBrief[] {
     scriptReescrito: r.scriptReescrito || "",
     filmingGuide: r.filmingGuide || "",
     editingSpec: r.editingSpec || "",
+    readyForVideo: r.readyForVideo === "true",
   }));
 }
 
 export function writeProductionBriefs(items: ProductionBrief[]) {
-  writeCsv("production-briefs.csv", items as unknown as Record<string, unknown>[], PRODUCTION_BRIEF_COLUMNS);
+  const rows = items.map((b) => ({ ...b, readyForVideo: b.readyForVideo ? "true" : "false" }));
+  writeCsv("production-briefs.csv", rows as unknown as Record<string, unknown>[], PRODUCTION_BRIEF_COLUMNS);
 }
 
 export function appendProductionBrief(item: ProductionBrief) {
@@ -336,4 +339,37 @@ export function deleteProductionBrief(id: string): boolean {
   const removed = items.length !== kept.length;
   if (removed) writeProductionBriefs(kept);
   return removed;
+}
+
+export function toggleBriefReadyForVideo(id: string): boolean | null {
+  const items = readProductionBriefs();
+  const idx = items.findIndex((b) => b.id === id);
+  if (idx === -1) return null;
+  items[idx].readyForVideo = !items[idx].readyForVideo;
+  writeProductionBriefs(items);
+  return items[idx].readyForVideo;
+}
+
+// Production Refinements
+const REFINEMENT_COLUMNS = ["id", "briefId", "version", "timestamp", "userPrompt", "scriptReescrito", "filmingGuide", "editingSpec"];
+
+export function readRefinements(briefId?: string): ProductionRefinement[] {
+  const raw = readCsv<Record<string, string>>("production-refinements.csv");
+  const all = raw.map((r) => ({
+    id: r.id || "",
+    briefId: r.briefId || "",
+    version: parseInt(r.version || "1", 10),
+    timestamp: r.timestamp || "",
+    userPrompt: r.userPrompt || "",
+    scriptReescrito: r.scriptReescrito || "",
+    filmingGuide: r.filmingGuide || "",
+    editingSpec: r.editingSpec || "",
+  }));
+  return briefId ? all.filter((r) => r.briefId === briefId) : all;
+}
+
+export function appendRefinement(item: ProductionRefinement) {
+  const all = readRefinements();
+  all.push(item);
+  writeCsv("production-refinements.csv", all as unknown as Record<string, unknown>[], REFINEMENT_COLUMNS);
 }

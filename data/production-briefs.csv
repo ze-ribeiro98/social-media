@@ -1,4 +1,4 @@
-id,dateGenerated,scriptTitle,categoriesUsed,videosUsed,targetDuration,platform,scriptReescrito,filmingGuide,editingSpec
+id,dateGenerated,scriptTitle,categoriesUsed,videosUsed,targetDuration,platform,scriptReescrito,filmingGuide,editingSpec,readyForVideo
 7459a665-1523-446d-9122-b0d9ce6175dd,2026-06-06T16:39:56.422Z,Do Zero — A mensagem geral que quero passar ao vídeo é algo ,"[""launch_community"",""renovacao"",""founder_journey"",""saas_brand_awareness"",""lifestyle_home""]",28,60s,instagram,"# Passo 1 — Padrões extraídos e aplicados
 
 **1. Abertura com situação em curso, não com premissa** — os vídeos de renovação com mais views (@justus_reid, @ze_maozinhas) abrem com o criador já dentro de uma cena reconhecível, não a apresentar um tema. O hook é situação, não declaração.
@@ -717,7 +717,7 @@ Notas Claude Code: Normalizar áudio da voz para -12 LUFS. EQ: ligeiro boost ent
 • Frame rate: 30fps
 • Codec: H.264
 • Bitrate: mínimo 8 Mbps para Instagram
-• Formato de entrega: .mp4"
+• Formato de entrega: .mp4",false
 a375b25a-a099-48c8-aa73-af4ac4c9fc04,2026-06-06T14:32:22.063Z,"Do Zero — Script: Script 1
 [HOOK — 00:00–00:03]
 Já pagaste ","[""launch_community"",""renovacao"",""saas_brand_awareness"",""founder_journey"",""lifestyle_home""]",28,60s,instagram,"# PASSO 1 — PADRÕES EXTRAÍDOS
@@ -1458,7 +1458,7 @@ EXPORT: H.264, 8Mbps, para Instagram Reels
 - Calendário físico (bloco ou de parede)
 
 **LUT:**
-- lut_doors_documental.cube — a criar: base neutra, shadows levantados, desaturação subtil"
+- lut_doors_documental.cube — a criar: base neutra, shadows levantados, desaturação subtil",false
 2df96f4e-d4ad-4081-bb31-d1faa02eeea2,2026-06-06T13:47:00.048Z,Script Personalizado,"[""launch_community"",""renovacao"",""founder_journey"",""lifestyle_home"",""saas_brand_awareness""]",28,60s,instagram,"## Passo 1 — Padrões extraídos
 
 1. **Hook é facto ou situação concreta em ≤6 palavras** — não pergunta, não conceito. O viewer já está dentro da cena antes de perceber que está a ver um vídeo.
@@ -2101,7 +2101,7 @@ Notas Claude Code: fade-out de 1.5s. Vídeo termina em silêncio quase completo 
 • 9:16 nativo. Safe zone de texto: margem lateral 8%, margem superior/inferior 12%.
 
 **RESOLUÇÃO**
-• Mínimo 1080×1920. Preferência 4K downscalado para maior latitude de corte em post."
+• Mínimo 1080×1920. Preferência 4K downscalado para maior latitude de corte em post.",false
 268a9cee-b75a-4250-af3b-2c832ea3bf91,2026-06-06T13:32:28.016Z,Do Zero — Quero vídeo introdutório para a minha página de la,"[""launch_community"",""renovacao"",""founder_journey"",""lifestyle_home"",""saas_brand_awareness""]",28,60s,instagram,"# PASSO 1 — PADRÕES EXTRAÍDOS
 
 **1. Hook de contraste visual imediato (Renovação & Aspiração Residencial)**
@@ -2967,7 +2967,7 @@ nota: ausência de música é uma decisão criativa activa — não adicionar na
 
 ---
 
-## MOTION"
+## MOTION",false
 beebfb1f-f6c1-4639-82d2-401ff14e60ec,2026-06-06T10:40:39.587Z,"Do Zero — Quero fazer o vídeo de introdução, o lançamento aq","[""launch_community"",""renovacao"",""founder_journey"",""saas_brand_awareness"",""lifestyle_home""]",28,60s,instagram,"# PASSO 1 — PADRÕES EXTRAÍDOS
 
 **1. Hook com contraste visual imediato (justus_reid, eduarda.granado)**
@@ -3790,7 +3790,7 @@ data-track-index=""0""
 src: [black frame]
 transition: fade to black 0.3s
 ```
-Nota Claude Code"
+Nota Claude Code",false
 64317c8d-3d5d-444e-87d8-74448e6e409a,2026-06-05T17:56:05.993Z,Tu não estás sozinho,"[""launch_community""]",3,60s,instagram,,"# BRIEF TÉCNICO — DOORS V1
 ## ""Tu não estás sozinho""
 ### Instagram Reels | 60s | Porto/Norte de Portugal
@@ -4256,4 +4256,4 @@ Nota Claude Code: ""LISTA"" em cor de destaque (cor primária da marca DOORS). S
 • Alternativa: Helvetica Neue Bold + Regular
 
 **OVERLAYS / MOTION GRAPHICS:**
-• Logót"
+• Logót",false

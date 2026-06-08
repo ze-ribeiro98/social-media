@@ -10,6 +10,7 @@ import {
   Settings2,
   HelpCircle,
   Clapperboard,
+  Video,
 } from "lucide-react";
 import {
   Sidebar,
@@ -27,6 +28,7 @@ import {
 const resultados = [
   { title: "Vídeos", href: "/videos", icon: Film },
   { title: "Produção", href: "/producao", icon: Clapperboard },
+  { title: "Editor de Vídeo", href: "/video", icon: Video },
   { title: "Síntese", href: "/sintese", icon: Sparkles },
 ];
 

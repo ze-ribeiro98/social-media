@@ -157,6 +157,9 @@ Dados reais quando fazem sentido. Zero jargão de startup.
 Vocabulário coloquial PT europeu: "pá", "é que", "olha", "já sabes como é", "não brinques"
 Tom: sério mas próximo. Honesto. Directo.
 
+CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
+O criador grava sozinho, sem equipa. Optimiza o script para que seja possível filmar tudo em 30–45 minutos, idealmente com um único setup de câmara. O script não deve exigir mais de 5–6 clips distintos no total.
+
 MARCA:
 ${formatBrandContext(params.brandProfile)}
 
@@ -226,6 +229,9 @@ ${videosText}`;
       : "Instagram Reels e TikTok";
 
   const prompt = `${params.template.rolePrompt}
+
+CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
+O José grava sozinho, sem equipa, num bloco de 30–45 minutos. O brief deve minimizar o número de clips distintos (máximo 5–6), evitar mudanças de outfit desnecessárias, preferir um único setup de câmara com cortes internos, e indicar quando clips podem ser gravados no mesmo take.
 
 CONTEXTO DA MARCA:
 ${formatBrandContext(params.brandProfile)}
@@ -333,6 +339,9 @@ Frases curtas. Pausa antes de concluir. Nunca explica demais.
 Dados reais quando fazem sentido. Zero jargão de startup.
 Vocabulário coloquial PT europeu: "pá", "é que", "olha", "já sabes como é", "não brinques"
 Tom: sério mas próximo. Honesto. Directo.
+
+CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
+O criador grava sozinho, sem equipa. Optimiza o script para que seja possível filmar tudo em 30–45 minutos, idealmente com um único setup de câmara. O script não deve exigir mais de 5–6 clips distintos no total.
 
 MARCA:
 ${formatBrandContext(params.brandProfile)}
