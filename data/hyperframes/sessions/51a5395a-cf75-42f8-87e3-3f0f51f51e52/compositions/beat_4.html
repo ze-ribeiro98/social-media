@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>DOORS — Beat 4/6 — Agravamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --color-bg:       #1A1A2E;
+      --color-bg-alt:   #F4F1EC;
+      --color-accent:   #C9A84C;
+      --color-text:     #EDEDE9;
+      --color-text-dark:#1A1A2E;
+      --color-alert:    #C0392B;
+      --tracking-label: 0.12em;
+      --tracking-overlay: 0.05em;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-size: 28px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .clip {
+      position: absolute;
+    }
+
+    video.clip {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Overlay escuro base para legibilidade */
+    .video-overlay-gradient {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 26, 46, 0.55) 0%,
+        rgba(26, 26, 46, 0.20) 40%,
+        rgba(26, 26, 46, 0.20) 60%,
+        rgba(26, 26, 46, 0.65) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Texto principal de overlay */
+    .text-overlay {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 72px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-overlay);
+      color: var(--color-text);
+      line-height: 1.05;
+      padding: 0 80px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .text-overlay-accent {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 72px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-overlay);
+      color: var(--color-accent);
+      line-height: 1.05;
+      padding: 0 80px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Sublinha decorativa */
+    .accent-bar {
+      position: absolute;
+      height: 4px;
+      background-color: var(--color-accent);
+      z-index: 10;
+      opacity: 0;
+      transform-origin: left center;
+    }
+
+    /* Label de contagem / contexto */
+    .label {
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 300;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--color-text);
+      opacity: 0;
+    }
+
+    /* Handle / rodapé */
+    .handle-label {
+      position: absolute;
+      bottom: 90px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 300;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--color-text);
+      opacity: 0.45;
+      z-index: 20;
+    }
+
+    /* Beat counter */
+    .beat-counter {
+      position: absolute;
+      top: 72px;
+      right: 72px;
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 300;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--color-text);
+      opacity: 0.4;
+      z-index: 20;
+    }
+
+    /* Marca lateral esquerda */
+    .brand-mark {
+      position: absolute;
+      top: 72px;
+      left: 72px;
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--color-accent);
+      opacity: 0;
+      z-index: 20;
+    }
+
+    /* Linha tensão horizontal */
+    .tension-line {
+      position: absolute;
+      left: 72px;
+      height: 2px;
+      background: var(--color-accent);
+      z-index: 10;
+      opacity: 0;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Caixa de dado — "2 CASOS" */
+    .data-box {
+      position: absolute;
+      z-index: 15;
+      opacity: 0;
+      text-align: center;
+    }
+
+    .data-box .data-number {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 112px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-overlay);
+      color: var(--color-accent);
+      line-height: 1;
+      display: block;
+    }
+
+    .data-box .data-label {
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 300;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--color-text);
+      opacity: 0.7;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* Separador visual jump cut */
+    .jump-cut-flash {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="beat_4"
+    data-start="0"
+    data-duration="12"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- ═══════════════════════════════════════════════════
+         TRACK 0 — VÍDEO PRINCIPAL
+    ═══════════════════════════════════════════════════ -->
+    <video
+      class="clip"
+      src="media/clip_04_doors.mp4"
+      muted
+      playsinline
+      data-track-index="0"
+      data-start="0"
+      data-duration="12"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"
+    ></video>
+
+    <!-- Gradiente de profundidade sobre o vídeo -->
+    <div class="video-overlay-gradient"></div>
+
+    <!-- ═══════════════════════════════════════════════════
+         TRACK 4 — BGM (sobe ligeiramente neste beat)
+    ═══════════════════════════════════════════════════ -->
+    <audio
+      src="media/bgm.mp3"
+      data-track-index="4"
+      data-start="0"
+      data-duration="12"
+      data-volume="0.30"
+      loop
+    ></audio>
+
+    <!-- ═══════════════════════════════════════════════════
+         ELEMENTOS FIXOS DE UI
+    ═══════════════════════════════════════════════════ -->
+    <div class="brand-mark" id="brandMark">DOORS</div>
+    <div class="beat-counter">04 / 06</div>
+    <div class="handle-label">@doors.pt</div>
+
+    <!-- ═══════════════════════════════════════════════════
+         FLASH DE JUMP CUT — separa os dois argumentos
+         (~7.5s — antes de "E também não penses...")
+    ═══════════════════════════════════════════════════ -->
+    <div class="jump-cut-flash" id="jumpCutFlash"></div>
+
+    <!-- ═══════════════════════════════════════════════════
+         OVERLAYS DE TEXTO — SEQUÊNCIA NARRATIVA
+
+         Timing baseado no voiceover (~12s total):
+         0.0s  — "E da noite para o dia tu és um gestor de obra."
+         2.2s  — "A coordenar toda a gente."
+         3.5s  — "Só para não atrasar meses àquilo..."
+         5.2s  — "E tu não pediste isto!" → OVERLAY PRINCIPAL
+         6.8s  — "Tu não esperavas que ao contratar..."
+         7.5s  — JUMP CUT FLASH
+         8.3s  — (pausa 0.8s implícita no ritmo)
+         8.8s  — "E também não penses que isto são casos pontuais..."
+         10.5s — "Só no meu círculo conheço dois casos assim." → DATA BOX
+    ═══════════════════════════════════════════════════ -->
+
+    <!-- OVERLAY 1 — "GESTOR DE OBRA" (0.8s → 2.0s) -->
+    <div
+      class="text-overlay clip"
+      id="overlay1"
+      data-start="0.8"
+      data-duration="1.8"
+      style="top: 280px; left: 0;"
+    >GESTOR<br>DE OBRA.</div>
+
+    <!-- Barra acento sob overlay 1 -->
+    <div
+      class="accent-bar clip"
+      id="accentBar1"
+      data-start="0.8"
+      data-duration="1.8"
+      style="top: 500px; left: 200px; width: 680px;"
+    ></div>
+
+    <!-- OVERLAY 2 — "A COORDENAR TODA A GENTE." (2.4s → 1.6s) -->
+    <div
+      class="text-overlay clip"
+      id="overlay2"
+      data-start="2.4"
+      data-duration="1.4"
+      style="top: 280px; left: 0; font-size: 60px;"
+    >A COORDENAR<br>TODA A GENTE.</div>
+
+    <!-- OVERLAY PRINCIPAL — "NÃO PEDISTE ISTO." (5.2s → 2.0s) -->
+    <!-- Entra sobre "E tu não pediste isto!" — terço superior, centrado -->
+    <div
+      class="text-overlay clip"
+      id="overlayMain"
+      data-start="5.2"
+      data-duration="2.0"
+      style="top: 220px; left: 0; font-size: 80px; color: var(--color-text); line-height: 1.0;"
+    >NÃO<br>PEDISTE<br>ISTO.</div>
+
+    <!-- Barra tensão sob overlay principal -->
+    <div
+      class="tension-line clip"
+      id="tensionLineMain"
+      data-start="5.2"
+      data-duration="2.0"
+      style="top: 590px; width: 520px; left: 280px;"
+    ></div>
+
+    <!-- OVERLAY 3 — "NÃO ESPERAVAS ISTO." (6.9s → 1.2s) -->
+    <div
+      class="text-overlay clip"
+      id="overlay3"
+      data-start="6.9"
+      data-duration="1.2"
+      style="top: 280px; left: 0; font-size: 52px; color: var(--color-text); opacity: 0;"
+    >NÃO<br>ESPERAVAS<br>ISTO.</div>
+
+    <!-- OVERLAY 4 — "NÃO SÃO CASOS PONTUAIS." (8.8s → 1.5s) -->
+    <div
+      class="text-overlay clip"
+      id="overlay4"
+      data-start="8.8"
+      data-duration="1.5"
+      style="top: 260px; left: 0; font-size: 58px;"
+    >NÃO SÃO<br>CASOS<br>PONTUAIS.</div>
+
+    <!-- DATA BOX — "2 CASOS" (10.5s → 1.3s) -->
+    <div
+      class="data-box clip"
+      id="dataBox"
+      data-start="10.5"
+      data-duration="1.3"
+      style="top: 230px; left: 0; width: 100%; text-align: center;"
+    >
+      <span class="data-number">2</span>
+      <span class="data-label">casos no mesmo círculo</span>
+    </div>
+
+    <!-- Label contextual sob data box -->
+    <div
+      class="label clip"
+      id="dataLabel"
+      data-start="10.5"
+      data-duration="1.3"
+      style="position:absolute; top: 510px; left: 0; width: 100%; text-align: center; z-index: 15; font-size: 18px;"
+    >Não são hipotéticos</div>
+
+  </div><!-- /#root -->
+
+  <script>
+    window.addEventListener('load', function () {
+
+      // ─────────────────────────────────────────────
+      // UTILIDADES
+      // ─────────────────────────────────────────────
+      function

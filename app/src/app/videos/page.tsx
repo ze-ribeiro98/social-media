@@ -329,7 +329,7 @@ function VideosContent() {
             )}
 
             {configs.length === 0 && (
-              <span className="text-[11px] text-amber-500/80">Cria uma Config em Configurações primeiro.</span>
+              <span className="text-xs text-amber-500/80">Cria uma Config em Configurações primeiro.</span>
             )}
           </div>
         </div>
@@ -365,11 +365,11 @@ function VideosContent() {
           <div className="flex items-center gap-2">
             <Eye className="h-4 w-4 text-teal-400" />
             <span className="text-sm font-medium text-teal-200">Análise Visual Retroativa</span>
-            <Badge className="text-[10px] bg-teal-500/15 text-teal-300 border-teal-500/20">
+            <Badge className="text-xs bg-teal-500/15 text-teal-300 border-teal-500/20">
               {pendingVisualVideos.length} vídeos sem análise visual
             </Badge>
           </div>
-          <p className="text-[11px] text-muted-foreground/70">
+          <p className="text-xs text-muted-foreground/70">
             Estes vídeos têm análise Gemini mas não têm análise visual detalhada (câmara, cortes, captions, áudio).
             Re-analisa retroativamente — sem repetir o texto Gemini nem os conceitos Claude.
           </p>
@@ -462,17 +462,17 @@ function VideosContent() {
             <button
               type="button"
               onClick={selectAll}
-              className="text-[11px] text-muted-foreground/60 hover:text-foreground transition-colors"
+              className="text-xs text-muted-foreground/60 hover:text-foreground transition-colors"
             >
               Selecionar todos
             </button>
             {selectedIds.size > 0 && (
               <>
-                <span className="text-white/20 text-[11px]">·</span>
+                <span className="text-white/20 text-xs">·</span>
                 <button
                   type="button"
                   onClick={clearSelection}
-                  className="text-[11px] text-muted-foreground/60 hover:text-foreground transition-colors flex items-center gap-0.5"
+                  className="text-xs text-muted-foreground/60 hover:text-foreground transition-colors flex items-center gap-0.5"
                 >
                   <X className="h-3 w-3" /> Limpar ({selectedIds.size})
                 </button>
@@ -568,36 +568,36 @@ function VideosContent() {
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1"><Heart className="h-3 w-3" />{formatViews(video.likes)}</span>
                     <span className="inline-flex items-center gap-1"><MessageCircle className="h-3 w-3" />{formatViews(video.comments)}</span>
-                    <span className="ml-auto text-[10px]">{video.datePosted}</span>
+                    <span className="ml-auto text-xs">{video.datePosted}</span>
                   </div>
 
                   {analyzed ? (
                     <>
                       {video.configName && (
-                        <Badge variant="secondary" className="rounded-md text-[10px] bg-white/[0.05] border border-white/[0.06] text-muted-foreground">
+                        <Badge variant="secondary" className="rounded-md text-xs bg-white/[0.05] border border-white/[0.06] text-muted-foreground">
                           {video.configName}
                         </Badge>
                       )}
                       <div className="flex gap-1.5 pt-1 flex-wrap">
-                        <Button variant="ghost" size="sm" onClick={() => openModal(video, "analysis")} className="flex-1 min-w-[72px] rounded-xl text-[11px] h-7 gap-1 glass border-white/[0.06] text-muted-foreground hover:text-foreground">
+                        <Button variant="ghost" size="sm" onClick={() => openModal(video, "analysis")} className="flex-1 min-w-[72px] rounded-xl text-xs h-7 gap-1 glass border-white/[0.06] text-muted-foreground hover:text-foreground">
                           <Search className="h-3 w-3" />Analysis
                         </Button>
                         {parseVisualAnalysis(video.visualAnalysis) && (
-                          <Button variant="ghost" size="sm" onClick={() => openModal(video, "visual")} className="flex-1 min-w-[72px] rounded-xl text-[11px] h-7 gap-1 glass border-white/[0.06] text-teal-400/80 hover:text-teal-300">
+                          <Button variant="ghost" size="sm" onClick={() => openModal(video, "visual")} className="flex-1 min-w-[72px] rounded-xl text-xs h-7 gap-1 glass border-white/[0.06] text-teal-400/80 hover:text-teal-300">
                             <LayoutList className="h-3 w-3" />Visual
                           </Button>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => openModal(video, "concepts")} className="flex-1 min-w-[72px] rounded-xl text-[11px] h-7 gap-1 glass border-white/[0.06] text-muted-foreground hover:text-foreground">
+                        <Button variant="ghost" size="sm" onClick={() => openModal(video, "concepts")} className="flex-1 min-w-[72px] rounded-xl text-xs h-7 gap-1 glass border-white/[0.06] text-muted-foreground hover:text-foreground">
                           <Sparkles className="h-3 w-3" />Concepts
                         </Button>
                       </div>
                     </>
                   ) : (
                     <div className="flex items-center justify-between pt-1">
-                      <Badge className="rounded-md text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/20">
+                      <Badge className="rounded-md text-xs bg-amber-500/15 text-amber-300 border border-amber-500/20">
                         Por analisar
                       </Badge>
                       <Button
@@ -605,7 +605,7 @@ function VideosContent() {
                         size="sm"
                         onClick={() => runAnalysis([video.id])}
                         disabled={analyzing || !analyzeConfig}
-                        className="rounded-xl text-[11px] h-7 gap-1 glass border-white/[0.06] text-purple-300 hover:text-purple-200"
+                        className="rounded-xl text-xs h-7 gap-1 glass border-white/[0.06] text-purple-300 hover:text-purple-200"
                       >
                         <Wand2 className="h-3 w-3" />Analisar
                       </Button>

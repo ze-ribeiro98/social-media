@@ -61,16 +61,16 @@ export function CookiesPanel() {
         <Cookie className="h-4 w-4 text-amber-400 shrink-0" />
         <div className="flex-1">
           <p className="text-sm font-medium">Login do Instagram (cookies)</p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Necessário para recolher reels do Instagram. O TikTok não precisa.
           </p>
         </div>
         {status?.exists ? (
-          <Badge className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/20 text-[10px]">
+          <Badge className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/20 text-xs">
             <CheckCircle2 className="h-3 w-3 mr-1" /> {status.cookieCount} cookies
           </Badge>
         ) : (
-          <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/20 text-[10px]">
+          <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/20 text-xs">
             Em falta
           </Badge>
         )}
@@ -79,12 +79,12 @@ export function CookiesPanel() {
 
       {open && (
         <div className="border-t border-white/[0.06] p-4 space-y-3">
-          <ol className="text-[11px] text-muted-foreground space-y-1 list-decimal pl-4">
+          <ol className="text-xs text-muted-foreground space-y-1 list-decimal pl-4">
             <li>Instala uma extensão de exportação de cookies (ex.: &quot;Get cookies.txt&quot;) no teu browser.</li>
             <li>Faz login em <span className="text-foreground/80">instagram.com</span> e exporta os cookies no formato Netscape.</li>
             <li>Cola o conteúdo do ficheiro <span className="font-mono">cookies.txt</span> aqui e guarda.</li>
           </ol>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Alternativa: define <span className="font-mono">YTDLP_COOKIES_FROM_BROWSER=chrome</span> (ou firefox/safari) no .env.
           </p>
           <Textarea
@@ -92,7 +92,7 @@ export function CookiesPanel() {
             onChange={(e) => setContent(e.target.value)}
             rows={6}
             placeholder="# Netscape HTTP Cookie File&#10;.instagram.com	TRUE	/	TRUE	...	sessionid	..."
-            className="font-mono text-[10px]"
+            className="font-mono text-xs"
           />
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={handleSave} disabled={saving || !content.trim()} className="gap-1.5">

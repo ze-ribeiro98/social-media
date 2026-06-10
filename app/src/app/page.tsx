@@ -111,7 +111,7 @@ export default function HomePage() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/15 border border-purple-500/20 mb-3">
               <step.icon className="h-4 w-4 text-purple-400" />
             </div>
-            <p className="text-[10px] font-semibold text-purple-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-purple-400 uppercase tracking-wider">
               Passo {step.n}
             </p>
             <h2 className="text-sm font-semibold mt-1 group-hover:text-purple-300 transition-colors">
@@ -143,7 +143,7 @@ export default function HomePage() {
         </ul>
       </div>
 
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 text-xs text-muted-foreground space-y-2">
+      <div className="glass rounded-2xl p-5 text-xs text-muted-foreground space-y-2">
         <p className="font-medium text-foreground/80">O que afeta o quê</p>
         <ul className="space-y-1 list-disc list-inside leading-relaxed">
           <li>

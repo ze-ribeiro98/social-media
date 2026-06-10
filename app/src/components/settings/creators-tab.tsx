@@ -309,7 +309,7 @@ export function CreatorsTab() {
                       <button
                         type="button"
                         onClick={handleLookup}
-                        className="text-[11px] text-red-400/70 hover:text-red-300 shrink-0"
+                        className="text-xs text-red-400/70 hover:text-red-300 shrink-0"
                       >
                         Tentar novamente
                       </button>
@@ -344,7 +344,7 @@ export function CreatorsTab() {
                     />
                   )}
                   {!editing && form.platform === "tiktok" && form.category && !form.category.toLowerCase().includes("tiktok") && (
-                    <p className="mt-1 text-[11px] text-amber-400/70">
+                    <p className="mt-1 text-xs text-amber-400/70">
                       Dica: inclui &quot;tiktok&quot; no nome da categoria para o sistema identificar a plataforma automaticamente.
                     </p>
                   )}
@@ -418,7 +418,7 @@ export function CreatorsTab() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold hover:text-purple-400 transition-colors">@{creator.username}</p>
-                    <Badge variant="secondary" className="mt-0.5 rounded-md text-[10px] bg-white/[0.05] border border-white/[0.06]">
+                    <Badge variant="secondary" className="mt-0.5 rounded-md text-xs bg-white/[0.05] border border-white/[0.06]">
                       {creator.category}
                     </Badge>
                   </div>
@@ -459,23 +459,23 @@ export function CreatorsTab() {
                     <div className="rounded-xl bg-black/20 border border-white/[0.04] p-2.5 text-center">
                       <UserCheck className="mx-auto h-3.5 w-3.5 text-blue-400 mb-1" />
                       <p className="text-sm font-bold">{formatNumber(creator.followers)}</p>
-                      <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Followers</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Followers</p>
                     </div>
                   )}
                   <div className="rounded-xl bg-black/20 border border-white/[0.04] p-2.5 text-center">
                     <Film className="mx-auto h-3.5 w-3.5 text-purple-400 mb-1" />
                     <p className="text-sm font-bold">{creator.reelsCount30d}</p>
-                    <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Reels/30d</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">Reels/30d</p>
                   </div>
                   <div className="rounded-xl bg-black/20 border border-white/[0.04] p-2.5 text-center">
                     <Eye className="mx-auto h-3.5 w-3.5 text-emerald-400 mb-1" />
                     <p className="text-sm font-bold">{formatNumber(creator.avgViews30d)}</p>
-                    <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Avg Views</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">Avg Views</p>
                   </div>
                 </div>
               ) : (
                 <div className="mt-4 rounded-xl bg-black/20 border border-white/[0.04] p-3 text-center">
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     No stats yet &mdash; click <RefreshCw className="inline h-3 w-3" /> to scrape
                   </p>
                 </div>
@@ -484,13 +484,13 @@ export function CreatorsTab() {
               {/* Footer: last scraped + view videos */}
               <div className="mt-3 flex items-center justify-between">
                 {creator.lastScrapedAt ? (
-                  <p className="text-[10px] text-muted-foreground/60">
+                  <p className="text-xs text-muted-foreground/60">
                     Scraped {new Date(creator.lastScrapedAt).toLocaleDateString()}
                   </p>
                 ) : <span />}
                 <Link
                   href={`/videos?creator=${creator.username}`}
-                  className="inline-flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-purple-400 hover:text-purple-300 transition-colors"
                 >
                   View videos <ExternalLink className="h-3 w-3" />
                 </Link>

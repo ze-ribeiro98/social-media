@@ -49,7 +49,7 @@ function NavSection({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-3">
+      <SidebarGroupLabel className="text-xs uppercase tracking-wider text-muted-foreground/80 px-3 font-medium">
         {label}
       </SidebarGroupLabel>
       <SidebarGroupContent>
@@ -68,7 +68,7 @@ function NavSection({
                 >
                   <Link href={item.href}>
                     <item.icon className="h-4 w-4" />
-                    <span className="text-[13px]">{item.title}</span>
+                    <span className="text-sm">{item.title}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -104,7 +104,7 @@ export function AppSidebar() {
           </div>
           <div>
             <h1 className="text-sm font-semibold tracking-tight">Virality System</h1>
-            <p className="text-[11px] text-muted-foreground">Reels & TikTok AI</p>
+            <p className="text-xs text-muted-foreground">Reels & TikTok AI</p>
           </div>
         </Link>
       </SidebarHeader>
@@ -116,8 +116,8 @@ export function AppSidebar() {
       </SidebarContent>
       {lastRun && (
         <SidebarFooter className="px-5 py-4">
-          <p className="text-[11px] text-muted-foreground">
-            Último vídeo: <span className="text-foreground/70">{lastRun}</span>
+          <p className="text-xs text-muted-foreground">
+            Último vídeo: <span className="text-foreground/80">{lastRun}</span>
           </p>
         </SidebarFooter>
       )}

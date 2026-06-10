@@ -318,7 +318,7 @@ export async function POST(request: Request) {
           v.analysis &&
           (!body.onlyStructured || v.visualAnalysis)
       );
-      pool = [...pool].sort((a, b) => b.views - a.views);
+      pool = [...pool].sort((a, b) => b.views - a.views).slice(0, 7);
 
       if (pool.length === 0) return null;
 

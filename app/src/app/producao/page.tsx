@@ -19,6 +19,7 @@ import {
   Wand2,
   Video,
   GitBranch,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -154,9 +155,9 @@ function StepCard({
           {detail}
         </p>
         {subDetail && status !== "empty" && (
-          <p className="text-[11px] text-muted-foreground/50">{subDetail}</p>
+          <p className="text-xs text-muted-foreground/50">{subDetail}</p>
         )}
-        <p className="text-[11px] text-muted-foreground/40 italic">{tip}</p>
+        <p className="text-xs text-muted-foreground/40 italic">{tip}</p>
       </div>
     </div>
   );
@@ -181,7 +182,7 @@ function ContextRow({ field }: { field: ContextField }) {
           <span className="text-xs font-medium text-foreground/80">{field.label}</span>
           <ExternalLink className="h-3 w-3 text-muted-foreground/30 opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-        <p className={`text-[11px] mt-0.5 truncate ${field.status === "empty" ? "text-white/25 italic" : "text-muted-foreground/50"}`}>
+        <p className={`text-xs mt-0.5 truncate ${field.status === "empty" ? "text-white/25 italic" : "text-muted-foreground/50"}`}>
           {field.preview}
         </p>
       </div>
@@ -199,6 +200,9 @@ export default function ProducaoPage() {
   const [briefRefineInput, setBriefRefineInput] = useState<Record<string, string>>({});
   const [briefRefining, setBriefRefining] = useState<Record<string, boolean>>({});
   const [briefRefineError, setBriefRefineError] = useState<Record<string, string>>({});
+  const [briefRegenInput, setBriefRegenInput] = useState<Record<string, string>>({});
+  const [briefRegen, setBriefRegen] = useState<Record<string, boolean>>({});
+  const [briefRegenError, setBriefRegenError] = useState<Record<string, string>>({});
   const [readiness, setReadiness] = useState<Readiness | null>(null);
   const [contextFields, setContextFields] = useState<ContextField[]>([]);
   const [loading, setLoading] = useState(true);
@@ -419,6 +423,42 @@ export default function ProducaoPage() {
     }
   }
 
+  async function handleRegenBrief(brief: BriefWithRefinements) {
+    const versionIdx = briefVersions[brief.id] ?? -1;
+    const source = versionIdx >= 0 ? (brief.refinements.sort((a, b) => a.version - b.version)[versionIdx] ?? brief) : brief;
+    const cats: string[] = (() => { try { return JSON.parse(brief.categoriesUsed) as string[]; } catch { return [brief.categoriesUsed]; } })();
+    setBriefRegen((p) => ({ ...p, [brief.id]: true }));
+    setBriefRegenError((p) => ({ ...p, [brief.id]: "" }));
+    try {
+      const res = await fetch("/api/production/regen-brief", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          briefId: brief.id,
+          scriptReescrito: source.scriptReescrito ?? "",
+          filmingGuide: source.filmingGuide ?? "",
+          userHint: briefRegenInput[brief.id]?.trim() || undefined,
+          categories: cats,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setBriefRegenError((p) => ({ ...p, [brief.id]: data.error || "Erro" })); return; }
+      // The API already saved the refinement; reload briefs list
+      const freshRes = await fetch("/api/production?list=briefs");
+      const freshBriefs = await freshRes.json() as BriefWithRefinements[];
+      setBriefs(freshBriefs);
+      const updatedBrief = freshBriefs.find(b => b.id === brief.id);
+      if (updatedBrief) {
+        setBriefVersions((p) => ({ ...p, [brief.id]: updatedBrief.refinements.length - 1 }));
+      }
+      setBriefRegenInput((p) => ({ ...p, [brief.id]: "" }));
+    } catch (e) {
+      setBriefRegenError((p) => ({ ...p, [brief.id]: e instanceof Error ? e.message : "Erro" }));
+    } finally {
+      setBriefRegen((p) => ({ ...p, [brief.id]: false }));
+    }
+  }
+
   async function handleRefine() {
     if (!result || !refinementInput.trim()) return;
     setRefining(true);
@@ -450,7 +490,7 @@ export default function ProducaoPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-8 space-y-6">
+    <div className="space-y-6">
 
       {/* ── Header ── */}
       <div className="flex items-center gap-3">
@@ -466,7 +506,7 @@ export default function ProducaoPage() {
       </div>
 
       {/* ── Guia de preparação ── */}
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         <div className="px-4 py-3 flex items-center justify-between border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">
@@ -542,7 +582,7 @@ export default function ProducaoPage() {
 
         {!loading && readySteps < 4 && (
           <div className="px-4 py-3 bg-amber-500/[0.04] border-t border-amber-500/10">
-            <p className="text-[11px] text-amber-300/60">
+            <p className="text-xs text-amber-300/60">
               {collectStep === "empty"
                 ? "Começa pelo passo 1 — sem vídeos recolhidos não há referências para o brief."
                 : videosStep === "empty"
@@ -556,11 +596,11 @@ export default function ProducaoPage() {
       </div>
 
       {/* ── Mapa de contexto ── */}
-      <div className="rounded-2xl border border-white/[0.08] overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={() => setContextOpen((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] transition-colors"
+          className="w-full flex items-center justify-between px-4 py-3 hover:bg-white/[0.05] transition-colors"
         >
           <div className="flex items-center gap-2">
             <Map className="h-3.5 w-3.5 text-muted-foreground/50" />
@@ -568,7 +608,7 @@ export default function ProducaoPage() {
               Mapa de contexto — o que vai para o prompt
             </span>
             {!loading && (
-              <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
+              <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
                 contextOk === contextTotal ? "bg-green-500/10 text-green-400" :
                 contextOk > contextTotal / 2 ? "bg-amber-500/10 text-amber-400" :
                 "bg-white/5 text-white/30"
@@ -578,7 +618,7 @@ export default function ProducaoPage() {
             )}
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-muted-foreground/40">
+            <span className="text-xs text-muted-foreground/40">
               {contextOpen ? "comprimir" : "expandir"}
             </span>
             {contextOpen ? (
@@ -599,11 +639,11 @@ export default function ProducaoPage() {
                   const groupOk = fields.filter((f) => f.status === "ok").length;
                   return (
                     <div key={group}>
-                      <div className="flex items-center justify-between px-4 py-2 bg-white/[0.015]">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/50">
+                      <div className="flex items-center justify-between px-4 py-2 bg-white/[0.04]">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/50">
                           {group}
                         </span>
-                        <span className={`text-[10px] ${groupOk === fields.length ? "text-green-400/50" : "text-amber-400/50"}`}>
+                        <span className={`text-xs ${groupOk === fields.length ? "text-green-400/50" : "text-amber-400/50"}`}>
                           {groupOk}/{fields.length}
                         </span>
                       </div>
@@ -615,8 +655,8 @@ export default function ProducaoPage() {
                 })}
               </div>
             )}
-            <div className="px-4 py-3 border-t border-white/[0.06] bg-white/[0.01]">
-              <p className="text-[11px] text-muted-foreground/40">
+            <div className="px-4 py-3 border-t border-white/[0.06] bg-white/[0.03]">
+              <p className="text-xs text-muted-foreground/40">
                 Clica em qualquer campo para ir directamente à sua edição em Configurações.
                 Os campos ● verde estão preenchidos · ● âmbar estão parcialmente preenchidos · ● cinza estão vazios.
               </p>
@@ -651,7 +691,7 @@ export default function ProducaoPage() {
                 </button>
               ))}
             </div>
-            <p className="text-[10px] text-muted-foreground/50">
+            <p className="text-xs text-muted-foreground/50">
               {generationMode === "script"
                 ? "Adapta um script existente (V1–V8) com base nos vídeos virais de referência."
                 : "Cria um script original de raiz — dá apenas uma indicação do tema e o Claude faz o resto."}
@@ -679,21 +719,21 @@ export default function ProducaoPage() {
             </Select>
 
             {selectedScript !== "custom" && activeScript && !activeScript.isPlaceholder && (
-              <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 space-y-2">
+              <div className="rounded-xl border border-white/[0.10] bg-white/[0.05] p-4 space-y-2">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex flex-wrap gap-2">
                     {activeScript.mode && (
-                      <span className={`text-[11px] border rounded-md px-2 py-0.5 ${MODE_COLOR[activeScript.mode] || "bg-white/5 text-muted-foreground border-white/10"}`}>
+                      <span className={`text-xs border rounded-md px-2 py-0.5 ${MODE_COLOR[activeScript.mode] || "bg-white/5 text-muted-foreground border-white/10"}`}>
                         {activeScript.mode}
                       </span>
                     )}
                     {activeScript.ctaLevel && (
-                      <span className="text-[11px] border border-white/10 bg-white/5 text-muted-foreground rounded-md px-2 py-0.5">
+                      <span className="text-xs border border-white/10 bg-white/5 text-muted-foreground rounded-md px-2 py-0.5">
                         {CTA_LABEL[activeScript.ctaLevel] || activeScript.ctaLevel}
                       </span>
                     )}
                     {isScriptModified && (
-                      <span className="text-[11px] border border-amber-500/30 bg-amber-500/10 text-amber-400 rounded-md px-2 py-0.5">
+                      <span className="text-xs border border-amber-500/30 bg-amber-500/10 text-amber-400 rounded-md px-2 py-0.5">
                         Modificado
                       </span>
                     )}
@@ -704,7 +744,7 @@ export default function ProducaoPage() {
                       variant="ghost"
                       onClick={handleSaveScript}
                       disabled={savingScript}
-                      className="h-6 text-[11px] px-2 rounded-lg glass border-white/[0.08] text-amber-400 hover:text-amber-300 gap-1"
+                      className="h-6 text-xs px-2 rounded-lg glass border-white/[0.08] text-amber-400 hover:text-amber-300 gap-1"
                     >
                       {savingScript ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
                       Guardar
@@ -724,7 +764,7 @@ export default function ProducaoPage() {
             )}
 
             {selectedScript !== "custom" && activeScript?.isPlaceholder && (
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.01] p-4 flex items-center gap-3">
+              <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-4 flex items-center gap-3">
                 <AlertCircle className="h-4 w-4 text-amber-400/60 shrink-0" />
                 <p className="text-xs text-white/40 flex-1">Este script ainda não foi preenchido.</p>
                 <Link href="/configuracoes?tab=scripts" className="text-xs text-amber-400/70 hover:text-amber-300 flex items-center gap-1">
@@ -756,7 +796,7 @@ export default function ProducaoPage() {
               onChange={(e) => setBriefHint(e.target.value)}
               className="text-sm"
             />
-            <p className="text-[10px] text-muted-foreground/50">
+            <p className="text-xs text-muted-foreground/50">
               Descreve o tema, a intenção ou o gancho do vídeo. Não precisas de script — o Claude cria tudo de raiz com base nos vídeos virais das categorias que seleccionares.
             </p>
           </div>
@@ -789,7 +829,7 @@ export default function ProducaoPage() {
                       }`}
                     >
                       <div className="font-medium">{cat.displayName}</div>
-                      <div className={`mt-0.5 text-[10px] ${hasAnalyzed ? "text-green-400/60" : "text-white/25"}`}>
+                      <div className={`mt-0.5 text-xs ${hasAnalyzed ? "text-green-400/60" : "text-white/25"}`}>
                         {stats
                           ? stats.analyzed === 0 ? "Sem vídeos analisados"
                           : `${stats.analyzed} analisados · ${stats.withStructured} visual`
@@ -841,7 +881,7 @@ export default function ProducaoPage() {
                 </button>
                 <span className="text-xs text-muted-foreground">{onlyStructured ? "Activo" : "Desligado"}</span>
               </div>
-              <p className="text-[10px] text-muted-foreground/50">
+              <p className="text-xs text-muted-foreground/50">
                 {onlyStructured
                   ? "Usa apenas vídeos com análise visual (hooks, cortes, pacing). A análise de texto Gemini é sempre incluída para todos."
                   : "Usa todos os vídeos analisados, mesmo sem análise visual — Editing Spec menos detalhado."}
@@ -865,7 +905,7 @@ export default function ProducaoPage() {
                   </button>
                 ))}
               </div>
-              <p className="text-[10px] text-muted-foreground/50">
+              <p className="text-xs text-muted-foreground/50">
                 {generationMode === "scratch"
                   ? creativityLevel === "fiel"
                     ? "Segue de perto a estrutura mais usada nos vídeos de referência"
@@ -928,7 +968,7 @@ export default function ProducaoPage() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-amber-500/10">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-amber-300">Secção A — Filming Guide</span>
-                <Badge variant="outline" className="text-[10px] border-amber-500/30 text-amber-400/70">{result.videosUsed} vídeos</Badge>
+                <Badge variant="outline" className="text-xs border-amber-500/30 text-amber-400/70">{result.videosUsed} vídeos</Badge>
               </div>
               <CopyButton text={result.filmingGuide} label="Copiar A" />
             </div>
@@ -945,7 +985,7 @@ export default function ProducaoPage() {
           </div>
 
           {/* Refinamento via chat */}
-          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 space-y-3">
+          <div className="glass rounded-2xl p-4 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">
               Refinar com Claude
             </p>
@@ -999,19 +1039,19 @@ export default function ProducaoPage() {
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-medium truncate">{brief.scriptTitle}</p>
                         {brief.readyForVideo && (
-                          <Badge className="text-[9px] bg-purple-500/20 text-purple-300 border-purple-500/30 shrink-0">
+                          <Badge className="text-xs bg-purple-500/20 text-purple-300 border-purple-500/30 shrink-0">
                             Pronto para Vídeo
                           </Badge>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
-                        {cats.map((c) => <Badge key={c} variant="secondary" className="text-[10px]">{c}</Badge>)}
-                        <Badge variant="outline" className="text-[10px]">{brief.targetDuration}</Badge>
-                        <Badge variant="outline" className="text-[10px]">{brief.platform}</Badge>
-                        <Badge variant="outline" className="text-[10px]">{brief.videosUsed} vídeos</Badge>
-                        <span className="text-[10px] text-muted-foreground self-center">{new Date(brief.dateGenerated).toLocaleDateString("pt-PT")}</span>
+                        {cats.map((c) => <Badge key={c} variant="secondary" className="text-xs">{c}</Badge>)}
+                        <Badge variant="outline" className="text-xs">{brief.targetDuration}</Badge>
+                        <Badge variant="outline" className="text-xs">{brief.platform}</Badge>
+                        <Badge variant="outline" className="text-xs">{brief.videosUsed} vídeos</Badge>
+                        <span className="text-xs text-muted-foreground self-center">{new Date(brief.dateGenerated).toLocaleDateString("pt-PT")}</span>
                         {sortedRefs.length > 0 && (
-                          <Badge variant="outline" className="text-[10px] gap-1">
+                          <Badge variant="outline" className="text-xs gap-1">
                             <GitBranch className="h-2.5 w-2.5" />{sortedRefs.length} versão{sortedRefs.length > 1 ? "ões" : ""}
                           </Badge>
                         )}
@@ -1021,7 +1061,7 @@ export default function ProducaoPage() {
                       <Button
                         size="sm"
                         variant={brief.readyForVideo ? "default" : "outline"}
-                        className={`h-7 px-2 text-[10px] gap-1 transition-all ${brief.readyForVideo ? "bg-purple-600 hover:bg-purple-500 text-white" : "opacity-0 group-hover:opacity-100"}`}
+                        className={`h-7 px-2 text-xs gap-1 transition-all ${brief.readyForVideo ? "bg-purple-600 hover:bg-purple-500 text-white" : "opacity-0 group-hover:opacity-100"}`}
                         onClick={() => handleToggleReady(brief.id)}
                         title={brief.readyForVideo ? "Remover do Editor" : "Marcar como Pronto para Vídeo"}
                       >
@@ -1044,7 +1084,7 @@ export default function ProducaoPage() {
                       <div className="flex flex-wrap gap-1.5 pt-3">
                         <button
                           onClick={() => setBriefVersions((p) => ({ ...p, [brief.id]: -1 }))}
-                          className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${activeVerIdx === -1 ? "bg-white/10 text-white" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
+                          className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${activeVerIdx === -1 ? "bg-white/10 text-white" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
                         >
                           v0 original
                         </button>
@@ -1052,7 +1092,7 @@ export default function ProducaoPage() {
                           <button
                             key={ref.id}
                             onClick={() => setBriefVersions((p) => ({ ...p, [brief.id]: i }))}
-                            className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors max-w-[160px] truncate ${activeVerIdx === i ? "bg-purple-500/20 text-purple-300" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors max-w-[160px] truncate ${activeVerIdx === i ? "bg-purple-500/20 text-purple-300" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}
                             title={ref.userPrompt}
                           >
                             v{ref.version} &ldquo;{ref.userPrompt.slice(0, 20)}&rdquo;
@@ -1063,7 +1103,7 @@ export default function ProducaoPage() {
                     {/* Prompt used for this version */}
                     {activeVerIdx >= 0 && sortedRefs[activeVerIdx]?.userPrompt && (
                       <div className="rounded-lg bg-white/[0.03] border border-white/[0.06] px-3 py-2">
-                        <p className="text-[10px] text-muted-foreground/60 uppercase tracking-wider mb-1">Prompt usado nesta versão</p>
+                        <p className="text-xs text-muted-foreground/60 uppercase tracking-wider mb-1">Prompt usado nesta versão</p>
                         <p className="text-xs text-muted-foreground italic">&ldquo;{sortedRefs[activeVerIdx].userPrompt}&rdquo;</p>
                       </div>
                     )}
@@ -1116,6 +1156,34 @@ export default function ProducaoPage() {
                         onClick={() => handleHistoryRefine(brief)}
                       >
                         {briefRefining[brief.id] ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> A refinar…</> : <><Wand2 className="h-3.5 w-3.5" /> Refinar Brief</>}
+                      </Button>
+                    </div>
+
+                    {/* Regenerar Creative Brief */}
+                    <div className="rounded-xl border border-purple-500/20 bg-purple-950/20 p-4 space-y-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-purple-300">Regenerar Creative Brief</p>
+                        <p className="text-xs text-muted-foreground/60 mt-0.5">
+                          Gera um novo Creative Brief leve (script + marca + padrões visuais) no formato HyperFrames. Mantém o script e o Filming Guide.
+                        </p>
+                      </div>
+                      <Textarea
+                        value={briefRegenInput[brief.id] ?? ""}
+                        onChange={(e) => setBriefRegenInput((p) => ({ ...p, [brief.id]: e.target.value }))}
+                        placeholder={`Foco adicional (opcional): ex. "mais ênfase no ritmo de cortes", "tom mais urgente"...`}
+                        className="text-sm resize-none h-16 bg-white/[0.03] border-white/[0.06]"
+                      />
+                      {briefRegenError[brief.id] && (
+                        <p className="text-xs text-red-400">{briefRegenError[brief.id]}</p>
+                      )}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1.5 border-purple-500/30 text-purple-300 hover:bg-purple-500/10"
+                        disabled={briefRegen[brief.id]}
+                        onClick={() => handleRegenBrief(brief)}
+                      >
+                        {briefRegen[brief.id] ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> A regenerar…</> : <><RefreshCw className="h-3.5 w-3.5" /> Regenerar Creative Brief</>}
                       </Button>
                     </div>
                   </CardContent>

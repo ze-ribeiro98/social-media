@@ -7,16 +7,114 @@ export const maxDuration = 300;
 
 const ANTI_SLOP_BRIEF = `PADRÕES PROIBIDOS: "Isso não é X, isso é Y", transições AI ("dito isto", "no fundo", "em essência"), adjectivos AI (robusto, abrangente, transformador), preenchimento (absolutamente, basicamente, essencialmente, obviamente). Cada frase de diálogo deve soar natural se lida em voz alta.`;
 
+type RefineBody = {
+  briefId?: string;
+  scriptReescrito: string;
+  filmingGuide: string;
+  editingSpec: string;
+  instructions: string;
+  scriptTitle: string;
+};
+
+const FIDELITY_RULE = `REGRA FUNDAMENTAL — FIDELIDADE AO ORIGINAL:
+Este é um refinamento cirúrgico, não uma reescrita criativa.
+Preserva rigorosamente: a história central, os exemplos específicos, os dados, o tom, a estrutura narrativa.
+Modifica APENAS o que o utilizador pediu de forma explícita.
+Se a instrução for vaga ("reescreve completo", "refaz", "gera tudo de novo", "com toda a informação"):
+interpreta como "reproduz fielmente o conteúdo existente, corrigindo formatação ou completando o que possa estar em falta" —
+NÃO como licença para inventar novas histórias, novos exemplos ou novos ângulos.
+Quando estiveres em dúvida se algo foi pedido: preserva o original.`;
+
+async function refineScript(body: RefineBody, client: Anthropic): Promise<string> {
+  const message = await client.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 4096,
+    messages: [
+      {
+        role: "user",
+        content: `Tens o script reescrito (Secção 0) de um production brief para o vídeo "${body.scriptTitle}".
+
+${FIDELITY_RULE}
+
+INSTRUÇÕES DO UTILIZADOR:
+${body.instructions}
+
+SCRIPT ACTUAL (base para o refinamento — preserva tudo o que não foi explicitamente pedido para mudar):
+${body.scriptReescrito || "(sem script reescrito ainda)"}
+
+Aplica as modificações pedidas. Responde APENAS com o conteúdo do script (sem headers de secção). Começa directamente com o conteúdo.
+
+${ANTI_SLOP_BRIEF}`,
+      },
+    ],
+  });
+  return message.content[0].type === "text" ? message.content[0].text.trim() : "";
+}
+
+async function refineFilmingGuide(body: RefineBody, newScript: string, client: Anthropic): Promise<string> {
+  const message = await client.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 8192,
+    messages: [
+      {
+        role: "user",
+        content: `Tens o filming guide (Secção A) de um production brief para o vídeo "${body.scriptTitle}".
+
+${FIDELITY_RULE}
+
+INSTRUÇÕES DO UTILIZADOR:
+${body.instructions}
+
+SCRIPT REESCRITO (já refinado — usa como referência para consistência de timestamps e cenas):
+${newScript || "(sem script)"}
+
+FILMING GUIDE ACTUAL (base para o refinamento — preserva tudo o que não foi explicitamente pedido para mudar):
+${body.filmingGuide}
+
+Aplica as modificações pedidas. Responde APENAS com o conteúdo do filming guide (sem headers de secção). Começa directamente com o conteúdo.
+
+${ANTI_SLOP_BRIEF}`,
+      },
+    ],
+  });
+  return message.content[0].type === "text" ? message.content[0].text.trim() : "";
+}
+
+async function refineEditingSpec(body: RefineBody, newScript: string, newFilming: string, client: Anthropic): Promise<string> {
+  const message = await client.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 8192,
+    messages: [
+      {
+        role: "user",
+        content: `Tens a editing spec (Secção B) de um production brief para o vídeo "${body.scriptTitle}".
+
+${FIDELITY_RULE}
+
+INSTRUÇÕES DO UTILIZADOR:
+${body.instructions}
+
+SCRIPT REESCRITO (já refinado — usa como referência para consistência):
+${newScript || "(sem script)"}
+
+FILMING GUIDE (já refinado — os src= da Editing Spec devem bater com os filenames abaixo):
+${newFilming || "(sem filming guide)"}
+
+EDITING SPEC ACTUAL (base para o refinamento — preserva tudo o que não foi explicitamente pedido para mudar):
+${body.editingSpec}
+
+Aplica as modificações pedidas. Responde APENAS com o conteúdo da editing spec (sem headers de secção). Começa directamente com o conteúdo.
+
+${ANTI_SLOP_BRIEF}`,
+      },
+    ],
+  });
+  return message.content[0].type === "text" ? message.content[0].text.trim() : "";
+}
+
 export async function POST(request: Request) {
   try {
-    const body: {
-      briefId?: string;
-      scriptReescrito: string;
-      filmingGuide: string;
-      editingSpec: string;
-      instructions: string;
-      scriptTitle: string;
-    } = await request.json();
+    const body: RefineBody = await request.json();
 
     if (!body.instructions?.trim()) {
       return NextResponse.json({ error: "instructions são obrigatórias" }, { status: 400 });
@@ -27,45 +125,9 @@ export async function POST(request: Request) {
 
     const client = new Anthropic({ apiKey });
 
-    const prompt = `Tens um production brief para o vídeo "${body.scriptTitle}". O utilizador quer fazer modificações com base nas seguintes instruções:
-
-INSTRUÇÕES DO UTILIZADOR:
-${body.instructions}
-
-BRIEF ACTUAL — SECÇÃO 0 (SCRIPT REESCRITO):
-${body.scriptReescrito || "(sem script reescrito ainda)"}
-
-BRIEF ACTUAL — SECÇÃO A (FILMING GUIDE):
-${body.filmingGuide}
-
-BRIEF ACTUAL — SECÇÃO B (EDITING SPEC):
-${body.editingSpec}
-
-Reescreve o brief aplicando as instruções do utilizador. Mantém tudo o que não foi mencionado. Output em TRÊS SECÇÕES com exactamente estes headers:
-
-SECÇÃO 0 — SCRIPT REESCRITO
-SECÇÃO A — FILMING GUIDE
-SECÇÃO B — EDITING SPEC
-
-${ANTI_SLOP_BRIEF}`;
-
-    const message = await client.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      messages: [{ role: "user", content: prompt }],
-    });
-
-    const fullText = message.content[0].type === "text" ? message.content[0].text : "";
-
-    const sectionAIndex = fullText.search(/SECÇÃO A\s*[—–-]/i);
-    const sectionBIndex = fullText.search(/SECÇÃO B\s*[—–-]/i);
-
-    const newScript = sectionAIndex === -1 ? "" : fullText.slice(0, sectionAIndex).trim();
-    const newFilming =
-      sectionAIndex === -1
-        ? fullText.trim()
-        : fullText.slice(sectionAIndex, sectionBIndex === -1 ? undefined : sectionBIndex).trim();
-    const newEditing = sectionBIndex === -1 ? "" : fullText.slice(sectionBIndex).trim();
+    const newScript = await refineScript(body, client);
+    const newFilming = await refineFilmingGuide(body, newScript, client);
+    const newEditing = await refineEditingSpec(body, newScript, newFilming, client);
 
     // Persist refinement if briefId provided
     let version = 1;

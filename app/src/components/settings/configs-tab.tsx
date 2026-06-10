@@ -158,13 +158,13 @@ export function ConfigsTab() {
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, visualAnalysisPrompt: DEFAULT_VISUAL_ANALYSIS_PROMPT })}
-                    className="flex items-center gap-1 text-[10px] text-muted-foreground/50 hover:text-muted-foreground transition-colors"
+                    className="flex items-center gap-1 text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Reset ao padrão
                   </button>
                 </div>
-                <p className="text-[10px] text-muted-foreground/50 mb-1.5">
+                <p className="text-xs text-muted-foreground/50 mb-1.5">
                   Instrui o Gemini sobre o que analisar: câmara, cortes, captions, áudio, pacing. Edita livremente.
                 </p>
                 <Textarea
@@ -201,14 +201,14 @@ export function ConfigsTab() {
                   <div>
                     <h3 className="text-sm font-semibold">{config.configName}</h3>
                     <div className="mt-1.5 flex items-center gap-2">
-                      <Badge variant="secondary" className="rounded-md text-[10px] bg-white/[0.05] border border-white/[0.06]">
+                      <Badge variant="secondary" className="rounded-md text-xs bg-white/[0.05] border border-white/[0.06]">
                         {config.creatorsCategory}
                       </Badge>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                         <Users className="h-3 w-3" />
                         {creatorCount}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                         <Film className="h-3 w-3" />
                         {videoCount}
                       </span>
@@ -236,19 +236,19 @@ export function ConfigsTab() {
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-3">
                 <div className="rounded-xl bg-black/20 border border-white/[0.04] p-3">
-                  <p className="text-[10px] font-medium text-purple-400 uppercase tracking-wider mb-1.5">Analysis Prompt</p>
+                  <p className="text-xs font-medium text-purple-400 uppercase tracking-wider mb-1.5">Analysis Prompt</p>
                   <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
                     {config.analysisInstruction}
                   </p>
                 </div>
                 <div className="rounded-xl bg-black/20 border border-white/[0.04] p-3">
-                  <p className="text-[10px] font-medium text-indigo-400 uppercase tracking-wider mb-1.5">Concepts Prompt</p>
+                  <p className="text-xs font-medium text-indigo-400 uppercase tracking-wider mb-1.5">Concepts Prompt</p>
                   <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
                     {config.newConceptsInstruction}
                   </p>
                 </div>
                 <div className="rounded-xl bg-black/20 border border-teal-500/10 p-3">
-                  <p className="text-[10px] font-medium text-teal-400 uppercase tracking-wider mb-1.5">Visual Prompt</p>
+                  <p className="text-xs font-medium text-teal-400 uppercase tracking-wider mb-1.5">Visual Prompt</p>
                   <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
                     {config.visualAnalysisPrompt || DEFAULT_VISUAL_ANALYSIS_PROMPT}
                   </p>

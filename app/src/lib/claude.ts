@@ -1,6 +1,22 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { BrandProfile, Category, SynthesisTemplate, ProductionTemplate } from "./types";
 
+async function callWithRetry(fn: () => Promise<Anthropic.Message>, retries = 2): Promise<Anthropic.Message> {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err: unknown) {
+      const isRateLimit = err instanceof Error && err.message.includes("rate_limit_error");
+      if (isRateLimit && attempt < retries) {
+        await new Promise((r) => setTimeout(r, 62_000)); // wait 62s to reset the per-minute window
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new Error("callWithRetry: unreachable");
+}
+
 export interface ProductionBriefParams {
   frameworkContent: string;
   brandProfile: BrandProfile;
@@ -77,53 +93,14 @@ ${newConceptsPrompt}
   };
 }
 
-const ANTI_SLOP_PATTERNS = `PADRÕES PROIBIDOS — nunca usar em diálogo falado ou escrito:
+const ANTI_SLOP_PATTERNS = `PROIBIDO (diálogo e escrita): Contraste AI ("Isso não é X, é Y" e variações). Aberturas: "No mundo de hoje", "Mais do que nunca", "Imagina que". Transições: "Dito isto", "No fundo", "Em essência", "Em suma". Verbos: transformar/navegar/alinhar/optimizar/facilitar. Adjectivos: robusto/abrangente/inovador/transformador/fundamental. Preenchimento: absolutamente/basicamente/essencialmente/obviamente/claramente. Conclusões: "Em conclusão", "Para resumir", "No final do dia". Teste: soa natural numa conversa com um amigo?`;
 
-Estruturas de contraste AI (proibidas):
-- "Isso não é X. Isso é Y." e qualquer variação
-- "Não é só X, é também Y."
-- "By understanding X, you can Y..." e equivalentes PT
-- "Whether you're a X, Y, or Z..." e equivalentes PT
-- "Pensa em X como [metáfora]..."
-
-Frases de abertura proibidas:
-"No mundo de hoje...", "Mais do que nunca...", "Não é segredo que...", "É altura de...", "Imagina que..."
-
-Transições AI (proibidas):
-"Dito isto...", "Com isso em mente...", "Vale a pena mencionar...", "No fundo...", "Em essência...", "Em suma...", "Em última análise..."
-
-Verbos AI (substituir por alternativas simples):
-transformar → mudar; navegar → gerir; alinhar → juntar; optimizar → melhorar; utilizar → usar; facilitar → ajudar; reforçar → aumentar
-
-Adjectivos AI (substituir por alternativas simples):
-robusto → sólido; abrangente → completo; inovador → novo; contínuo → fácil; fundamental → importante; transformador → grande
-
-Palavras de preenchimento (remover completamente):
-absolutamente, basicamente, certamente, claramente, definitivamente, essencialmente, extremamente, fundamentalmente, incrivelmente, naturalmente, obviamente, realmente, significativamente, simplesmente, verdadeiramente, ultimamente
-
-Conclusões proibidas:
-"Em conclusão...", "Para resumir...", "Em análise final...", "No final do dia...", "Tudo considerado..."
-
-AUTO-TESTE para cada frase de diálogo:
-1. Diria isto numa conversa com um amigo?
-2. Soa natural se lido em voz alta?
-3. Tem a mesma estrutura de uma frase anterior?`;
-
-const FEW_SHOT_EXAMPLES = `EXEMPLOS DE REESCRITA — MAUS → BONS (para o contexto de remodelação PT):
-
-MAU: "A remodelação não é um projecto simples — é uma das maiores decisões financeiras da tua vida."
-BOM: "Já pediste três orçamentos. Dois não responderam. O terceiro não explicava o que incluía."
-
-MAU: "É crucial que entendas os riscos de contratar profissionais não verificados no mercado actual."
+const FEW_SHOT_EXAMPLES = `EXEMPLOS (mau → bom, remodelação PT):
+MAU: "É crucial entenderes os riscos de contratar profissionais não verificados."
 BOM: "Pagas 40 mil euros. E não sabes nada da pessoa que vai entrar na tua casa."
-
-MAU: "Isso não é negócio. Isso é vulnerabilidade."
-BOM: "E depois cruzas os dedos. É isto."
-
 MAU: "A plataforma facilita a ligação entre proprietários e profissionais de confiança."
 BOM: "Três profissionais verificados. Tu escolhes. O dinheiro só sai quando o trabalho está feito."
-
-PADRÃO: frase concreta (situação real) + frase curta de impacto (facto ou consequência). Nada filosófico.`;
+PADRÃO: situação concreta + consequência curta. Zero filosofia.`;
 
 async function generateNaturalScript(
   params: ProductionBriefParams,
@@ -175,41 +152,45 @@ ${ANTI_SLOP_PATTERNS}
 
 ${FEW_SHOT_EXAMPLES}
 
-TAREFA: Escreve APENAS o script reescrito. Zero instruções de câmara ou edição.
+NATURAL SCRIPT — 4 PASSOS OBRIGATÓRIOS:
+1. OPENER: frase incompleta que força continuar (3 variantes, escolhe 1 — máx 12 palavras)
+2. PROBLEMA PARTILHADO: dor específica e acumulada — o espectador sente que falas com ele
+3. ACÇÃO E RESULTADO: prova concreta, resultado específico — não teoria
+4. FECHO: volta ao tema central — emocional, não CTA
 
-Passo 1 — Padrões extraídos dos vídeos: lista 3-5 padrões de estrutura/timing concretos (ex: "hook é afirmação factual de 5 palavras, não pergunta", "transição é pausa + frase curta").
+REGRAS: cada fala ≤ 12 palavras | segunda pessoa (tu) | sem listas de 3 em paralelo | aplica PROIBIDO acima
 
-Passo 2 — Script linha a linha:
-• Cada fala ≤ 12 palavras
-• Segunda pessoa (tu), presente, activo
-• Hook: situação concreta real (não "imagina que", não pergunta genérica)
-• Sem listas de 3 elementos em paralelo
-• Sem conclusão filosófica no final
-• Aplica TODOS OS PADRÕES PROIBIDOS`;
+TAREFA: Escreve APENAS o script reescrito. Zero câmara ou edição.
+Pré-escrita — One Thing: ideia central em 1 frase ("Eu acredito que...").
+Opener — 3 variantes + qual escolhes e porquê (1 linha).
+Padrões — 3-5 padrões de estrutura/timing dos vídeos de referência.
+Script — linha a linha nos 4 passos acima.`;
 
-  const message = await client.messages.create({
-    model: "claude-sonnet-4-6",
-    max_tokens: 2048,
-    messages: [{ role: "user", content: prompt }],
-  });
+  const message = await callWithRetry(() =>
+    client.messages.create({
+      model: "claude-sonnet-4-6",
+      max_tokens: 4096,
+      messages: [{ role: "user", content: prompt }],
+    })
+  );
 
   const block = message.content[0];
   return block.type === "text" ? block.text : "";
 }
 
-async function generateTechnicalBrief(
+function buildTechnicalBriefContext(
   params: ProductionBriefParams,
-  scriptReescrito: string,
-  client: Anthropic
-): Promise<{ filmingGuide: string; editingSpec: string }> {
+  scriptReescrito: string
+): { categoriesSection: string; platformLabel: string; baseContext: string } {
   const categoriesSection = params.categoryGroups
     .map(({ displayName, productionRole, synthesisPrompt, videos }) => {
-      const videosText = videos
+      const topVideos = videos.slice(0, 5);
+      const videosText = topVideos
         .map((v) => {
           const visualSection = v.visualAnalysis
-            ? `\nANÁLISE VISUAL ESTRUTURADA:\n${v.visualAnalysis}`
+            ? `\nANÁLISE VISUAL ESTRUTURADA:\n${v.visualAnalysis.slice(0, 500)}`
             : "";
-          return `---\nCRIADOR: @${v.creator} | VIEWS: ${v.views.toLocaleString("pt-PT")}\nANÁLISE GEMINI:\n${v.analysis}${visualSection}`;
+          return `---\nCRIADOR: @${v.creator} | VIEWS: ${v.views.toLocaleString("pt-PT")}\nANÁLISE GEMINI:\n${v.analysis.slice(0, 1000)}${visualSection}`;
         })
         .join("\n\n");
       return `CATEGORIA: ${displayName}
@@ -228,7 +209,7 @@ ${videosText}`;
       ? "TikTok"
       : "Instagram Reels e TikTok";
 
-  const prompt = `${params.template.rolePrompt}
+  const baseContext = `${params.template.rolePrompt}
 
 CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
 O José grava sozinho, sem equipa, num bloco de 30–45 minutos. O brief deve minimizar o número de clips distintos (máximo 5–6), evitar mudanças de outfit desnecessárias, preferir um único setup de câmara com cortes internos, e indicar quando clips podem ser gravados no mesmo take.
@@ -247,12 +228,54 @@ CATEGORIAS DE REFERÊNCIA (timing, cortes, enquadramentos):
 ${categoriesSection}
 
 DURAÇÃO ALVO: ${params.targetDuration}
-PLATAFORMA: ${platformLabel}
+PLATAFORMA: ${platformLabel}`;
 
-TUA TAREFA — GERA O BRIEF TÉCNICO em DUAS SECÇÕES:
+  return { categoriesSection, platformLabel, baseContext };
+}
+
+async function generateFilmingGuide(
+  params: ProductionBriefParams,
+  scriptReescrito: string,
+  client: Anthropic
+): Promise<string> {
+  const { baseContext } = buildTechnicalBriefContext(params, scriptReescrito);
+
+  const prompt = `${baseContext}
+
+TUA TAREFA — GERA APENAS A SECÇÃO A:
 
 SECÇÃO A — FILMING GUIDE
 ${params.template.filmingGuideInstructions}
+
+REGRAS:
+${params.template.rules}`;
+
+  const message = await callWithRetry(() =>
+    client.messages.create({
+      model: "claude-sonnet-4-6",
+      max_tokens: 8192,
+      messages: [{ role: "user", content: prompt }],
+    })
+  );
+
+  const block = message.content[0];
+  return block.type === "text" ? block.text : "";
+}
+
+async function generateEditingSpec(
+  params: ProductionBriefParams,
+  scriptReescrito: string,
+  filmingGuide: string,
+  client: Anthropic
+): Promise<string> {
+  const { baseContext } = buildTechnicalBriefContext(params, scriptReescrito);
+
+  const prompt = `${baseContext}
+
+FILMING GUIDE JÁ GERADO — os src= da Editing Spec devem bater EXACTAMENTE com os filenames da tabela de shots abaixo:
+${filmingGuide}
+
+TUA TAREFA — GERA APENAS A SECÇÃO B:
 
 SECÇÃO B — EDITING SPEC
 ${params.template.editingSpecInstructions}
@@ -260,20 +283,26 @@ ${params.template.editingSpecInstructions}
 REGRAS:
 ${params.template.rules}`;
 
-  const message = await client.messages.create({
-    model: "claude-sonnet-4-6",
-    max_tokens: 8192,
-    messages: [{ role: "user", content: prompt }],
-  });
+  const message = await callWithRetry(() =>
+    client.messages.create({
+      model: "claude-sonnet-4-6",
+      max_tokens: 8192,
+      messages: [{ role: "user", content: prompt }],
+    })
+  );
 
   const block = message.content[0];
-  const fullText = block.type === "text" ? block.text : "";
+  return block.type === "text" ? block.text : "";
+}
 
-  const sectionBIndex = fullText.search(/SECÇÃO B\s*[—–-]/i);
-  return {
-    filmingGuide: sectionBIndex === -1 ? fullText.trim() : fullText.slice(0, sectionBIndex).trim(),
-    editingSpec: sectionBIndex === -1 ? "" : fullText.slice(sectionBIndex).trim(),
-  };
+async function generateTechnicalBrief(
+  params: ProductionBriefParams,
+  scriptReescrito: string,
+  client: Anthropic
+): Promise<{ filmingGuide: string; editingSpec: string }> {
+  const filmingGuide = await generateFilmingGuide(params, scriptReescrito, client);
+  const editingSpec = await generateEditingSpec(params, scriptReescrito, filmingGuide, client);
+  return { filmingGuide, editingSpec };
 }
 
 export async function generateProductionBrief(
@@ -358,25 +387,27 @@ ${ANTI_SLOP_PATTERNS}
 
 ${FEW_SHOT_EXAMPLES}
 
-TAREFA: Cria um script ORIGINAL de raiz para este vídeo. Zero instruções de câmara ou edição.
+NATURAL SCRIPT — 4 PASSOS OBRIGATÓRIOS:
+1. OPENER: frase incompleta que força continuar (3 variantes, escolhe 1 — máx 12 palavras)
+2. PROBLEMA PARTILHADO: dor específica e acumulada — o espectador sente que falas com ele
+3. ACÇÃO E RESULTADO: prova concreta, resultado específico — não teoria
+4. FECHO: volta ao tema central — emocional, não CTA
 
-Passo 1 — Padrões extraídos dos vídeos: lista 3-5 padrões de estrutura/timing concretos que vais aplicar.
+REGRAS: cada fala ≤ 12 palavras | segunda pessoa (tu) | sem listas de 3 em paralelo | aplica PROIBIDO acima
 
-Passo 2 — Script linha a linha:
-• Duração alvo: ${params.targetDuration}
-• Cada fala ≤ 12 palavras
-• Segunda pessoa (tu), presente, activo
-• Hook: situação concreta real (não "imagina que", não pergunta genérica)
-• Sem listas de 3 elementos em paralelo
-• Sem conclusão filosófica no final
-• Aplica TODOS OS PADRÕES PROIBIDOS
-• O script deve ser totalmente original — NÃO é uma adaptação de nenhum vídeo existente`;
+TAREFA: Cria um script ORIGINAL de raiz. Zero câmara ou edição.
+Pré-escrita — One Thing: ideia central em 1 frase ("Eu acredito que...").
+Opener — 3 variantes + qual escolhes e porquê (1 linha).
+Padrões — 3-5 padrões de estrutura/timing dos vídeos de referência.
+Script — linha a linha nos 4 passos acima. Duração alvo: ${params.targetDuration}. Script totalmente original — NÃO adaptação de vídeo existente.`;
 
-  const message = await client.messages.create({
-    model: "claude-sonnet-4-6",
-    max_tokens: 2048,
-    messages: [{ role: "user", content: prompt }],
-  });
+  const message = await callWithRetry(() =>
+    client.messages.create({
+      model: "claude-sonnet-4-6",
+      max_tokens: 4096,
+      messages: [{ role: "user", content: prompt }],
+    })
+  );
 
   const block = message.content[0];
   return block.type === "text" ? block.text : "";

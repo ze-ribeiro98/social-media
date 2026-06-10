@@ -80,7 +80,7 @@ export function PipelineProgressPanel({
           </div>
         </div>
 
-        <div className="h-2 rounded-full bg-white/[0.05] overflow-hidden">
+        <div className="h-2 rounded-full bg-white/[0.10] overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-500 ${
               progress.status === "completed"
@@ -101,12 +101,12 @@ export function PipelineProgressPanel({
                 className="flex items-center gap-3 rounded-xl bg-white/[0.03] border border-white/[0.04] px-3 py-2"
               >
                 <Loader2 className={`h-3 w-3 animate-spin shrink-0 ${spinClass}`} />
-                <span className="text-xs font-medium text-foreground/80 truncate">
+                <span className="text-xs font-medium text-foreground/90 truncate">
                   @{task.creator}
                 </span>
-                <span className="text-[11px] text-muted-foreground">{task.step}</span>
+                <span className="text-xs text-muted-foreground">{task.step}</span>
                 {task.views !== undefined && task.views > 0 && (
-                  <span className="ml-auto text-[11px] text-muted-foreground/60">
+                  <span className="ml-auto text-xs text-muted-foreground/70">
                     {formatViews(task.views)} views
                   </span>
                 )}
@@ -130,12 +130,12 @@ export function PipelineProgressPanel({
 
         {progress.errors.length > 0 && (
           <div className="rounded-xl bg-red-500/5 border border-red-500/10 p-3 space-y-1">
-            <p className="text-[11px] font-medium text-red-400 flex items-center gap-1">
+            <p className="text-xs font-medium text-red-400 flex items-center gap-1">
               <AlertTriangle className="h-3 w-3" />
               Erros ({progress.errors.length})
             </p>
             {progress.errors.map((err, i) => (
-              <p key={i} className="text-[11px] text-red-400/70 leading-relaxed">
+              <p key={i} className="text-xs text-red-400/80 leading-relaxed">
                 {err}
               </p>
             ))}
@@ -147,12 +147,12 @@ export function PipelineProgressPanel({
         <summary className="p-4 flex items-center gap-2 cursor-pointer text-sm text-muted-foreground">
           <Terminal className="h-4 w-4" />
           <span className="font-medium">Log</span>
-          <Badge variant="secondary" className="ml-auto text-[10px]">
+          <Badge variant="secondary" className="ml-auto text-xs">
             {progress.log.length}
           </Badge>
         </summary>
         <ScrollArea className="h-[280px] border-t border-white/[0.06] p-4">
-          <div className="font-mono text-[11px] space-y-0.5">
+          <div className="font-mono text-xs space-y-0.5">
             {progress.log.map((line, i) => (
               <div
                 key={i}

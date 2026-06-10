@@ -6,5 +6,8 @@ outputs/
 # Instagram session cookies (secret)
 data/cookies.txt
 
+# Temporary uploaded assets for Hyperframes video preview
+data/renders/
+
 # Graphify knowledge graph (generated, contains local machine paths)
 graphify-out/

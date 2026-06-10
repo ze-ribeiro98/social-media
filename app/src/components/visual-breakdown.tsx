@@ -28,7 +28,7 @@ function Section({ title, color, children }: { title: string; color: string; chi
 }
 
 function Ts({ ts }: { ts: string }) {
-  return <span className="font-mono text-[11px] text-purple-300/80 shrink-0">{ts}</span>;
+  return <span className="font-mono text-xs text-purple-300/80 shrink-0">{ts}</span>;
 }
 
 export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
@@ -43,10 +43,10 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
           <div className="flex items-center gap-2 flex-wrap">
             <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider">Hook</p>
             {data.hook.timestamp && (
-              <Badge variant="secondary" className="text-[10px] font-mono">{data.hook.timestamp}</Badge>
+              <Badge variant="secondary" className="text-xs font-mono">{data.hook.timestamp}</Badge>
             )}
             {data.hook.hook_type && (
-              <Badge className="text-[10px] bg-purple-500/20 text-purple-200 border-purple-500/30">
+              <Badge className="text-xs bg-purple-500/20 text-purple-200 border-purple-500/30">
                 {data.hook.hook_type.replace(/_/g, " ")}
               </Badge>
             )}
@@ -101,12 +101,12 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
 
       {/* CAMERA SHOTS */}
       {data.camera_shots && data.camera_shots.length > 0 && (
-        <Section title={`Câmara e Planos (${data.camera_shots.length})`} color="bg-white/[0.02] border-white/[0.06]">
+        <Section title={`Câmara e Planos (${data.camera_shots.length})`} color="bg-white/[0.04] border-white/[0.10]">
           {data.camera_shots.map((s, i) => (
             <div key={i} className="flex flex-wrap gap-2 items-start text-sm py-1 border-b border-white/[0.04] last:border-0">
               <Ts ts={s.timestamp} />
-              <Badge variant="outline" className="text-[10px] capitalize">{s.shot_type}</Badge>
-              <Badge variant="outline" className="text-[10px]">{s.movement}</Badge>
+              <Badge variant="outline" className="text-xs capitalize">{s.shot_type}</Badge>
+              <Badge variant="outline" className="text-xs">{s.movement}</Badge>
               <span className="text-muted-foreground text-xs flex-1">{s.framing}{s.movement_detail ? ` — ${s.movement_detail}` : ""}</span>
             </div>
           ))}
@@ -115,15 +115,15 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
 
       {/* CUTS */}
       {data.cuts && data.cuts.length > 0 && (
-        <Section title={`Cortes (${data.cuts.length})`} color="bg-white/[0.02] border-white/[0.06]">
+        <Section title={`Cortes (${data.cuts.length})`} color="bg-white/[0.04] border-white/[0.10]">
           {data.cuts.map((c, i) => (
             <div key={i} className="text-sm py-1.5 border-b border-white/[0.04] last:border-0 space-y-0.5">
               <div className="flex gap-2 items-center flex-wrap">
                 <Ts ts={c.timestamp} />
-                <Badge variant="outline" className="text-[10px] capitalize">{c.cut_type}</Badge>
+                <Badge variant="outline" className="text-xs capitalize">{c.cut_type}</Badge>
                 <span className="text-xs text-muted-foreground">{c.from_scene} → {c.to_scene}</span>
               </div>
-              <p className="text-[11px] text-amber-300/70 pl-14">{c.reason}</p>
+              <p className="text-xs text-amber-300/70 pl-14">{c.reason}</p>
             </div>
           ))}
         </Section>
@@ -139,13 +139,13 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
                 <span className="font-medium text-xs">&ldquo;{c.text}&rdquo;</span>
               </div>
               <div className="flex flex-wrap gap-1.5 pl-14">
-                {c.style?.style_type && <Badge variant="secondary" className="text-[10px]">{c.style.style_type}</Badge>}
-                {c.style?.weight && <Badge variant="secondary" className="text-[10px]">{c.style.weight}</Badge>}
-                {c.animation && <Badge variant="outline" className="text-[10px] text-teal-300/80">{c.animation}</Badge>}
-                {c.position && <Badge variant="outline" className="text-[10px]">{c.position}</Badge>}
+                {c.style?.style_type && <Badge variant="secondary" className="text-xs">{c.style.style_type}</Badge>}
+                {c.style?.weight && <Badge variant="secondary" className="text-xs">{c.style.weight}</Badge>}
+                {c.animation && <Badge variant="outline" className="text-xs text-teal-300/80">{c.animation}</Badge>}
+                {c.position && <Badge variant="outline" className="text-xs">{c.position}</Badge>}
               </div>
               {(c.style?.color || c.style?.background) && (
-                <p className="text-[11px] text-muted-foreground pl-14">
+                <p className="text-xs text-muted-foreground pl-14">
                   {c.style.color}{c.style.background && c.style.background !== "none" ? ` · bg: ${c.style.background}` : ""}
                 </p>
               )}
@@ -156,13 +156,13 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
 
       {/* ON-SCREEN ELEMENTS */}
       {data.on_screen_elements && data.on_screen_elements.length > 0 && (
-        <Section title={`Elementos Visuais (${data.on_screen_elements.length})`} color="bg-white/[0.02] border-white/[0.06]">
+        <Section title={`Elementos Visuais (${data.on_screen_elements.length})`} color="bg-white/[0.04] border-white/[0.10]">
           {data.on_screen_elements.map((el, i) => (
             <div key={i} className="flex flex-wrap gap-2 items-start text-sm py-1 border-b border-white/[0.04] last:border-0">
               <Ts ts={el.timestamp} />
-              <Badge variant="outline" className="text-[10px]">{el.type}</Badge>
+              <Badge variant="outline" className="text-xs">{el.type}</Badge>
               <span className="text-muted-foreground text-xs flex-1">{el.description}</span>
-              {el.purpose && <span className="text-[11px] text-amber-300/70 w-full pl-14">{el.purpose}</span>}
+              {el.purpose && <span className="text-xs text-amber-300/70 w-full pl-14">{el.purpose}</span>}
             </div>
           ))}
         </Section>
@@ -173,12 +173,12 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
         <div className="rounded-xl bg-indigo-500/[0.04] border border-indigo-500/15 p-4 space-y-2">
           <p className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Áudio</p>
           <div className="flex flex-wrap gap-2">
-            {data.audio.music_genre && <Badge className="text-[10px] bg-indigo-500/15 text-indigo-200 border-indigo-500/20">{data.audio.music_genre}</Badge>}
-            {data.audio.music_mood && <Badge variant="secondary" className="text-[10px]">{data.audio.music_mood}</Badge>}
-            {data.audio.tempo_feel && <Badge variant="secondary" className="text-[10px]">{data.audio.tempo_feel}</Badge>}
-            {data.audio.energy_level && <Badge variant="secondary" className="text-[10px]">{data.audio.energy_level} energy</Badge>}
-            {data.audio.has_voiceover && <Badge variant="outline" className="text-[10px] text-green-400/80">voiceover</Badge>}
-            {data.audio.has_sfx && <Badge variant="outline" className="text-[10px] text-yellow-400/80">SFX</Badge>}
+            {data.audio.music_genre && <Badge className="text-xs bg-indigo-500/15 text-indigo-200 border-indigo-500/20">{data.audio.music_genre}</Badge>}
+            {data.audio.music_mood && <Badge variant="secondary" className="text-xs">{data.audio.music_mood}</Badge>}
+            {data.audio.tempo_feel && <Badge variant="secondary" className="text-xs">{data.audio.tempo_feel}</Badge>}
+            {data.audio.energy_level && <Badge variant="secondary" className="text-xs">{data.audio.energy_level} energy</Badge>}
+            {data.audio.has_voiceover && <Badge variant="outline" className="text-xs text-green-400/80">voiceover</Badge>}
+            {data.audio.has_sfx && <Badge variant="outline" className="text-xs text-yellow-400/80">SFX</Badge>}
           </div>
         </div>
       )}
@@ -190,10 +190,10 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
             <div key={i} className="text-sm py-1.5 border-b border-white/[0.04] last:border-0 space-y-0.5">
               <div className="flex gap-2 items-center flex-wrap">
                 <Ts ts={m.timestamp} />
-                <Badge variant="outline" className="text-[10px] text-indigo-300/80">{m.type}</Badge>
+                <Badge variant="outline" className="text-xs text-indigo-300/80">{m.type}</Badge>
                 <span className="text-xs text-muted-foreground">{m.description}</span>
               </div>
-              <p className="text-[11px] text-amber-300/70 pl-14">{m.reason}</p>
+              <p className="text-xs text-amber-300/70 pl-14">{m.reason}</p>
             </div>
           ))}
         </Section>
@@ -201,7 +201,7 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
 
       {/* VISUAL STYLE */}
       {data.visual_style && (
-        <div className="rounded-xl bg-white/[0.02] border border-white/[0.06] p-4 space-y-1.5">
+        <div className="rounded-xl bg-white/[0.04] border border-white/[0.10] p-4 space-y-1.5">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Estilo Visual</p>
           <p className="text-xs text-muted-foreground"><span className="text-foreground/60">Paleta: </span>{data.visual_style.color_palette}</p>
           <p className="text-xs text-muted-foreground"><span className="text-foreground/60">Luz: </span>{data.visual_style.lighting}</p>
@@ -219,8 +219,8 @@ export function VisualBreakdownPanel({ data }: { data: VisualAnalysis }) {
           <ul className="px-4 pb-4 space-y-2 border-t border-white/[0.04]">
             {data.transitions.map((t, i) => (
               <li key={i} className="text-sm flex flex-wrap gap-2 items-baseline">
-                <span className="font-mono text-[11px] text-purple-300/80">{t.timestamp}</span>
-                <Badge variant="outline" className="text-[10px] capitalize">{t.type}</Badge>
+                <span className="font-mono text-xs text-purple-300/80">{t.timestamp}</span>
+                <Badge variant="outline" className="text-xs capitalize">{t.type}</Badge>
                 <span className="text-muted-foreground">{t.effect}</span>
               </li>
             ))}

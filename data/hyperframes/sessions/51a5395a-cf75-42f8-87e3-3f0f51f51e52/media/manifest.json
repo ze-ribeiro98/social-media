@@ -1,0 +1,45 @@
+{
+  "clips": [
+    {
+      "slot": "clip_01_hook.mp4",
+      "uploaded": true
+    },
+    {
+      "slot": "clip_02_narrativa.mp4",
+      "uploaded": true
+    },
+    {
+      "slot": "clip_03_placeholder.mp4",
+      "uploaded": true
+    },
+    {
+      "slot": "clip_04_doors.mp4",
+      "uploaded": true
+    },
+    {
+      "slot": "clip_05_cta.mp4",
+      "uploaded": true
+    }
+  ],
+  "sfx": [
+    {
+      "filename": "sfx_1.mp3",
+      "funcao": "Pop",
+      "quando": "Dar enfase em texto por exemplo."
+    },
+    {
+      "filename": "sfx_2.mp3",
+      "funcao": "Swoosh",
+      "quando": "Transições"
+    },
+    {
+      "filename": "sfx_3.mp3",
+      "funcao": "Riser",
+      "quando": "Criar tensão e depois revelar"
+    }
+  ],
+  "bgm": {
+    "filename": "bgm.mp3",
+    "instrucao": "Usaram pouco por todo o vídeo, mas em certas secções pode estar mais alto, em certas secções pode estar mais baixo, é preciso aqui uma gestão inteligente."
+  }
+}

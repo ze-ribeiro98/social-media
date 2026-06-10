@@ -107,7 +107,7 @@ export default function SintesePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-8 space-y-8">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-pink-600">
@@ -135,7 +135,7 @@ export default function SintesePage() {
         <Settings2 className="h-4 w-4 text-purple-400 shrink-0" />
         <div className="flex-1">
           <p className="text-sm font-medium">Editar template da síntese</p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             O papel do Claude e a estrutura do relatório estão em Configurações → Síntese.
           </p>
         </div>
@@ -253,12 +253,12 @@ export default function SintesePage() {
                       <p className="text-sm font-medium truncate">{syn.title}</p>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {cats.map((c) => (
-                          <Badge key={c} variant="secondary" className="text-[10px]">{c}</Badge>
+                          <Badge key={c} variant="secondary" className="text-xs">{c}</Badge>
                         ))}
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-xs">
                           {syn.videosUsed} vídeos
                         </Badge>
-                        <span className="text-[10px] text-muted-foreground self-center">
+                        <span className="text-xs text-muted-foreground self-center">
                           {new Date(syn.dateGenerated).toLocaleDateString("pt-PT")}
                         </span>
                       </div>

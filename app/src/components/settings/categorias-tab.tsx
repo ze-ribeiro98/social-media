@@ -113,8 +113,8 @@ export function CategoriasTab() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-medium text-sm">{cat.displayName}</span>
-                    <Badge variant="secondary" className="text-[10px]">{cat.name}</Badge>
-                    <Badge variant="outline" className="text-[10px] gap-1">
+                    <Badge variant="secondary" className="text-xs">{cat.name}</Badge>
+                    <Badge variant="outline" className="text-xs gap-1">
                       <Users className="h-2.5 w-2.5" />
                       {cat.creatorsCount} criadores
                     </Badge>

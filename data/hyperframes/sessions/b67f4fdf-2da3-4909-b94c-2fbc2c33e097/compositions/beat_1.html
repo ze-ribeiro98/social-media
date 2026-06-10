@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>DOORS — Beat 1: A Acusação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --font-display: 'PP Neue Montreal', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --color-bg:        #1A1A2E;
+      --color-primary:   #C8A96E;
+      --color-text:      #E8E0D5;
+      --color-text-muted:#E8E0D5;
+      --color-bg-light:  #F5F0EB;
+      --color-alert:     #D94F3D;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+      font-family: 'Inter', 'Arial', sans-serif;
+      color: var(--color-text);
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .clip {
+      position: absolute;
+    }
+
+    /* Video layer */
+    .video-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* Dark overlay — vignette base */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at center, transparent 30%, rgba(26,26,46,0.55) 100%),
+        linear-gradient(to bottom, rgba(26,26,46,0.25) 0%, transparent 35%, transparent 55%, rgba(26,26,46,0.70) 100%);
+      pointer-events: none;
+    }
+
+    /* Silence overlay — absolute black for first 0s cut */
+    .hard-cut-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: #000000;
+      pointer-events: none;
+    }
+
+    /* Text overlay container */
+    .overlay-block {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-54%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0px;
+    }
+
+    .hook-text {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 72px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      display: block;
+    }
+
+    .stat-block {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 120px;
+      color: var(--color-alert);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 1.0;
+      display: block;
+    }
+
+    /* Drone audio indicator — hidden, purely functional */
+    .audio-element {
+      display: none;
+    }
+
+    /* Scan line — subtle cinematic texture */
+    .scanline {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.04) 3px,
+        rgba(0,0,0,0.04) 4px
+      );
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Bottom safe zone fade */
+    .bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 380px;
+      z-index: 4;
+      background: linear-gradient(to bottom, transparent 0%, rgba(26,26,46,0.85) 100%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="beat_1"
+    data-start="0"
+    data-duration="8"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- VIDEO LAYER: clip_1.mp4 — full duration -->
+    <video
+      class="clip video-layer"
+      src="media/clip_1.mp4"
+      muted
+      playsinline
+      data-track-index="0"
+      data-start="0"
+      data-duration="8"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"
+    ></video>
+
+    <!-- Cinematic scanline texture -->
+    <div class="scanline"></div>
+
+    <!-- Vignette / depth overlay -->
+    <div class="vignette"></div>
+
+    <!-- Bottom safe zone gradient -->
+    <div class="bottom-fade"></div>
+
+    <!-- HARD CUT COVER — black frame that cuts to 0 on first frame -->
+    <div
+      class="clip hard-cut-cover"
+      data-start="0"
+      data-duration="0.04"
+      id="hard-cut"
+      style="position:absolute;inset:0;z-index:10;background:#000000;"
+    ></div>
+
+    <!-- TEXT OVERLAY BLOCK -->
+    <!-- "PAGAS" — enters at 0.6s, duration 7.4s -->
+    <div
+      class="clip overlay-block"
+      data-start="0.6"
+      data-duration="7.4"
+      id="overlay-block"
+      style="position:absolute;left:80px;right:80px;top:50%;transform:translateY(-54%);z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:0px;opacity:0;"
+    >
+      <span
+        class="hook-text"
+        id="text-pagas"
+        style="opacity:0;display:block;"
+      >PAGAS</span>
+
+      <span
+        class="stat-block"
+        id="text-stat"
+        style="opacity:0;display:block;"
+        data-target="40000"
+      >€0</span>
+    </div>
+
+    <!-- DRONE AUDIO — enters at 2s -->
+    <audio
+      class="clip audio-element"
+      src="media/drone.mp3"
+      data-track-index="1"
+      data-start="2"
+      data-duration="6"
+      data-volume="0.18"
+      id="drone-audio"
+      style="display:none;"
+    ></audio>
+
+    <!-- VOICEOVER -->
+    <audio
+      class="clip audio-element"
+      src="media/voiceover.mp3"
+      data-track-index="2"
+      data-start="0"
+      data-duration="8"
+      data-volume="0.9"
+      id="voiceover-audio"
+      style="display:none;"
+    ></audio>
+
+  </div>
+
+  <!-- GSAP CDN -->
+  
+
+  <script>
+    window.addEventListener('load', function () {
+
+      // ─── Hard cut cover: instantly hide (frame 0 is black, then cuts to video)
+      const hardCut = document.getElementById('hard-cut');
+      gsap.set(hardCut, { opacity: 1 });
+      gsap.to(hardCut, {
+        opacity: 0,
+        duration: 0.04,
+        delay: 0.04,
+        ease: 'none',
+        onComplete: () => { hardCut.style.display = 'none'; }
+      });
+
+      // ─── Overlay block: fade in at 0.6s
+      const overlayBlock = document.getElementById('overlay-block');
+      gsap.set(overlayBlock, { opacity: 1 });
+
+      // ─── "PAGAS" — appears at 0.6s
+      const textPagas = document.getElementById('text-pagas');
+      gsap.set(textPagas, { opacity: 0, scale: 0.85, transformOrigin: 'left center' });
+      gsap.to(textPagas, {
+        opacity: 1,
+        scale: 1.0,
+        duration: 0.18,
+        delay: 0.6,
+        ease: 'power2.out'
+      });
+
+      // ─── "€40.000" — appears at 0.8s (200ms after PAGAS), counter animation
+      const textStat = document.getElementById('text-stat');
+      gsap.set(textStat, { opacity: 0, scale: 0.85, transformOrigin: 'left center' });
+
+      // Fade + scale in
+      gsap.to(textStat, {
+        opacity: 1,
+        scale: 1.0,
+        duration: 0.18,
+        delay: 0.8,
+        ease: 'power2.out'
+      });
+
+      // Counter animation: €0 → €40.000 over 600ms starting at 0.8s
+      const counterObj = { val: 0 };
+      gsap.to(counterObj, {
+        val: 40000,
+        duration: 0.6,
+        delay: 0.8,
+        ease: 'power2.inOut',
+        onUpdate: function () {
+          const current = Math.round(counterObj.val / 500) * 500;
+          const formatted = new Intl.NumberFormat('pt-PT', {
+            style: 'currency',
+            currency: 'EUR',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+          }).format(current);
+          textStat.textContent = formatted;
+        },
+        onComplete: function () {
+          textStat.textContent = '€40.000';
+        }
+      });
+
+      // ─── Drone audio: trigger at 2s with very low volume fade-in
+      const droneAudio = document.getElementById('drone-audio');
+      if (droneAudio) {
+        droneAudio.volume = 0;
+        setTimeout(function () {
+          droneAudio.play().catch(() => {});
+          // Gradual fade in from 0 to 0.18 over 800ms
+          const fadeDuration = 800;
+          const targetVol = 0.18;
+          const steps = 40;
+          const interval = fadeDuration / steps;
+          let step = 0;
+          const fadeInterval = setInterval(function () {
+            step++;
+            droneAudio.volume = Math.min(targetVol * (step / steps), targetVol);
+            if (step >= steps) clearInterval(fadeInterval);
+          }, interval);
+        }, 2000);
+      }
+
+      // ─── Voiceover
+      const voiceover = document.getElementById('voiceover-audio');
+      if (voiceover) {
+        voiceover.volume = 0.9;
+        voiceover.play().catch(() => {});
+      }
+
+      // ─── Video play
+      const video = document.querySelector('.video-layer');
+      if (video) {
+        video.play().catch(() => {});
+      }
+
+      // ─── Cut end — hard cut at 8s: fade everything to black in 0ms (direct cut)
+      setTimeout(function () {
+        gsap.to('#root', {
+          opacity: 0,
+          duration: 0.04,
+          ease: 'none'
+        });
+        if (droneAudio) {
+          droneAudio.pause();
+          droneAudio.currentTime = 0;
+        }
+        if (voiceover) {
+          voiceover.pause();
+        }
+        if (video) {
+          video.pause();
+        }
+      }, 8000);
+
+    });
+  </script>
+  <script>
+  (function () {
+    function _hfRegister() {
+      if (typeof gsap === 'undefined') return;
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 8, ease: 'none' });
+      window.__timelines = window.__timelines || [];
+      window.__timelines.push(tl);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _hfRegister);
+    } else {
+      _hfRegister();
+    }
+  })();
+  </script>
+</body>
+</html>

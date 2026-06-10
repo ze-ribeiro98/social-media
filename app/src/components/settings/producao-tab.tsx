@@ -32,7 +32,7 @@ const TEMPLATE_FIELDS: { key: keyof ProductionTemplate; label: string; rows: num
     key: "editingSpecInstructions",
     label: "Instruções — Secção B: Editing Spec",
     rows: 10,
-    hint: "Formato Hyperframes: data-start, src, text-overlay, audio, transitions, notas Claude Code.",
+    hint: "Creative Brief leve para HyperFrames: 4 secções (Script Aprovado, Marca, Padrões Visuais extraídos dos vídeos, Top Referências). SEM timings, filenames, track indices ou detalhes técnicos.",
   },
   {
     key: "rules",
@@ -112,7 +112,7 @@ export function ProducaoTab() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-xs space-y-1.5 text-muted-foreground">
+      <div className="rounded-xl border border-white/[0.08] bg-white/[0.05] px-4 py-3 text-xs space-y-1.5 text-muted-foreground">
         <p className="font-medium text-foreground/70 flex items-center gap-1.5">
           <Info className="h-3.5 w-3.5 text-amber-400/70" />
           O que o Claude recebe automaticamente
@@ -167,7 +167,7 @@ export function ProducaoTab() {
               {TEMPLATE_FIELDS.map(({ key, label, rows, hint }) => (
                 <div key={key} className="space-y-1.5">
                   <Label className="text-xs font-medium">{label}</Label>
-                  {hint && <p className="text-[10px] text-muted-foreground/70">{hint}</p>}
+                  {hint && <p className="text-xs text-muted-foreground/70">{hint}</p>}
                   <Textarea
                     value={template[key]}
                     onChange={(e) => updateTemplate(key, e.target.value)}
@@ -198,7 +198,7 @@ export function ProducaoTab() {
           <RotateCcw className="h-3.5 w-3.5" /> Repor template (mantém framework)
         </Button>
         {dirty && (
-          <span className="text-[10px] text-amber-500/80 self-center">Alterações por guardar</span>
+          <span className="text-xs text-amber-500/80 self-center">Alterações por guardar</span>
         )}
       </div>
     </div>

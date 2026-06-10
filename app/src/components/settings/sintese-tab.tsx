@@ -117,7 +117,7 @@ export function SinteseTab() {
                   <RotateCcw className="h-3.5 w-3.5" /> Repor defeito
                 </Button>
                 {dirty && (
-                  <span className="text-[10px] text-amber-500/80 self-center">
+                  <span className="text-xs text-amber-500/80 self-center">
                     Alterações por guardar
                   </span>
                 )}

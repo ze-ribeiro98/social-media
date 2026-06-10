@@ -310,17 +310,17 @@ function RecolherContent() {
                   <button
                     type="button"
                     onClick={selectAll}
-                    className="text-[11px] text-purple-400/80 hover:text-purple-300 transition-colors"
+                    className="text-xs text-purple-400/80 hover:text-purple-300 transition-colors"
                   >
                     Selecionar todas
                   </button>
                   {selectedCategories.size > 0 && (
                     <>
-                      <span className="text-white/20 text-[11px]">·</span>
+                      <span className="text-white/20 text-xs">·</span>
                       <button
                         type="button"
                         onClick={clearAll}
-                        className="text-[11px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+                        className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                       >
                         Limpar
                       </button>
@@ -355,7 +355,7 @@ function RecolherContent() {
                         }`}
                       >
                         <div className="font-medium">{cat.displayName}</div>
-                        <div className="mt-0.5 text-[10px] opacity-60">
+                        <div className="mt-0.5 text-xs opacity-60">
                           {noCreators
                             ? "Sem criadores"
                             : `${cat.creatorsCount} criador${cat.creatorsCount !== 1 ? "es" : ""}${
@@ -417,8 +417,8 @@ function RecolherContent() {
               {showAdvanced && (
                 <div className="space-y-5">
                   {/* ── Global defaults ── */}
-                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-4 space-y-4">
-                    <p className="text-[11px] font-semibold text-muted-foreground/70 uppercase tracking-wide">
+                  <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-4 space-y-4">
+                    <p className="text-xs font-semibold text-muted-foreground/70 uppercase tracking-wide">
                       Padrão — aplica a todas as categorias
                     </p>
 
@@ -437,7 +437,7 @@ function RecolherContent() {
                         onChange={(e) => setMaxVideos(Number(e.target.value))}
                         className="w-full accent-purple-500"
                       />
-                      <div className="flex justify-between text-[10px] text-muted-foreground/40">
+                      <div className="flex justify-between text-xs text-muted-foreground/40">
                         <span>1</span><span>5</span><span>10</span><span>20</span><span>30</span>
                       </div>
                     </div>
@@ -460,7 +460,7 @@ function RecolherContent() {
                               className="h-8 text-xs rounded-lg glass border-white/[0.08] pr-9"
                             />
                             {val && Number(val) > 0 && (
-                              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-purple-400/70 pointer-events-none">
+                              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-purple-400/70 pointer-events-none">
                                 {Number(val) >= 1_000_000
                                   ? (Number(val) / 1_000_000).toFixed(1) + "M"
                                   : Number(val) >= 1_000
@@ -472,7 +472,7 @@ function RecolherContent() {
                         </div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-muted-foreground/40">Vazio = sem mínimo · Os valores abaixo por categoria sobrepõem estes.</p>
+                    <p className="text-xs text-muted-foreground/40">Vazio = sem mínimo · Os valores abaixo por categoria sobrepõem estes.</p>
                   </div>
 
                   {/* ── Per-category overrides ── */}
@@ -485,17 +485,17 @@ function RecolherContent() {
                       >
                         <ChevronDown className={`h-3 w-3 transition-transform ${showPerCat ? "rotate-180" : ""}`} />
                         Personalizar por categoria
-                        <span className="text-[10px] text-muted-foreground/40">(sobrepõe o padrão acima)</span>
+                        <span className="text-xs text-muted-foreground/40">(sobrepõe o padrão acima)</span>
                       </button>
 
                       {showPerCat && (
                         <div className="rounded-xl border border-white/[0.06] overflow-hidden">
                           {/* Header */}
-                          <div className="grid grid-cols-[1fr_80px_90px_90px] gap-2 px-3 py-2 bg-white/[0.02] border-b border-white/[0.05]">
-                            <span className="text-[10px] uppercase tracking-wide text-muted-foreground/50">Categoria</span>
-                            <span className="text-[10px] uppercase tracking-wide text-muted-foreground/50 text-center">Max vídeos</span>
-                            <span className="text-[10px] uppercase tracking-wide text-muted-foreground/50 text-center">Min views</span>
-                            <span className="text-[10px] uppercase tracking-wide text-muted-foreground/50 text-center">Min gostos</span>
+                          <div className="grid grid-cols-[1fr_80px_90px_90px] gap-2 px-3 py-2 bg-white/[0.05] border-b border-white/[0.05]">
+                            <span className="text-xs uppercase tracking-wide text-muted-foreground/50">Categoria</span>
+                            <span className="text-xs uppercase tracking-wide text-muted-foreground/50 text-center">Max vídeos</span>
+                            <span className="text-xs uppercase tracking-wide text-muted-foreground/50 text-center">Min views</span>
+                            <span className="text-xs uppercase tracking-wide text-muted-foreground/50 text-center">Min gostos</span>
                           </div>
 
                           {/* Rows for selected categories */}
@@ -506,7 +506,7 @@ function RecolherContent() {
                               return (
                                 <div
                                   key={cat.name}
-                                  className="grid grid-cols-[1fr_80px_90px_90px] gap-2 items-center px-3 py-2 border-b border-white/[0.04] last:border-0 hover:bg-white/[0.01]"
+                                  className="grid grid-cols-[1fr_80px_90px_90px] gap-2 items-center px-3 py-2 border-b border-white/[0.04] last:border-0 hover:bg-white/[0.04]"
                                 >
                                   <span className="text-xs truncate">{cat.displayName}</span>
 
@@ -546,8 +546,8 @@ function RecolherContent() {
                               );
                             })}
 
-                          <div className="px-3 py-2 bg-white/[0.01] border-t border-white/[0.05]">
-                            <p className="text-[10px] text-muted-foreground/40">
+                          <div className="px-3 py-2 bg-white/[0.04] border-t border-white/[0.05]">
+                            <p className="text-xs text-muted-foreground/40">
                               Vazio = usa o padrão global acima. O período é sempre global.
                             </p>
                           </div>
@@ -559,7 +559,7 @@ function RecolherContent() {
               )}
             </div>
 
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Instagram precisa de cookies de login (configura em{" "}
               <Link href="/configuracoes?tab=criadores" className="underline">Configurações → Criadores</Link>).
               TikTok funciona sem login.
@@ -589,7 +589,7 @@ function RecolherContent() {
                 return (
                   <div
                     key={catName}
-                    className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3"
+                    className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.05] px-4 py-3"
                   >
                     {state.status === "running" && <Loader2 className="h-4 w-4 animate-spin text-purple-400 shrink-0" />}
                     {state.status === "done" && <CheckCircle2 className="h-4 w-4 text-green-400 shrink-0" />}
@@ -638,7 +638,7 @@ function RecolherContent() {
                 className="mt-1.5 rounded-xl glass border-white/[0.08] font-mono text-xs"
               />
               {urlCount > 0 && (
-                <p className="text-[10px] text-muted-foreground mt-1">{urlCount} URL(s)</p>
+                <p className="text-xs text-muted-foreground mt-1">{urlCount} URL(s)</p>
               )}
             </div>
             <Button
@@ -666,11 +666,11 @@ function RecolherContent() {
       </Tabs>
 
       {/* ── Gestão da Biblioteca ── */}
-      <div className="rounded-2xl border border-white/[0.08] overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={() => setShowLibrary((v) => !v)}
-          className="w-full flex items-center justify-between px-5 py-4 hover:bg-white/[0.02] transition-colors"
+          className="w-full flex items-center justify-between px-5 py-4 hover:bg-white/[0.04] transition-colors"
         >
           <div className="flex items-center gap-3">
             <Film className="h-4 w-4 text-muted-foreground/60" />
@@ -692,7 +692,7 @@ function RecolherContent() {
           <div className="border-t border-white/[0.06] px-5 py-5 space-y-5">
             {/* Per-category table */}
             <div className="rounded-xl border border-white/[0.08] overflow-hidden">
-              <div className="grid grid-cols-[1fr_auto_auto_auto_auto] text-[10px] uppercase tracking-wide text-muted-foreground/50 px-4 py-2 border-b border-white/[0.06] bg-white/[0.01]">
+              <div className="grid grid-cols-[1fr_auto_auto_auto_auto] text-xs uppercase tracking-wide text-muted-foreground/50 px-4 py-2 border-b border-white/[0.06] bg-white/[0.05]">
                 <span>Categoria</span>
                 <span className="text-right pr-6">Total</span>
                 <span className="text-right pr-6">Analisados</span>
@@ -709,7 +709,7 @@ function RecolherContent() {
                   return (
                     <div
                       key={cat.name}
-                      className="group grid grid-cols-[1fr_auto_auto_auto_auto] items-center px-4 py-2.5 border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02]"
+                      className="group grid grid-cols-[1fr_auto_auto_auto_auto] items-center px-4 py-2.5 border-b border-white/[0.04] last:border-0 hover:bg-white/[0.04]"
                     >
                       <span className="text-sm">{cat.displayName}</span>
                       <span className="text-xs text-muted-foreground pr-6 text-right">{s.total}</span>
@@ -725,7 +725,7 @@ function RecolherContent() {
                             type="button"
                             onClick={() => handleDeleteCategory(cat.name)}
                             disabled={deletingCategory === cat.name}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 text-[11px] text-red-400/70 hover:text-red-400 px-2 py-1 rounded"
+                            className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 text-xs text-red-400/70 hover:text-red-400 px-2 py-1 rounded"
                           >
                             {deletingCategory === cat.name ? (
                               <Loader2 className="h-3 w-3 animate-spin" />

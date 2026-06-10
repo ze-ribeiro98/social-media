@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>DOORS — Beat 2/6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --font-display: 'PP Neue Montreal', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --color-bg:        #1A1A2E;
+      --color-primary:   #C8A96E;
+      --color-text:      #E8E0D5;
+      --color-text-muted:#E8E0D5;
+      --color-bg-light:  #F5F0EB;
+      --color-alert:     #D94F3D;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+      font-family: 'Inter', 'Arial', sans-serif;
+      color: var(--color-text);
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .clip {
+      position: absolute;
+    }
+
+    video.clip {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hook-text {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 80px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .hook-text .highlight {
+      color: var(--color-primary);
+    }
+
+    .body-overlay {
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1.3;
+      color: var(--color-text);
+    }
+
+    .stat-block {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 120px;
+      color: var(--color-alert);
+      letter-spacing: -0.04em;
+    }
+
+    /* Vignette para profundidade */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(26,26,46,0.72) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Gradiente inferior para proteger zona de UI */
+    .gradient-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 480px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(26,26,46,0.85) 60%, rgba(26,26,46,0.97) 100%);
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    /* Overlay de texto principal */
+    .overlay-text-block {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      bottom: 380px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stat-value {
+      font-family: 'Montserrat', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: 80px;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      display: block;
+    }
+
+    .overlay-line-2 {
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1.3;
+      color: var(--color-text);
+      opacity: 0.8;
+      display: block;
+    }
+
+    .overlay-line-3 {
+      font-family: 'Inter', 'Arial', sans-serif;
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1.3;
+      color: var(--color-text);
+      opacity: 0.8;
+      display: block;
+    }
+
+    /* Indicador de mensagem — notificação visual discreta */
+    .whatsapp-notification {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Flash de notificação no topo */
+    .notification-flash {
+      position: absolute;
+      top: 120px;
+      left: 80px;
+      right: 80px;
+      height: 4px;
+      background: var(--color-primary);
+      border-radius: 2px;
+      opacity: 0;
+      z-index: 25;
+    }
+
+    /* Barra decorativa dourada — separador */
+    .accent-bar {
+      display: inline-block;
+      width: 48px;
+      height: 4px;
+      background-color: var(--color-primary);
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="beat_2"
+    data-start="0"
+    data-duration="14"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- ===================== CLIP 2 — Telemóvel close-up (0s → 7s) ===================== -->
+    <video
+      class="clip"
+      src="media/clip_2.mp4"
+      muted
+      playsinline
+      id="vid-clip2"
+      data-track-index="0"
+      data-start="0"
+      data-duration="7"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;"
+    ></video>
+
+    <!-- ===================== CLIP 1 — Rosto incredulidade (7s → 14s) ===================== -->
+    <video
+      class="clip"
+      src="media/clip_1.mp4"
+      muted
+      playsinline
+      id="vid-clip1"
+      data-track-index="1"
+      data-start="7"
+      data-duration="7"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;"
+    ></video>
+
+    <!-- Vignette global -->
+    <div class="vignette" style="z-index:10;"></div>
+
+    <!-- Gradiente inferior -->
+    <div class="gradient-bottom" style="z-index:11;"></div>
+
+    <!-- Flash de notificação (dispara aos 3s) -->
+    <div class="notification-flash" id="notification-flash" style="z-index:25;"></div>
+
+    <!-- ===================== OVERLAY TEXTO BLOCO ===================== -->
+    <div class="overlay-text-block" id="overlay-block" style="z-index:20;">
+
+      <!-- Barra decorativa -->
+      <span class="accent-bar" id="accent-bar" style="opacity:0;"></span>
+
+      <!-- Linha 1 — €40 000 em dourado -->
+      <span
+        class="clip stat-value"
+        id="stat-valor"
+        data-start="5"
+        data-duration="9"
+        style="opacity:0;"
+      >€40 000</span>
+
+      <!-- Linha 2 — Sem detalhes. Sem discriminação. -->
+      <span
+        class="clip overlay-line-2"
+        id="overlay-l2"
+        data-start="6.5"
+        data-duration="7.5"
+        style="opacity:0;"
+      >Sem detalhes. Sem discriminação.</span>
+
+      <!-- Linha 3 — Apenas um número. -->
+      <span
+        class="clip overlay-line-3"
+        id="overlay-l3"
+        data-start="8"
+        data-duration="6"
+        style="opacity:0;"
+      >Apenas um número.</span>
+
+    </div>
+
+    <!-- ===================== ÁUDIO ===================== -->
+    <!-- Voiceover principal -->
+    <audio
+      src="media/voiceover_beat2.mp3"
+      id="vo-audio"
+      data-track-index="2"
+      data-start="0"
+      data-duration="14"
+      data-volume="0.9"
+    ></audio>
+
+    <!-- SFX: notificação aos 3s -->
+    <audio
+      src="media/sfx_notification.mp3"
+      id="sfx-notif"
+      data-track-index="3"
+      data-start="3"
+      data-duration="1"
+      data-volume="0.75"
+    ></audio>
+
+    <!-- Drone sub-bass ambiente -->
+    <audio
+      src="media/sfx_drone.mp3"
+      id="sfx-drone"
+      data-track-index="4"
+      data-start="0"
+      data-duration="14"
+      data-volume="0.4"
+    ></audio>
+
+  </div>
+
+  <script>
+    window.addEventListener('load', function () {
+
+      const root     = document.getElementById('root');
+      const vidClip2 = document.getElementById('vid-clip2');
+      const vidClip1 = document.getElementById('vid-clip1');
+      const voAudio  = document.getElementById('vo-audio');
+      const sfxNotif = document.getElementById('sfx-notif');
+      const sfxDrone = document.getElementById('sfx-drone');
+
+      // Aplicar volumes
+      if (voAudio)  voAudio.volume  = 0.9;
+      if (sfxNotif) sfxNotif.volume = 0.75;
+      if (sfxDrone) sfxDrone.volume = 0.4;
+
+      // ── Composição inteira gerida por HyperFrames engine via data-attributes.
+      // ── Abaixo: animações GSAP disparadas em offsets de tempo.
+
+      const tl = gsap.timeline({ delay: 0 });
+
+      // --- CLIP 2 visível de início (opacity já em 1 via CSS default do vídeo) ---
+
+      // --- Barra decorativa entra aos 4.8s ---
+      tl.to('#accent-bar', {
+        opacity: 1,
+        duration: 0.15,
+        ease: 'power2.out'
+      }, 4.8);
+
+      // --- Stat €40 000 — fade + escala subtil aos 5s ---
+      tl.fromTo('#stat-valor',
+        { opacity: 0, scale: 0.88, transformOrigin: 'left center' },
+        { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' },
+        5.0
+      );
+
+      // --- Flash de notificação aos 3s ---
+      gsap.timeline({ delay: 3 })
+        .to('#notification-flash', {
+          opacity: 1,
+          duration: 0.08,
+          ease: 'none'
+        })
+        .to('#notification-flash', {
+          opacity: 0,
+          duration: 0.35,
+          ease: 'power2.out'
+        }, '+=0.12');
+
+      // --- Corte duro clip2 → clip1 aos 7s ---
+      gsap.delayedCall(7, function () {
+        gsap.set(vidClip2, { zIndex: 1 });
+        gsap.set(vidClip1, { zIndex: 2, opacity: 1 });
+        // Clip1 arranca
+        if (vidClip1 && vidClip1.paused) {
+          vidClip1.currentTime = 0;
+          vidClip1.play().catch(function(){});
+        }
+      });
+
+      // --- Linha 2 aos 6.5s ---
+      tl.fromTo('#overlay-l2',
+        { opacity: 0 },
+        { opacity: 0.8, duration: 0.12, ease: 'none' },
+        6.5
+      );
+
+      // --- Linha 3 aos 8s ---
+      tl.fromTo('#overlay-l3',
+        { opacity: 0 },
+        { opacity: 0.8, duration: 0.12, ease: 'none' },
+        8.0
+      );
+
+      // --- Fade out de todo o overlay nos últimos 0.4s (aos 13.6s) ---
+      tl.to(['#stat-valor', '#overlay-l2', '#overlay-l3', '#accent-bar'], {
+        opacity: 0,
+        duration: 0.4,
+        ease: 'power1.in'
+      }, 13.6);
+
+      // ── Arranque de média (HyperFrames normalmente controla isto,
+      //    mas garantimos fallback de reprodução autónoma) ──
+      function attemptPlay (el) {
+        if (!el) return;
+        var p = el.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {});
+        }
+      }
+
+      // Clip 2 começa imediatamente
+      if (vidClip2) {
+        vidClip2.currentTime = 0;
+        attemptPlay(vidClip2);
+      }
+
+      // Drone começa imediatamente
+      if (sfxDrone) {
+        sfxDrone.currentTime = 0;
+        attemptPlay(sfxDrone);
+      }
+
+      // Voiceover começa imediatamente
+      if (voAudio) {
+        voAudio.currentTime = 0;
+        attemptPlay(voAudio);
+      }
+
+      // SFX notificação aos 3s
+      gsap.delayedCall(3, function () {
+        if (sfxNotif) {
+          sfxNotif.currentTime = 0;
+          attemptPlay(sfxNotif);
+        }
+      });
+
+    });
+  </script>
+  <script>
+  (function () {
+    function _hfRegister() {
+      if (typeof gsap === 'undefined') return;
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 14, ease: 'none' });
+      window.__timelines = window.__timelines || [];
+      window.__timelines.push(tl);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _hfRegister);
+    } else {
+      _hfRegister();
+    }
+  })();
+  </script>
+</body>
+</html>

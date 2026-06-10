@@ -112,7 +112,7 @@ export function ScriptsTab() {
       </div>
 
       {/* CTA ladder reference */}
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-xs space-y-1 text-muted-foreground">
+      <div className="rounded-xl border border-white/[0.08] bg-white/[0.05] px-4 py-3 text-xs space-y-1 text-muted-foreground">
         <p className="font-medium text-foreground/70 mb-2">Escada de CTA</p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-1">
           <span><span className="text-zinc-400">V1–V2</span> — Sem CTA. "Segue — estou a construir algo."</span>
@@ -129,7 +129,7 @@ export function ScriptsTab() {
           {scripts.map((s) => (
             <div
               key={s.id}
-              className="group flex items-start gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 hover:border-white/[0.12] transition-colors"
+              className="group flex items-start gap-4 rounded-xl border border-white/[0.08] bg-white/[0.05] px-4 py-3 hover:border-white/[0.12] transition-colors"
             >
               {/* Status */}
               <div className="flex flex-col items-center gap-1 pt-0.5 shrink-0">
@@ -138,7 +138,7 @@ export function ScriptsTab() {
                 ) : (
                   <CheckCircle2 className="h-4 w-4 text-green-400" />
                 )}
-                <span className="text-[10px] font-mono text-muted-foreground/60 uppercase">
+                <span className="text-xs font-mono text-muted-foreground/60 uppercase">
                   {s.id}
                 </span>
               </div>
@@ -165,7 +165,7 @@ export function ScriptsTab() {
                 <div className="flex gap-1.5 mt-2">
                   {s.mode && (
                     <span
-                      className={`text-[10px] border rounded px-1.5 py-0.5 ${
+                      className={`text-xs border rounded px-1.5 py-0.5 ${
                         MODE_COLOR[s.mode] || "bg-white/5 text-muted-foreground border-white/10"
                       }`}
                     >
@@ -174,7 +174,7 @@ export function ScriptsTab() {
                   )}
                   {s.ctaLevel && (
                     <span
-                      className={`text-[10px] border rounded px-1.5 py-0.5 ${CTA_COLOR[s.ctaLevel] || "bg-white/5 text-muted-foreground border-white/10"}`}
+                      className={`text-xs border rounded px-1.5 py-0.5 ${CTA_COLOR[s.ctaLevel] || "bg-white/5 text-muted-foreground border-white/10"}`}
                     >
                       {CTA_LEVELS.find((c) => c.value === s.ctaLevel)?.label || s.ctaLevel}
                     </span>
