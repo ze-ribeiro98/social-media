@@ -1,19 +1,14 @@
 import { NextResponse } from "next/server";
-import { v4 as uuid } from "uuid";
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "fs";
 import path from "path";
-import {
-  readBrandProfile,
-  readCategories,
-  readVideos,
-  appendProductionBrief,
-  readProductionBriefs,
-  deleteProductionBrief,
-  toggleBriefReadyForVideo,
-  readRefinements,
-} from "@/lib/csv";
-import { generateProductionBrief, generateProductionBriefFromScratch } from "@/lib/claude";
+import { readBrandProfile, readCategories, readVideos } from "@/lib/csv";
 import { readProductionTemplate } from "@/lib/production-template";
+import {
+  listBriefDocuments,
+  readBriefDocument,
+  deleteBriefDocument,
+  toggleBriefDocumentReady,
+} from "@/lib/briefs";
 
 const DATA_DIR = path.join(process.cwd(), "..", "data");
 const STRATEGY_DIR = path.join(DATA_DIR, "strategy");
@@ -65,18 +60,20 @@ function loadScripts() {
   });
 }
 
-/** GET /api/production — scripts list; ?list=briefs; ?list=readiness */
+/** GET /api/production — scripts list; ?list=briefs; ?list=readiness; ?brief=<id> */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const list = searchParams.get("list");
+  const briefId = searchParams.get("brief");
+
+  if (briefId) {
+    const doc = readBriefDocument(briefId);
+    if (!doc) return NextResponse.json({ error: "Brief não encontrado" }, { status: 404 });
+    return NextResponse.json(doc);
+  }
 
   if (list === "briefs") {
-    const briefs = readProductionBriefs();
-    const withRefinements = briefs.map((b) => ({
-      ...b,
-      refinements: readRefinements(b.id),
-    }));
-    return NextResponse.json(withRefinements);
+    return NextResponse.json(listBriefDocuments());
   }
 
   if (list === "context") {
@@ -130,6 +127,14 @@ export async function GET(request: Request) {
         label: "Papel do Claude (rolePrompt)",
         status: template.rolePrompt ? "ok" : "empty",
         preview: template.rolePrompt ? template.rolePrompt.slice(0, 80) + "…" : "Não configurado",
+        href: "/configuracoes?tab=producao",
+      },
+      {
+        id: "template_script",
+        group: "Template de Produção",
+        label: "Instruções — Script (Secção 0)",
+        status: template.scriptInstructions ? "ok" : "empty",
+        preview: template.scriptInstructions ? template.scriptInstructions.slice(0, 80) + "…" : "Não configurado",
         href: "/configuracoes?tab=producao",
       },
       {
@@ -265,158 +270,17 @@ export async function PUT(request: Request) {
   return NextResponse.json({ ok: true });
 }
 
-/** POST /api/production — generate a production brief */
-export async function POST(request: Request) {
-  let body: {
-    mode?: "script" | "scratch";
-    scriptContent?: string;
-    scriptTitle?: string;
-    briefHint?: string;
-    categories: string[];
-    platform: "instagram" | "tiktok" | "both";
-    targetDuration: string;
-    onlyStructured: boolean;
-    creativityLevel?: "fiel" | "equilibrado" | "criativo";
-  };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Payload inválido" }, { status: 400 });
-  }
-
-  const mode = body.mode ?? "script";
-
-  if (mode === "scratch") {
-    if (!body.briefHint?.trim()) {
-      return NextResponse.json({ error: "briefHint é obrigatório no modo Do Zero" }, { status: 400 });
-    }
-  } else {
-    if (!body.scriptContent?.trim()) {
-      return NextResponse.json({ error: "scriptContent é obrigatório" }, { status: 400 });
-    }
-  }
-  if (!body.categories?.length) {
-    return NextResponse.json({ error: "Seleciona pelo menos uma categoria" }, { status: 400 });
-  }
-
-  const frameworkContent = existsSync(FRAMEWORK_FILE)
-    ? readFileSync(FRAMEWORK_FILE, "utf-8")
-    : "";
-
-  const brandProfile = readBrandProfile();
-  const allCategories = readCategories();
-  const allVideos = readVideos();
-
-  const categoryGroups = body.categories
-    .map((catName) => {
-      const cat = allCategories.find((c) => c.name === catName);
-      if (!cat) return null;
-
-      let pool = allVideos.filter(
-        (v) =>
-          v.category === catName &&
-          v.analysis &&
-          (!body.onlyStructured || v.visualAnalysis)
-      );
-      pool = [...pool].sort((a, b) => b.views - a.views).slice(0, 7);
-
-      if (pool.length === 0) return null;
-
-      return {
-        displayName: cat.displayName,
-        productionRole: cat.productionRole || "",
-        synthesisPrompt: cat.synthesisPrompt || "",
-        videos: pool.map((v) => ({
-          creator: v.creator,
-          views: v.views,
-          analysis: v.analysis,
-          visualAnalysis: v.visualAnalysis || undefined,
-        })),
-      };
-    })
-    .filter(Boolean) as Array<{
-    displayName: string;
-    productionRole: string;
-    synthesisPrompt: string;
-    videos: Array<{ creator: string; views: number; analysis: string; visualAnalysis?: string }>;
-  }>;
-
-  if (categoryGroups.length === 0) {
-    return NextResponse.json(
-      { error: "Sem vídeos analisados nas categorias selecionadas. Tenta desligar o filtro de structured analysis." },
-      { status: 400 }
-    );
-  }
-
-  const template = readProductionTemplate();
-
-  const sharedParams = {
-    frameworkContent,
-    brandProfile,
-    template,
-    targetDuration: body.targetDuration,
-    platform: body.platform,
-    creativityLevel: body.creativityLevel ?? "equilibrado" as const,
-    categoryGroups,
-  };
-
-  let scriptReescrito: string;
-  let filmingGuide: string;
-  let editingSpec: string;
-  let scriptTitle: string;
-
-  try {
-    if (mode === "scratch") {
-      const result = await generateProductionBriefFromScratch({
-        ...sharedParams,
-        briefHint: body.briefHint!,
-      });
-      scriptReescrito = result.scriptReescrito;
-      filmingGuide = result.filmingGuide;
-      editingSpec = result.editingSpec;
-      scriptTitle = `Do Zero — ${body.briefHint!.slice(0, 50)}`;
-    } else {
-      const result = await generateProductionBrief({
-        ...sharedParams,
-        scriptTitle: body.scriptTitle ?? "",
-        scriptContent: body.scriptContent!,
-      });
-      scriptReescrito = result.scriptReescrito;
-      filmingGuide = result.filmingGuide;
-      editingSpec = result.editingSpec;
-      scriptTitle = body.scriptTitle ?? "";
-    }
-  } catch (err) {
-    console.error("[/api/production POST] Error:", err);
-    const msg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
-
-  const videosUsed = categoryGroups.reduce((sum, g) => sum + g.videos.length, 0);
-
-  const brief = {
-    id: uuid(),
-    dateGenerated: new Date().toISOString(),
-    scriptTitle,
-    categoriesUsed: JSON.stringify(body.categories),
-    videosUsed,
-    targetDuration: body.targetDuration,
-    platform: body.platform,
-    scriptReescrito,
-    filmingGuide,
-    editingSpec,
-  };
-
-  appendProductionBrief(brief);
-
-  return NextResponse.json({ id: brief.id, scriptReescrito, filmingGuide, editingSpec, videosUsed });
-}
+// A geração de briefs vive agora em rotas dedicadas:
+//   POST /api/production/scripts       → Secção 0 (3 versões + cria o doc)
+//   PUT/POST /api/production/final-script → Script Final (manual / AI-assist)
+//   POST /api/production/filming-guide → Secção A
+//   POST /api/production/editing-spec  → Secção B
 
 /** PATCH /api/production — toggle readyForVideo */
 export async function PATCH(request: Request) {
   const { id } = await request.json();
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
-  const newValue = toggleBriefReadyForVideo(id);
+  const newValue = toggleBriefDocumentReady(id);
   if (newValue === null) return NextResponse.json({ error: "Brief not found" }, { status: 404 });
   return NextResponse.json({ readyForVideo: newValue });
 }
@@ -425,6 +289,6 @@ export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
-  deleteProductionBrief(id);
+  deleteBriefDocument(id);
   return NextResponse.json({ ok: true });
 }

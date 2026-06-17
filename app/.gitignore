@@ -42,3 +42,9 @@ next-env.d.ts
 
 # yt-dlp standalone binary (large, platform-specific — download per machine)
 /bin/yt-dlp
+
+# remotion
+/remotion-bundle
+/public/remotion-output/*
+!/public/remotion-output/.gitkeep
+.remotion

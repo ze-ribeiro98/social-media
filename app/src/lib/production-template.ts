@@ -7,10 +7,12 @@ const FILE = path.join(process.cwd(), "..", "data", "production-template.json");
 const DEFAULT: ProductionTemplate = {
   rolePrompt:
     "Tu és um director criativo especializado em short-form video viral para Instagram Reels e TikTok no mercado português. O teu trabalho é transformar um guião base numa instrução de produção executável — precisa, com timestamps reais, enquadramentos exactos e especificações de edição técnicas. Não inventes histórias ou detalhes pessoais do criador — usa [PLACEHOLDER: descrição] para momentos que requerem experiência real do José.",
+  scriptInstructions:
+    "Estrutura interna de cada versão (pensa nela em silêncio, NÃO a escrevas no output):\n1. OPENER: frase incompleta que força continuar — máx 12 palavras\n2. PROBLEMA PARTILHADO: dor específica e acumulada — o espectador sente que falas com ele\n3. ACÇÃO E RESULTADO: prova concreta, resultado específico — não teoria\n4. FECHO: volta ao tema central — emocional, não CTA\n\nREGRAS: cada fala ≤ 12 palavras | segunda pessoa (tu) | sem listas de 3 em paralelo\nMarca as pausas no texto com [pausa]. As 3 versões devem ser genuinamente diferentes entre si (hook, ângulo, ritmo) — não variações cosméticas.",
   filmingGuideInstructions:
-    "Para cada cena indica:\n- Timestamp [inicio–fim]\n- Enquadramento exacto (close-up / médio / aberto; câmara estática / movimento / selfie)\n- O que dizer (palavra a palavra) OU indicação de b-roll\n- Expressão e tom emocional\n- Props ou elementos necessários em campo\n- Número recomendado de takes\n\nNo final inclui uma lista completa de todos os shots necessários para o dia de filmagem, agrupados por localização.",
+    "Para cada cena indica:\n- Posição do corpo (sentado / de pé / a andar / a apontar)\n- Enquadramento exacto (close-up / médio / aberto) e ângulo (frente / lado / baixo / cima)\n- Movimento de câmara dentro do take (estática / aproxima / roda / desce) — pensado para cortes em edição\n- O que dizer (palavra a palavra, do Script Final) OU indicação de b-roll\n- Expressão e tom emocional\n- Outfit / cenário / props\n- Número recomendado de takes\n\nNo final do guia, inclui OBRIGATORIAMENTE a TABELA-CHECKLIST DE SHOTS (markdown):\n| Nome do Ficheiro | Duração Est. | Takes | O que Dizer/Fazer | Câmara | Outfit |",
   editingSpecInstructions:
-    "CONTEXTO: Vídeo para Instagram Reels / TikTok — formato portrait 9:16 (1080×1920px). Todos os padrões visuais devem ser pensados para ecrã vertical.\n\nGera um Creative Brief LIGEIRO para produção de vídeo com HyperFrames. NÃO incluis timings, nomes de ficheiro, track indices, data-start, data-duration nem qualquer detalhe técnico de edição. Esse trabalho é feito mais tarde com HyperFrames.\n\nFormato OBRIGATÓRIO (4 secções):\n\n## SCRIPT APROVADO\n[Cola o script reescrito palavra a palavra, sem qualquer alteração]\n\n## MARCA\nNome: [nome da marca]\nMissão: [missão em 1 frase]\nTom de voz: [3-4 adjectivos]\nPúblico-alvo: [quem são]\n\n## PADRÕES VISUAIS (extraído dos vídeos de referência)\nAnalisa os vídeos fornecidos e extrai APENAS padrões de ALTO NÍVEL:\n- Ritmo: [ex: \"Cortes rápidos a cada 2-3s\" ou \"Planos longos com respiração\"]\n- Hook: [ex: \"Pergunta directa visual nos primeiros 2s\" ou \"Declaração bold\"]\n- Cor/Ambiente: [ex: \"Escuro, alto contraste, tons quentes\" ou \"Claro, minimalista\"]\n- Texto: [ex: \"Legenda grande bold uppercase, centralizada\" ou \"Overlay subtil no canto\"]\n- Energia: [ex: \"Alta, urgente, sem pausa\" ou \"Calmo, reflexivo\"]\n- Estrutura: [ex: \"Hook → problema → revelação → CTA\" em X beats]\n\n## TOP REFERÊNCIAS\n(lista os 3-5 vídeos mais relevantes)\n- @criador (Xk views): [1 frase sobre o padrão dominante deste vídeo]\n- @criador2 (Xk views): [1 frase]\n\nNOTA FINAL: Este Creative Brief alimenta os passos de Design, Storyboard e Build do pipeline HyperFrames. Não tens de te preocupar com detalhes técnicos — concentra-te em capturar a essência visual e o ritmo que faz estes vídeos funcionar.",
+    "CONTEXTO: Vídeo para Instagram Reels / TikTok — formato portrait 9:16 (1080×1920px).\n\nSEM BLOCOS DE TEXTO: esta secção NÃO gera legendas, captions, títulos, lower-thirds nem frases de texto — o criador faz isso trivialmente na edição (CapCut/DaVinci). O valor está nas animações visuais complexas e demoradas que dão ar e profundidade ao vídeo: bullets animados a aparecer com transparência, esquemáticos, setas, diagramas e fluxos, gráficos/data-viz, timelines, mockups de UI, bursts e animações de fundo.\n\n- Cada elemento deve ter um propósito claro no storytelling — nunca decoração gratuita. Micro-texto DENTRO de um visual (rótulo de nó, label de barra) é permitido; blocos de texto isolados não.\n- INSPIRAÇÃO: estuda os elementos visuais / animações on-screen extraídos das análises visuais dos vídeos de referência e de inspiração e adapta essas técnicas ao Script Final.\n- NÃO incluir efeitos sonoros (o criador tem biblioteca própria de SFX). Pode sugerir música de fundo (estilo, quando entra, sobre que cenas).\n- Timing e duração concretos em segundos, alinhados com o Script Final.",
   rules:
     "- Replica o RITMO e o FORMAT dos vídeos de referência com mais views\n- Adapta o CONTEÚDO ao script DOORS — nunca o contrário\n- Sé específico nos timestamps\n- Português europeu em todo o conteúdo falado\n- Seguir a escada de CTA do framework estratégico",
 };
@@ -20,7 +22,31 @@ export function readProductionTemplate(): ProductionTemplate {
     writeFileSync(FILE, JSON.stringify(DEFAULT, null, 2), "utf-8");
     return DEFAULT;
   }
-  return JSON.parse(readFileSync(FILE, "utf-8")) as ProductionTemplate;
+  const saved = JSON.parse(readFileSync(FILE, "utf-8")) as ProductionTemplate;
+  let dirty = false;
+  // Migração: templates guardados na era HyperFrames falam de um pipeline que
+  // já não existe — substitui pelas instruções actuais (Remotion).
+  if (/hyperframes/i.test(saved.editingSpecInstructions || "")) {
+    saved.editingSpecInstructions = DEFAULT.editingSpecInstructions;
+    dirty = true;
+  }
+  // Migração v3: a Secção B deixou de gerar blocos de texto/legendas — força o
+  // novo foco (só animações visuais) em templates anteriores a esta mudança.
+  if (saved.editingSpecInstructions && !/SEM BLOCOS DE TEXTO/i.test(saved.editingSpecInstructions)) {
+    saved.editingSpecInstructions = DEFAULT.editingSpecInstructions;
+    dirty = true;
+  }
+  // Migração v2: a ausência de scriptInstructions identifica um template
+  // anterior à reestruturação Secção 0/A/B — as semânticas das secções mudaram,
+  // por isso as instruções de filmagem/edição voltam aos novos defaults.
+  if (!saved.scriptInstructions) {
+    saved.scriptInstructions = DEFAULT.scriptInstructions;
+    saved.filmingGuideInstructions = DEFAULT.filmingGuideInstructions;
+    saved.editingSpecInstructions = DEFAULT.editingSpecInstructions;
+    dirty = true;
+  }
+  if (dirty) writeProductionTemplate(saved);
+  return saved;
 }
 
 export function writeProductionTemplate(t: ProductionTemplate) {

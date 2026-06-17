@@ -1,0 +1,2740 @@
+[
+  {
+    "id": "7fde8b73-b82b-491f-9406-60dfa960a8b5",
+    "url": "https://www.instagram.com/reel/DEVd9n0SEGK/?igsh=MWgwMmYyZXppMnE2Ng%3D%3D",
+    "platform": "instagram",
+    "added_at": "2026-06-11T15:52:33.309Z",
+    "analysis_status": "ready",
+    "analysis": {
+      "hook": {
+        "timestamp": "0:00",
+        "visual_description": "A young man stands in front of a B&C Teriyaki restaurant sign, arms spread wide. The sky is bright blue, and the restaurant building is visible behind him. The camera is wide and static.",
+        "text_on_screen": "Took over my family's",
+        "audio_opening": "Took over my family's restaurant.",
+        "hook_type": "relatable-situation"
+      },
+      "camera_shots": [
+        {
+          "timestamp": "0:00",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:01",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "tilt-down",
+          "movement_detail": "Camera tilts down from the clear blue sky to reveal the B&C Teriyaki restaurant building."
+        },
+        {
+          "timestamp": "0:03",
+          "shot_type": "medium",
+          "framing": "product only",
+          "movement": "tilt-down",
+          "movement_detail": "Camera tilts down from the top of the B&C Teriyaki sign to show its full face."
+        },
+        {
+          "timestamp": "0:04",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A person's hands hold an old, folded newspaper clipping featuring the restaurant and its owners."
+        },
+        {
+          "timestamp": "0:05",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:07",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:09",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:11",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:14",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A hand wearing a black glove uses a key to unlock a deadbolt on a white door."
+        },
+        {
+          "timestamp": "0:15",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand uses a large cleaver to chop raw chicken on a cutting board."
+        },
+        {
+          "timestamp": "0:16",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand uses a large cleaver to chop cooked chicken on a cutting board, close-up on the blade."
+        },
+        {
+          "timestamp": "0:18",
+          "shot_type": "extreme-close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand uses tongs to place sliced onions into a metal food container."
+        },
+        {
+          "timestamp": "0:20",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand uses tongs to add shredded carrots and broccoli florets to a bowl of rice and chicken."
+        },
+        {
+          "timestamp": "0:21",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand uses tongs to add sliced white onions to a metal food container."
+        },
+        {
+          "timestamp": "0:22",
+          "shot_type": "extreme-close-up",
+          "framing": "hands and product",
+          "movement": "static",
+          "movement_detail": "A gloved hand picks up a pair of white plastic tongs from a container."
+        },
+        {
+          "timestamp": "0:23",
+          "shot_type": "medium",
+          "framing": "full body",
+          "movement": "static",
+          "movement_detail": "A person, seen from the waist up, stands next to a green trash can and discards a crumbled piece of paper."
+        },
+        {
+          "timestamp": "0:26",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static",
+          "movement_detail": "The man from the beginning stands behind a drive-thru window, looking out and speaking."
+        }
+      ],
+      "cuts": [
+        {
+          "timestamp": "0:01",
+          "cut_type": "hard-cut",
+          "from_scene": "Man in front of sign",
+          "to_scene": "Restaurant facade with sky",
+          "reason": "Transitions from the individual to the location of the business."
+        },
+        {
+          "timestamp": "0:03",
+          "cut_type": "hard-cut",
+          "from_scene": "Restaurant facade",
+          "to_scene": "Close-up of restaurant sign",
+          "reason": "Emphasizes the business name and branding."
+        },
+        {
+          "timestamp": "0:04",
+          "cut_type": "hard-cut",
+          "from_scene": "Close-up of sign",
+          "to_scene": "Hands holding old photo",
+          "reason": "Introduces historical context and family legacy."
+        },
+        {
+          "timestamp": "0:05",
+          "cut_type": "hard-cut",
+          "from_scene": "Old photo",
+          "to_scene": "Wide shot of restaurant from street",
+          "reason": "Returns to the present-day location after showing the past."
+        },
+        {
+          "timestamp": "0:07",
+          "cut_type": "hard-cut",
+          "from_scene": "Wide shot of restaurant",
+          "to_scene": "Man speaking to camera",
+          "reason": "Shifts focus to direct narration and personal story."
+        },
+        {
+          "timestamp": "0:09",
+          "cut_type": "hard-cut",
+          "from_scene": "Man speaking",
+          "to_scene": "Wide shot of restaurant",
+          "reason": "Provides a visual break and reinforces the setting being discussed."
+        },
+        {
+          "timestamp": "0:11",
+          "cut_type": "hard-cut",
+          "from_scene": "Wide shot of restaurant",
+          "to_scene": "Man speaking to camera",
+          "reason": "Returns to direct narration for a more personal revelation."
+        },
+        {
+          "timestamp": "0:14",
+          "cut_type": "hard-cut",
+          "from_scene": "Man speaking",
+          "to_scene": "Hands unlocking door",
+          "reason": "Illustrates the action of taking over the business literally and figuratively."
+        },
+        {
+          "timestamp": "0:15",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands unlocking door",
+          "to_scene": "Hands chopping raw chicken",
+          "reason": "Shows the practical work involved in running the restaurant."
+        },
+        {
+          "timestamp": "0:16",
+          "cut_type": "jump-cut",
+          "from_scene": "Hands chopping raw chicken",
+          "to_scene": "Hands chopping cooked chicken",
+          "reason": "Maintains continuity of the chopping action while showing a different stage of food preparation, increasing pace."
+        },
+        {
+          "timestamp": "0:18",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands chopping cooked chicken",
+          "to_scene": "Hands adding sliced onions to a container",
+          "reason": "Transitions to another aspect of food preparation, showing variety of tasks."
+        },
+        {
+          "timestamp": "0:20",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands adding sliced onions",
+          "to_scene": "Hands adding vegetables to a bowl",
+          "reason": "Shows the final assembly of a dish, indicating readiness for serving."
+        },
+        {
+          "timestamp": "0:21",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands adding vegetables to a bowl",
+          "to_scene": "Hands adding sliced white onions to a container",
+          "reason": "Continues showing food prep, possibly a slight continuity error or just another prep step."
+        },
+        {
+          "timestamp": "0:22",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands adding sliced white onions",
+          "to_scene": "Hands picking up tongs",
+          "reason": "Focuses on the tools of the trade and the ongoing work."
+        },
+        {
+          "timestamp": "0:23",
+          "cut_type": "hard-cut",
+          "from_scene": "Hands picking up tongs",
+          "to_scene": "Man throwing paper in trash",
+          "reason": "Visual metaphor for 'dropping everything' (like school/previous plans) to take over the business."
+        },
+        {
+          "timestamp": "0:26",
+          "cut_type": "hard-cut",
+          "from_scene": "Man throwing paper in trash",
+          "to_scene": "Man speaking at drive-thru window",
+          "reason": "Final transition to the current situation and direct address to the audience, reinforcing the context of his work."
+        }
+      ],
+      "audio": {
+        "music_genre": "lo-fi chill",
+        "music_mood": "inspirational",
+        "tempo_feel": "medium",
+        "energy_level": "medium",
+        "has_voiceover": true,
+        "has_sfx": true
+      },
+      "pacing_info": {
+        "estimated_cuts_per_minute": 22,
+        "overall_pace": "fast",
+        "rhythm_description": "The video maintains a fast pace with quick cuts (approximately 2-3 seconds per shot) that keep the viewer engaged. The consistent, medium-tempo background music and continuous voiceover create a steady, flowing rhythm, driving the narrative forward without feeling rushed or sluggish."
+      },
+      "audio_moments": [
+        {
+          "timestamp": "0:00",
+          "type": "voice-enters",
+          "description": "Man starts speaking: \"Took over my family's restaurant.\"",
+          "reason": "Establishes the narrative and hooks the viewer with a direct statement."
+        },
+        {
+          "timestamp": "0:15",
+          "type": "sfx",
+          "description": "Sound of a cleaver chopping.",
+          "reason": "Reinforces the visual action of food preparation and adds a layer of realism."
+        },
+        {
+          "timestamp": "0:16",
+          "type": "sfx",
+          "description": "Sound of a cleaver chopping.",
+          "reason": "Continues to reinforce the visual action and the physical work involved."
+        },
+        {
+          "timestamp": "0:25",
+          "type": "sfx",
+          "description": "Sound of a trash can lid closing.",
+          "reason": "Accentuates the visual metaphor of dropping previous plans and commitments by throwing something away."
+        }
+      ],
+      "captions": [
+        {
+          "timestamp": "0:00",
+          "text": "Took over my family's",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:01",
+          "text": "restaurant.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:02",
+          "text": "About a year ago, I took over",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:03",
+          "text": "B and C teriyaki.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:04",
+          "text": "My parents have been running",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:05",
+          "text": "this place since 1990.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:06",
+          "text": "B and C teriyaki has since",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:07",
+          "text": "become a local gem in Monrovia.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2.25
+        },
+        {
+          "timestamp": "0:09",
+          "text": "In 2022, my mom had some",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:11",
+          "text": "health issues that led to my",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:12",
+          "text": "parents nearly deciding to",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:13",
+          "text": "sell the restaurant.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:14",
+          "text": "The restaurant has always",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:15",
+          "text": "been a special place to me and my family.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:16",
+          "text": "Selling it did not sit right with us.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 3
+        },
+        {
+          "timestamp": "0:19",
+          "text": "My parents always wanted me",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:20",
+          "text": "to go to school and get a",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:21",
+          "text": "good job but instead, I",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:23",
+          "text": "decided to drop everything",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.25
+        },
+        {
+          "timestamp": "0:24",
+          "text": "and take over the family business.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2.5
+        },
+        {
+          "timestamp": "0:26",
+          "text": "Through this channel, I found",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 1.75
+        },
+        {
+          "timestamp": "0:28",
+          "text": "a sharing document, my journey",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2
+        },
+        {
+          "timestamp": "0:30",
+          "text": "taking over my family's business.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2
+        },
+        {
+          "timestamp": "0:32",
+          "text": "Follow if you also have Asian",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "bottom-center",
+          "duration_seconds": 2.5
+        },
+        {
+          "timestamp": "0:35",
+          "text": "American parents who own a",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2
+        },
+        {
+          "timestamp": "0:37",
+          "text": "restaurant or donut shop so",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2
+        },
+        {
+          "timestamp": "0:39",
+          "text": "we can trauma bond together.",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "already-present",
+          "position": "bottom-center",
+          "duration_seconds": 2
+        }
+      ],
+      "on_screen_elements": [],
+      "visual_style": {
+        "color_palette": "bright-natural",
+        "lighting": "outdoor-daylight",
+        "aesthetic": "authentic-personal"
+      }
+    },
+    "weight": 2
+  },
+  {
+    "id": "64b288f4-0991-4352-8930-2418e6610a7e",
+    "url": "https://www.instagram.com/reel/DDEBm2jOYMG/?igsh=cXl6cjNwc3pnajF4",
+    "platform": "instagram",
+    "added_at": "2026-06-11T15:57:52.099Z",
+    "analysis_status": "ready",
+    "analysis": {
+      "hook": {
+        "timestamp": "0:00",
+        "visual_description": "A young man with curly hair, wearing a green sweatshirt, is sitting on a bed or couch, holding a dark phone. He looks directly at the camera. A window with soft light is visible to his left.",
+        "text_on_screen": "Hey everyone",
+        "audio_opening": "Hey everyone, I'm Neil.",
+        "hook_type": "relatable-situation"
+      },
+      "camera_shots": [
+        {
+          "timestamp": "0:00",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:05",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:06",
+          "shot_type": "extreme-close-up",
+          "framing": "product only",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:09",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:10",
+          "shot_type": "close-up",
+          "framing": "product only",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:11",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:15",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:17",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:20",
+          "shot_type": "overhead",
+          "framing": "product only",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:21",
+          "shot_type": "overhead",
+          "framing": "product only",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:23",
+          "shot_type": "overhead",
+          "framing": "hands and product",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:25",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:26",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "camera tracks three friends running at night"
+        },
+        {
+          "timestamp": "0:28",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        }
+      ],
+      "cuts": [
+        {
+          "timestamp": "0:05",
+          "cut_type": "hard-cut",
+          "from_scene": "speaker talking",
+          "to_scene": "hands making latte art",
+          "reason": "Illustrates the speaker's claim of having '3 World Barista Championships'."
+        },
+        {
+          "timestamp": "0:06",
+          "cut_type": "hard-cut",
+          "from_scene": "hands making latte art",
+          "to_scene": "coffee beans roasting",
+          "reason": "Visualizes the speaker's claim of 'several years of experience as a roaster'."
+        },
+        {
+          "timestamp": "0:09",
+          "cut_type": "hard-cut",
+          "from_scene": "coffee beans roasting",
+          "to_scene": "Starbucks interior",
+          "reason": "Represents the speaker's claim of having 'started multiple food & beverage businesses'."
+        },
+        {
+          "timestamp": "0:10",
+          "cut_type": "hard-cut",
+          "from_scene": "Starbucks interior",
+          "to_scene": "Michelin guide plaques",
+          "reason": "Further reinforces the claim of successful food & beverage businesses."
+        },
+        {
+          "timestamp": "0:11",
+          "cut_type": "hard-cut",
+          "from_scene": "Michelin guide plaques",
+          "to_scene": "speaker talking",
+          "reason": "Returns focus to the speaker for the continuation of his 'exaggerated' claims."
+        },
+        {
+          "timestamp": "0:15",
+          "cut_type": "hard-cut",
+          "from_scene": "speaker talking",
+          "to_scene": "hands throwing money into water",
+          "reason": "Illustrates the speaker's claim of 'investors lining up to throw money'."
+        },
+        {
+          "timestamp": "0:17",
+          "cut_type": "hard-cut",
+          "from_scene": "hands throwing money",
+          "to_scene": "speaker talking",
+          "reason": "Creates a visual beat for the punchline 'Just kidding. I have none of those things'."
+        },
+        {
+          "timestamp": "0:20",
+          "cut_type": "hard-cut",
+          "from_scene": "speaker talking",
+          "to_scene": "espresso machine",
+          "reason": "Introduces the first actual item the speaker possesses, transitioning to a list format."
+        },
+        {
+          "timestamp": "0:21",
+          "cut_type": "hard-cut",
+          "from_scene": "espresso machine",
+          "to_scene": "books on coffee",
+          "reason": "Continues the visual list of items the speaker actually has."
+        },
+        {
+          "timestamp": "0:23",
+          "cut_type": "hard-cut",
+          "from_scene": "books on coffee",
+          "to_scene": "cash on a table",
+          "reason": "Continues the visual list of items, emphasizing the small amount of cash."
+        },
+        {
+          "timestamp": "0:25",
+          "cut_type": "hard-cut",
+          "from_scene": "cash on a table",
+          "to_scene": "speaker talking",
+          "reason": "Returns to the speaker to verbalize the next item and transition from the visual list."
+        },
+        {
+          "timestamp": "0:26",
+          "cut_type": "hard-cut",
+          "from_scene": "speaker talking",
+          "to_scene": "three friends running",
+          "reason": "Illustrates the 'loving and supportive friends' asset with a dynamic, warm visual."
+        },
+        {
+          "timestamp": "0:28",
+          "cut_type": "hard-cut",
+          "from_scene": "three friends running",
+          "to_scene": "speaker talking",
+          "reason": "Returns to the speaker for concluding remarks, bringing the narrative back to his personal journey."
+        }
+      ],
+      "audio": {
+        "music_genre": "lo-fi chill",
+        "music_mood": "neutral",
+        "tempo_feel": "medium",
+        "energy_level": "low",
+        "has_voiceover": true,
+        "has_sfx": false
+      },
+      "pacing_info": {
+        "estimated_cuts_per_minute": 23,
+        "overall_pace": "medium-fast",
+        "rhythm_description": "The video maintains a consistent medium-fast pace, characterized by frequent hard cuts that align with spoken phrases. This rhythm is slightly accelerated during the 'bragging' and 'actual items' sequences, effectively keeping the viewer engaged by constantly introducing new visuals that directly support the narration."
+      },
+      "audio_moments": [
+        {
+          "timestamp": "0:00",
+          "type": "voice-enters",
+          "description": "Speaker starts talking with 'Hey everyone, I'm Neil.'",
+          "reason": "Initiates the personal introduction and narrative."
+        },
+        {
+          "timestamp": "0:00",
+          "type": "music-starts",
+          "description": "A chill lo-fi track with acoustic guitar and a subtle beat begins.",
+          "reason": "Sets a calm, approachable, and slightly aspirational tone for the video, playing consistently under the voiceover."
+        }
+      ],
+      "captions": [
+        {
+          "timestamp": "0:00",
+          "text": "Hey everyone",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.9
+        },
+        {
+          "timestamp": "0:01",
+          "text": "I'm 22 years old,",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.4
+        },
+        {
+          "timestamp": "0:02",
+          "text": "and I'm starting a coffee shop from scratch.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 2.5
+        },
+        {
+          "timestamp": "0:04",
+          "text": "I'm not worried at all though because",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.9
+        },
+        {
+          "timestamp": "0:05",
+          "text": "I have 3 World Barista Championships",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 2
+        },
+        {
+          "timestamp": "0:07",
+          "text": "and several years of experience",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.2
+        },
+        {
+          "timestamp": "0:08",
+          "text": "as a roaster.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.3
+        },
+        {
+          "timestamp": "0:09",
+          "text": "I've also started multiple",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1
+        },
+        {
+          "timestamp": "0:10",
+          "text": "food & beverage businesses before,",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.4
+        },
+        {
+          "timestamp": "0:11",
+          "text": "I have close to $1M",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.4
+        },
+        {
+          "timestamp": "0:13",
+          "text": "and investors are",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.8
+        },
+        {
+          "timestamp": "0:14",
+          "text": "lining up in numbers",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1
+        },
+        {
+          "timestamp": "0:15",
+          "text": "to throw money",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.6
+        },
+        {
+          "timestamp": "0:15",
+          "text": "at this idea.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.9
+        },
+        {
+          "timestamp": "0:16",
+          "text": "Just kidding.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.6
+        },
+        {
+          "timestamp": "0:17",
+          "text": "I have none of those things",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.2
+        },
+        {
+          "timestamp": "0:19",
+          "text": "What I do have is",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.8
+        },
+        {
+          "timestamp": "0:20",
+          "text": "a $100 espresso machine",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1
+        },
+        {
+          "timestamp": "0:21",
+          "text": "a couple of books on coffee",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.4
+        },
+        {
+          "timestamp": "0:23",
+          "text": "$211 in cash",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:25",
+          "text": "a mirrorless camera",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.2
+        },
+        {
+          "timestamp": "0:26",
+          "text": "and a bunch of loving",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.9
+        },
+        {
+          "timestamp": "0:27",
+          "text": "and supportive friends.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.3
+        },
+        {
+          "timestamp": "0:28",
+          "text": "So, I'm literally going to be",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:29",
+          "text": "building this coffee shop",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.2
+        },
+        {
+          "timestamp": "0:30",
+          "text": "from the ground up.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1
+        },
+        {
+          "timestamp": "0:31",
+          "text": "It's going to be a wild journey",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1.3
+        },
+        {
+          "timestamp": "0:32",
+          "text": "and",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.2
+        },
+        {
+          "timestamp": "0:32",
+          "text": "I hope you can learn something",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 1
+        },
+        {
+          "timestamp": "0:33",
+          "text": "from it.",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.5
+        },
+        {
+          "timestamp": "0:34",
+          "text": "So stay tuned!",
+          "style": {
+            "weight": "regular",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "fade-in",
+          "position": "center",
+          "duration_seconds": 0.9
+        }
+      ],
+      "on_screen_elements": [],
+      "visual_style": {
+        "color_palette": "Earthy and warm, featuring muted greens, browns, and creams in indoor scenes, transitioning to natural blue and green tones outdoors. The overall impression is calm and inviting.",
+        "lighting": "natural-soft",
+        "aesthetic": "Authentic and grounded, with a documentary-style approach to a personal journey. The visuals oscillate between aspirational scenes (the 'bragging' part) and humble reality, creating a relatable and honest feel."
+      }
+    },
+    "weight": 2
+  },
+  {
+    "id": "638f93da-ec33-4dc3-9455-d19f50676e40",
+    "url": "https://www.instagram.com/p/C9GHw6MO48j/",
+    "platform": "instagram",
+    "added_at": "2026-06-11T16:00:33.507Z",
+    "analysis_status": "ready",
+    "analysis": {
+      "hook": {
+        "timestamp": "0:00",
+        "visual_description": "A blonde woman with shoulder-length hair, wearing a purple floral pajama set, stands facing right, looking slightly over her left shoulder at the camera. She's on a plain white background. Her body is slightly angled, showing a three-quarter view.",
+        "text_on_screen": "As you might know",
+        "audio_opening": "As you might know",
+        "hook_type": "relatable-situation"
+      },
+      "camera_shots": [
+        {
+          "timestamp": "0:00",
+          "shot_type": "medium",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:01",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "camera follows woman walking with a box"
+        },
+        {
+          "timestamp": "0:02",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-right",
+          "movement_detail": "pans across a room filled with boxes"
+        },
+        {
+          "timestamp": "0:03",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-right",
+          "movement_detail": "pans across an outdoor area with many boxes"
+        },
+        {
+          "timestamp": "0:04",
+          "shot_type": "close-up",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:06",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tilt-up",
+          "movement_detail": "woman on a ladder putting up glitter wallpaper"
+        },
+        {
+          "timestamp": "0:07",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:08",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:09",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:11",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "camera follows woman walking out of a brick building"
+        },
+        {
+          "timestamp": "0:13",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:14",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:15",
+          "shot_type": "close-up",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:16",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:17",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-right",
+          "movement_detail": "pans across the empty bank interior with large boxes"
+        },
+        {
+          "timestamp": "0:19",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-right",
+          "movement_detail": "pans across the old bank teller section"
+        },
+        {
+          "timestamp": "0:20",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "tracking",
+          "movement_detail": "dolly shot moving forward through a hallway towards a vault"
+        },
+        {
+          "timestamp": "0:22",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:23",
+          "shot_type": "medium",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:24",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:25",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:26",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "camera follows woman walking into the vault"
+        },
+        {
+          "timestamp": "0:27",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:28",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "tracking",
+          "movement_detail": "dolly shot moving forward in a hallway with a sofa"
+        },
+        {
+          "timestamp": "0:29",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "tracking",
+          "movement_detail": "dolly shot moving forward showing a doorway and vacuum"
+        },
+        {
+          "timestamp": "0:30",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "tracking",
+          "movement_detail": "dolly shot moving forward showing an empty wall"
+        },
+        {
+          "timestamp": "0:31",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:34",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "woman poses and then walks next to the boxes"
+        },
+        {
+          "timestamp": "0:37",
+          "shot_type": "close-up",
+          "framing": "product only",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:39",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:40",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:41",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tilt-down",
+          "movement_detail": "woman removes plastic wrapping from the top of boxes"
+        },
+        {
+          "timestamp": "0:43",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:45",
+          "shot_type": "overhead",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:47",
+          "shot_type": "medium",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:49",
+          "shot_type": "overhead",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:51",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:53",
+          "shot_type": "close-up",
+          "framing": "hands and product",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:54",
+          "shot_type": "medium",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:55",
+          "shot_type": "overhead",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:56",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-right",
+          "movement_detail": "pans across stacked boxes"
+        },
+        {
+          "timestamp": "0:58",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "0:59",
+          "shot_type": "close-up",
+          "framing": "bust - head to chest",
+          "movement": "static"
+        },
+        {
+          "timestamp": "1:00",
+          "shot_type": "medium",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "1:01",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "pan-left",
+          "movement_detail": "pans across stacked boxes"
+        },
+        {
+          "timestamp": "1:03",
+          "shot_type": "wide",
+          "framing": "environment/scene",
+          "movement": "zoom-in",
+          "movement_detail": "slow zoom in on stacked boxes"
+        },
+        {
+          "timestamp": "1:04",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "static"
+        },
+        {
+          "timestamp": "1:06",
+          "shot_type": "wide",
+          "framing": "full body",
+          "movement": "tracking",
+          "movement_detail": "camera follows woman walking away from the stacked boxes"
+        }
+      ],
+      "cuts": [
+        {
+          "timestamp": "0:01",
+          "cut_type": "hard-cut",
+          "from_scene": "woman in pajamas",
+          "to_scene": "woman walking with a box outside a building",
+          "reason": "advances the narrative, showing the next stage of her business journey"
+        },
+        {
+          "timestamp": "0:02",
+          "cut_type": "hard-cut",
+          "from_scene": "woman walking with a box",
+          "to_scene": "room filled with packed boxes",
+          "reason": "illustrates the rapid growth and volume of the business"
+        },
+        {
+          "timestamp": "0:03",
+          "cut_type": "hard-cut",
+          "from_scene": "room filled with boxes",
+          "to_scene": "outdoor scene with many boxes",
+          "reason": "further emphasizes business growth and scale, showing another location"
+        },
+        {
+          "timestamp": "0:04",
+          "cut_type": "hard-cut",
+          "from_scene": "boxes outdoors",
+          "to_scene": "woman holding a phone with multiple new order notifications",
+          "reason": "provides visual social proof of business success, reinforces 'growing so fast'"
+        },
+        {
+          "timestamp": "0:06",
+          "cut_type": "hard-cut",
+          "from_scene": "woman with phone",
+          "to_scene": "woman on a ladder putting up glitter wallpaper in a warehouse",
+          "reason": "shows the hands-on effort involved in setting up the first warehouse"
+        },
+        {
+          "timestamp": "0:07",
+          "cut_type": "hard-cut",
+          "from_scene": "woman putting up wallpaper",
+          "to_scene": "three people putting up large promotional posters on a warehouse wall",
+          "reason": "continues the montage of warehouse setup, showing more visual branding"
+        },
+        {
+          "timestamp": "0:08",
+          "cut_type": "hard-cut",
+          "from_scene": "people putting up posters",
+          "to_scene": "airplane screen showing a flight path from Australia to America",
+          "reason": "major geographical transition, indicating travel to the next business expansion location"
+        },
+        {
+          "timestamp": "0:09",
+          "cut_type": "hard-cut",
+          "from_scene": "airplane screen",
+          "to_scene": "woman eating food on an airplane",
+          "reason": "shows the personal experience of the journey"
+        },
+        {
+          "timestamp": "0:11",
+          "cut_type": "hard-cut",
+          "from_scene": "woman on plane",
+          "to_scene": "woman walking out of a distinctive brick building, arriving at the new location",
+          "reason": "marks the arrival at the second warehouse location"
+        },
+        {
+          "timestamp": "0:13",
+          "cut_type": "hard-cut",
+          "from_scene": "woman walking out of building",
+          "to_scene": "woman striking a pose in front of the building",
+          "reason": "shows her playful reaction to the building"
+        },
+        {
+          "timestamp": "0:14",
+          "cut_type": "hard-cut",
+          "from_scene": "woman posing",
+          "to_scene": "woman covering her face in mock disbelief while looking up at the building",
+          "reason": "emphasizes her surprise or awe at the unique building"
+        },
+        {
+          "timestamp": "0:15",
+          "cut_type": "hard-cut",
+          "from_scene": "woman covering face",
+          "to_scene": "woman smiling expectantly at the front door",
+          "reason": "builds anticipation before entering the building"
+        },
+        {
+          "timestamp": "0:16",
+          "cut_type": "hard-cut",
+          "from_scene": "woman smiling at door",
+          "to_scene": "woman turning the door handle to enter",
+          "reason": "action shot to show the physical entry into the new 'warehouse'"
+        },
+        {
+          "timestamp": "0:17",
+          "cut_type": "hard-cut",
+          "from_scene": "woman opening door",
+          "to_scene": "wide shot of the empty interior of an old bank building",
+          "reason": "the big reveal, showcasing the unexpected nature of the 'warehouse'"
+        },
+        {
+          "timestamp": "0:19",
+          "cut_type": "hard-cut",
+          "from_scene": "wide bank interior",
+          "to_scene": "pan shot of the ornate bank teller section",
+          "reason": "highlights specific historic features of the building"
+        },
+        {
+          "timestamp": "0:20",
+          "cut_type": "hard-cut",
+          "from_scene": "bank teller section",
+          "to_scene": "tracking shot moving towards the large bank vault door",
+          "reason": "draws attention to another prominent and surprising feature of the location"
+        },
+        {
+          "timestamp": "0:22",
+          "cut_type": "hard-cut",
+          "from_scene": "tracking towards vault",
+          "to_scene": "wide shot of bank interior (similar to 0:17)",
+          "reason": "resets the visual, creating a clean slate for the next spoken line"
+        },
+        {
+          "timestamp": "0:23",
+          "cut_type": "hard-cut",
+          "from_scene": "wide bank interior",
+          "to_scene": "woman playfully standing behind the bank teller cage",
+          "reason": "adds a humorous and personal touch, interacting with the unique environment"
+        },
+        {
+          "timestamp": "0:24",
+          "cut_type": "hard-cut",
+          "from_scene": "woman behind teller cage",
+          "to_scene": "wide shot of bank interior (similar to 0:22)",
+          "reason": "resets the visual for further explanation"
+        },
+        {
+          "timestamp": "0:25",
+          "cut_type": "hard-cut",
+          "from_scene": "wide bank interior",
+          "to_scene": "woman turning the heavy vault door handle",
+          "reason": "action shot to reveal what's inside the vault"
+        },
+        {
+          "timestamp": "0:26",
+          "cut_type": "hard-cut",
+          "from_scene": "woman opening vault",
+          "to_scene": "woman walking into the vault, showing a small cluttered storage space",
+          "reason": "reveals the unexpected interior of the vault"
+        },
+        {
+          "timestamp": "0:27",
+          "cut_type": "hard-cut",
+          "from_scene": "woman in vault",
+          "to_scene": "woman turning on a light inside the vault",
+          "reason": "further reveals the contents and purpose of the vault as storage"
+        },
+        {
+          "timestamp": "0:28",
+          "cut_type": "hard-cut",
+          "from_scene": "vault interior",
+          "to_scene": "tracking shot of a different hallway with a sofa",
+          "reason": "moves to explore another part of the building"
+        },
+        {
+          "timestamp": "0:29",
+          "cut_type": "hard-cut",
+          "from_scene": "hallway with sofa",
+          "to_scene": "tracking shot showing a doorway and a vacuum cleaner",
+          "reason": "continues the tour of the building's various spaces"
+        },
+        {
+          "timestamp": "0:30",
+          "cut_type": "hard-cut",
+          "from_scene": "doorway with vacuum",
+          "to_scene": "tracking shot showing an empty wall leading to another room",
+          "reason": "completes the pan/tour of the available space"
+        },
+        {
+          "timestamp": "0:31",
+          "cut_type": "hard-cut",
+          "from_scene": "empty wall",
+          "to_scene": "woman leaning on the large wrapped pallets of boxes",
+          "reason": "returns focus to the speaker and the actual product, connecting the narrative"
+        },
+        {
+          "timestamp": "0:34",
+          "cut_type": "hard-cut",
+          "from_scene": "woman leaning on boxes",
+          "to_scene": "woman posing then walking purposefully next to the boxes",
+          "reason": "adds dynamic action while she explains her decision"
+        },
+        {
+          "timestamp": "0:37",
+          "cut_type": "hard-cut",
+          "from_scene": "woman walking",
+          "to_scene": "framed black and white picture of the old bank building on the wall",
+          "reason": "provides a visual historical reference to the building"
+        },
+        {
+          "timestamp": "0:39",
+          "cut_type": "hard-cut",
+          "from_scene": "framed picture",
+          "to_scene": "woman attempting to move a large, wrapped pallet by herself",
+          "reason": "shows the initiation of the physical setup work"
+        },
+        {
+          "timestamp": "0:40",
+          "cut_type": "hard-cut",
+          "from_scene": "woman struggling with pallet",
+          "to_scene": "woman and a man pushing the pallet together",
+          "reason": "shows teamwork and the start of the heavy lifting"
+        },
+        {
+          "timestamp": "0:41",
+          "cut_type": "hard-cut",
+          "from_scene": "man and woman pushing pallet",
+          "to_scene": "woman removing the plastic wrapping from the top of the boxes",
+          "reason": "reveals the components or products within the pallets"
+        },
+        {
+          "timestamp": "0:43",
+          "cut_type": "hard-cut",
+          "from_scene": "removing wrapping",
+          "to_scene": "woman continuing to unfold flat-packed boxes",
+          "reason": "continues the demonstration of the assembly process"
+        },
+        {
+          "timestamp": "0:45",
+          "cut_type": "hard-cut",
+          "from_scene": "woman unfolding boxes",
+          "to_scene": "overhead shot of the woman assembling a box on the floor",
+          "reason": "provides a clear, instructional view of the assembly process"
+        },
+        {
+          "timestamp": "0:47",
+          "cut_type": "hard-cut",
+          "from_scene": "assembling on floor",
+          "to_scene": "woman holding up a fully assembled white picking box",
+          "reason": "shows the successful completion of one unit of the assembly"
+        },
+        {
+          "timestamp": "0:49",
+          "cut_type": "hard-cut",
+          "from_scene": "woman holding assembled box",
+          "to_scene": "overhead shot of the woman assembling a box on a table",
+          "reason": "changes the perspective of the assembly task, showing variety"
+        },
+        {
+          "timestamp": "0:51",
+          "cut_type": "hard-cut",
+          "from_scene": "assembling on table",
+          "to_scene": "close-up of hands working together to assemble a box",
+          "reason": "provides a detailed, focused view of the task"
+        },
+        {
+          "timestamp": "0:53",
+          "cut_type": "hard-cut",
+          "from_scene": "hands assembling",
+          "to_scene": "a hand giving a thumbs-up next to a stack of assembled boxes",
+          "reason": "visual affirmation of progress and achievement, marking a milestone"
+        },
+        {
+          "timestamp": "0:54",
+          "cut_type": "hard-cut",
+          "from_scene": "thumbs up",
+          "to_scene": "woman adding another assembled box to a growing stack",
+          "reason": "shows the ongoing work of organizing the warehouse"
+        },
+        {
+          "timestamp": "0:55",
+          "cut_type": "hard-cut",
+          "from_scene": "adding to stack",
+          "to_scene": "overhead shot of the woman assembling a box on the floor (repetition)",
+          "reason": "reiterates the repetitive nature of the task, showing dedication"
+        },
+        {
+          "timestamp": "0:56",
+          "cut_type": "hard-cut",
+          "from_scene": "assembling on floor",
+          "to_scene": "pan shot across a long line of newly stacked white picking boxes",
+          "reason": "showcases the significant progress and volume of assembled boxes"
+        },
+        {
+          "timestamp": "0:58",
+          "cut_type": "hard-cut",
+          "from_scene": "pan of boxes",
+          "to_scene": "woman adding yet another box to a stack",
+          "reason": "continues the assembly/stacking montage, reinforcing the scale of work"
+        },
+        {
+          "timestamp": "0:59",
+          "cut_type": "hard-cut",
+          "from_scene": "adding to stack",
+          "to_scene": "close-up of the woman talking to the camera while assembling a box",
+          "reason": "brings focus back to the narrator's emotional reaction and thoughts"
+        },
+        {
+          "timestamp": "1:00",
+          "cut_type": "hard-cut",
+          "from_scene": "woman talking",
+          "to_scene": "woman holding up an assembled box again, smiling",
+          "reason": "provides a visual break and reinforces her satisfaction with the progress"
+        },
+        {
+          "timestamp": "1:01",
+          "cut_type": "hard-cut",
+          "from_scene": "woman holding box",
+          "to_scene": "pan-left across the extensive line of stacked white boxes",
+          "reason": "re-emphasizes the large scale of the setup, building on previous similar shots"
+        },
+        {
+          "timestamp": "1:03",
+          "cut_type": "hard-cut",
+          "from_scene": "pan of boxes",
+          "to_scene": "zoom-in on a section of the stacked boxes",
+          "reason": "magnifies the visual impact of the sheer number of boxes"
+        },
+        {
+          "timestamp": "1:04",
+          "cut_type": "hard-cut",
+          "from_scene": "zoom-in on boxes",
+          "to_scene": "woman adding another box to a stack (final assembly shot)",
+          "reason": "serves as a concluding action for the assembly phase"
+        },
+        {
+          "timestamp": "1:06",
+          "cut_type": "hard-cut",
+          "from_scene": "woman adding box",
+          "to_scene": "woman walking away from the stacked boxes, looking back",
+          "reason": "concludes the segment, implying the journey continues and more work is ahead"
+        }
+      ],
+      "audio": {
+        "music_genre": "pop upbeat",
+        "music_mood": "energetic",
+        "tempo_feel": "fast",
+        "energy_level": "high",
+        "has_voiceover": true,
+        "has_sfx": true
+      },
+      "pacing_info": {
+        "estimated_cuts_per_minute": 36,
+        "overall_pace": "very-fast",
+        "rhythm_description": "The video maintains a very fast, energetic rhythm with frequent hard cuts that align with the quick-paced narration. The upbeat background music reinforces this rapid rhythm, keeping the viewer engaged and the story moving swiftly without pauses."
+      },
+      "audio_moments": [
+        {
+          "timestamp": "0:00",
+          "type": "voice-enters",
+          "description": "Voiceover begins with 'As you might know'",
+          "reason": "introduces the narrator and the core topic of the video immediately"
+        },
+        {
+          "timestamp": "0:00",
+          "type": "music-starts",
+          "description": "Upbeat pop music begins playing in the background",
+          "reason": "establishes an energetic and positive tone from the outset"
+        },
+        {
+          "timestamp": "0:01",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence to align with a hard-cut to the next visual",
+          "reason": "maintains the very fast pace typical of short-form content, keeping cuts sharp"
+        },
+        {
+          "timestamp": "0:02",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "continues to maintain the rapid narrative flow"
+        },
+        {
+          "timestamp": "0:04",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "ensures a continuous fast pace in storytelling"
+        },
+        {
+          "timestamp": "0:06",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "propels the viewer quickly through the montage"
+        },
+        {
+          "timestamp": "0:08",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "facilitates a rapid transition to the next scene"
+        },
+        {
+          "timestamp": "0:09",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "maintains high engagement with constant visual and auditory changes"
+        },
+        {
+          "timestamp": "0:11",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "keeps the narrative moving swiftly from one event to the next"
+        },
+        {
+          "timestamp": "0:13",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "enhances the quick reveal of the new location"
+        },
+        {
+          "timestamp": "0:14",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "builds intrigue around the unexpected warehouse choice"
+        },
+        {
+          "timestamp": "0:16",
+          "type": "sfx",
+          "description": "Subtle 'clink' sound as the woman touches the door handle",
+          "reason": "adds realism and emphasizes the action of entering the building"
+        },
+        {
+          "timestamp": "0:16",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "aligns with the entry into the new space"
+        },
+        {
+          "timestamp": "0:17",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "highlights the surprise of the old bank interior"
+        },
+        {
+          "timestamp": "0:19",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "maintains the flow while showcasing unique architectural details"
+        },
+        {
+          "timestamp": "0:20",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "directs attention to the imposing vault door"
+        },
+        {
+          "timestamp": "0:22",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "resets the auditory focus for the narrator's upcoming question"
+        },
+        {
+          "timestamp": "0:23",
+          "type": "sfx",
+          "description": "Subtle 'clink' sound when the woman leans on the teller bars",
+          "reason": "enhances the playful interaction with the bank setting"
+        },
+        {
+          "timestamp": "0:23",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "emphasizes the question about the unique warehouse choice"
+        },
+        {
+          "timestamp": "0:24",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "prompts the viewer for the reveal of the vault's contents"
+        },
+        {
+          "timestamp": "0:25",
+          "type": "sfx",
+          "description": "Mechanical 'clunk' sound as the vault door is opened",
+          "reason": "highlights the distinctive feature of the bank and the effort of opening the vault"
+        },
+        {
+          "timestamp": "0:25",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "prepares for the explanation of the vault's purpose"
+        },
+        {
+          "timestamp": "0:27",
+          "type": "sfx",
+          "description": "Light switch click sound",
+          "reason": "reinforces the action of turning on the light, revealing the vault's interior more clearly"
+        },
+        {
+          "timestamp": "0:27",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "transitions to the next piece of information about the building's ownership"
+        },
+        {
+          "timestamp": "0:28",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "maintains a seamless tour of the building"
+        },
+        {
+          "timestamp": "0:29",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "guides the viewer through different sections of the space"
+        },
+        {
+          "timestamp": "0:31",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "leads into the reassurance about not renovating the historic building"
+        },
+        {
+          "timestamp": "0:34",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "emphasizes the core message of running a PJ business from a bank"
+        },
+        {
+          "timestamp": "0:37",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "connects the visual of the old photo to the verbal history"
+        },
+        {
+          "timestamp": "0:39",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "introduces the idea of 'randomness' and the start of physical work"
+        },
+        {
+          "timestamp": "0:40",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "maintains the lighthearted and energetic tone"
+        },
+        {
+          "timestamp": "0:41",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "transitions to the reason for opening an American warehouse"
+        },
+        {
+          "timestamp": "0:43",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "highlights the business expansion and need for faster shipping"
+        },
+        {
+          "timestamp": "0:45",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "leads into the explanation of the immediate task at hand"
+        },
+        {
+          "timestamp": "0:47",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "connects the desire for a warehouse to the action of assembling boxes"
+        },
+        {
+          "timestamp": "0:49",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "prepares for the detailed visual of box assembly"
+        },
+        {
+          "timestamp": "0:51",
+          "type": "sfx",
+          "description": "Clicking and snapping sounds as the boxes are assembled",
+          "reason": "reinforces the tactile nature of the work and adds to the immersive experience"
+        },
+        {
+          "timestamp": "0:51",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "keeps the momentum during the assembly montage"
+        },
+        {
+          "timestamp": "0:53",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "accompanies the visual representation of progress"
+        },
+        {
+          "timestamp": "0:54",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "maintains the swift pace through the repetitive task"
+        },
+        {
+          "timestamp": "0:55",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "keeps the viewer engaged during the montage of box building"
+        },
+        {
+          "timestamp": "0:56",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "builds up to the narrator's reflective questions"
+        },
+        {
+          "timestamp": "0:58",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "emphasizes the scale of the task and her own disbelief"
+        },
+        {
+          "timestamp": "0:59",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "highlights her affirmative answer to her rhetorical question"
+        },
+        {
+          "timestamp": "1:00",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "conveys her excitement and slight bewilderment"
+        },
+        {
+          "timestamp": "1:01",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "enhances the sense of awe at the situation"
+        },
+        {
+          "timestamp": "1:03",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "underscores the 'crazy' nature of her achievement"
+        },
+        {
+          "timestamp": "1:04",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence",
+          "reason": "sets up the final promise to take viewers on the journey"
+        },
+        {
+          "timestamp": "1:06",
+          "type": "audio-cut",
+          "description": "Voiceover cuts mid-sentence, concluding the video",
+          "reason": "provides a clear ending and a call to action for future content"
+        }
+      ],
+      "captions": [
+        {
+          "timestamp": "0:00",
+          "text": "As you might know",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:01",
+          "text": "I started my pajama business",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:02",
+          "text": "when I was 19 with $800",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:04",
+          "text": "The business was growing so fast",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:05",
+          "text": "so I ended up moving it into a warehouse",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:07",
+          "text": "in Australia 11 months ago",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:08",
+          "text": "Yesterday, I flew to America",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:10",
+          "text": "because guess what",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:11",
+          "text": "Your girl is setting up a second warehouse",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:13",
+          "text": "But let me just say",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:14",
+          "text": "it's not what you're expecting",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:15",
+          "text": "This is definitely not your typical warehouse building",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:17",
+          "text": "It is actually an old bank from the 1920s",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:20",
+          "text": "You might be wondering, Bridey",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:21",
+          "text": "what is going on here",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:22",
+          "text": "Why do you have a warehouse opening in an",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:24",
+          "text": "old bank with a vault",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:25",
+          "text": "Well, first off",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:26",
+          "text": "there's nothing in the vault",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:27",
+          "text": "It's actually just used for storage",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:28",
+          "text": "And second off",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:29",
+          "text": "this actually belongs to my auntie and uncle",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:30",
+          "text": "And don't worry, guys",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:31",
+          "text": "we won't be renovating",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:32",
+          "text": "or changing any of the beauty of this building",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:34",
+          "text": "But yes, we will be running a PJ business from a bank",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:37",
+          "text": "that was made in the 1920s",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:39",
+          "text": "So a bit random, but hey",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:40",
+          "text": "we love a bit of randomness",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:41",
+          "text": "I started by only selling in Australia",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:43",
+          "text": "and then now over 50% of our sales are from America",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:46",
+          "text": "And I really want to make the shipping as fast as possible",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:48",
+          "text": "So I'm like, we've got to have a warehouse over here",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:50",
+          "text": "but today all I was doing was creating these",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:52",
+          "text": "picking boxes",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:52",
+          "text": "you know what guys",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:54",
+          "text": "most of the time i have no idea what I'm doing",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:56",
+          "text": "i can't comprehend what's happening",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:57",
+          "text": "like am i really in america setting up a second warehouse",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "0:59",
+          "text": "i am",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "1:00",
+          "text": "i like- i'm so excited",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "1:02",
+          "text": "but i'm like what am i- woah",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "1:03",
+          "text": "that's kinda crazy",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        },
+        {
+          "timestamp": "1:05",
+          "text": "but i'm gonna take you on the whole journey",
+          "style": {
+            "weight": "bold",
+            "style_type": "sans-serif-clean",
+            "color": "white with black outline"
+          },
+          "animation": "slide-in-from-bottom",
+          "position": "top-center",
+          "duration_seconds": 1.5
+        }
+      ],
+      "on_screen_elements": [
+        {
+          "timestamp": "0:04",
+          "type": "sticker",
+          "description": "Shopify new order notifications appearing sequentially on the phone screen, green banners",
+          "purpose": "serves as social proof and visually represents the rapid growth of the business",
+          "animation": "subtle bounce/pop-in"
+        },
+        {
+          "timestamp": "0:53",
+          "type": "graphic-icon",
+          "description": "White thumbs up icon appearing next to the stack of assembled boxes",
+          "purpose": "expresses satisfaction and approval with the progress of building the boxes",
+          "animation": "none"
+        }
+      ],
+      "visual_style": {
+        "color_palette": "The video features a dynamic color palette. Early shots incorporate vibrant purples and pinks (pajamas, glitter wall) for a playful, branded feel. The subsequent scenes transition to a more muted, natural palette within the old bank, dominated by warm browns of the wooden floors and fixtures, and off-white walls. This contrast highlights the shift from product focus to the unique setting.",
+        "lighting": "mixed",
+        "aesthetic": "The overall aesthetic shifts from a high-contrast social media pop in the initial business success shots to a more warm aspirational lifestyle feel within the historic bank building. It combines elements of entrepreneurial grind with the charm of a unique renovation project, maintaining a clean and bright presentation."
+      }
+    },
+    "weight": 2
+  }
+]

@@ -11,6 +11,7 @@ import {
   HelpCircle,
   Clapperboard,
   Video,
+  Scissors,
 } from "lucide-react";
 import {
   Sidebar,
@@ -28,7 +29,9 @@ import {
 const resultados = [
   { title: "Vídeos", href: "/videos", icon: Film },
   { title: "Produção", href: "/producao", icon: Clapperboard },
-  { title: "Editor de Vídeo", href: "/video", icon: Video },
+  { title: "Criar Clips", href: "/video", icon: Video },
+  { title: "Clips Manuais", href: "/video/manual", icon: Film },
+  { title: "Edição Completa", href: "/edicao", icon: Scissors },
   { title: "Síntese", href: "/sintese", icon: Sparkles },
 ];
 

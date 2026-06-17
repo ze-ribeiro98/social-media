@@ -11,3 +11,7 @@ data/renders/
 
 # Graphify knowledge graph (generated, contains local machine paths)
 graphify-out/
+
+# Python virtualenv da pipeline de Edição Completa (gerado, não versionar)
+.venv/
+scripts/video-edit/.venv/

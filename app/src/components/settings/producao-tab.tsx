@@ -10,6 +10,7 @@ import type { ProductionTemplate } from "@/lib/types";
 
 const EMPTY_TEMPLATE: ProductionTemplate = {
   rolePrompt: "",
+  scriptInstructions: "",
   filmingGuideInstructions: "",
   editingSpecInstructions: "",
   rules: "",
@@ -23,20 +24,26 @@ const TEMPLATE_FIELDS: { key: keyof ProductionTemplate; label: string; rows: num
     hint: "Quem é o Claude nesta tarefa, o que não deve inventar, que tom usar.",
   },
   {
-    key: "filmingGuideInstructions",
-    label: "Instruções — Secção A: Filming Guide",
+    key: "scriptInstructions",
+    label: "Instruções — Secção 0: Script (3 versões)",
     rows: 8,
-    hint: "O que incluir em cada cena: timestamps, enquadramentos, diálogo, expressão, props.",
+    hint: "Estrutura interna de cada versão e regras de escrita. O output são SEMPRE 3 versões em texto puro com [pausa] — esse formato é fixo no prompt.",
+  },
+  {
+    key: "filmingGuideInstructions",
+    label: "Instruções — Secção A: Guia de Filmagem",
+    rows: 8,
+    hint: "O que indicar por cena: posição do corpo, enquadramento, ângulo, movimento de câmara no take, diálogo, outfit, takes. Máx 6–8 clips e tabela-checklist são fixos no prompt.",
   },
   {
     key: "editingSpecInstructions",
-    label: "Instruções — Secção B: Editing Spec",
+    label: "Instruções — Secção B: Editing Spec (elementos visuais)",
     rows: 10,
-    hint: "Creative Brief leve para HyperFrames: 4 secções (Script Aprovado, Marca, Padrões Visuais extraídos dos vídeos, Top Referências). SEM timings, filenames, track indices ou detalhes técnicos.",
+    hint: "Directrizes para os elementos visuais extra (overlays, animações, transições). Sem SFX; música só como sugestão. O formato estruturado e o catálogo de templates são fixos no prompt.",
   },
   {
     key: "rules",
-    label: "Regras (aplicadas a ambas as secções)",
+    label: "Regras (aplicadas a todas as secções)",
     rows: 6,
     hint: "Restrições de ritmo, língua, CTA ladder, fidelidade ao script.",
   },

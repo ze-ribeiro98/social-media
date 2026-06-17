@@ -20,6 +20,8 @@ export interface Category {
 
 export interface ProductionTemplate {
   rolePrompt: string;
+  /** Instruções para a Secção 0 — geração das 3 versões de script */
+  scriptInstructions: string;
   filmingGuideInstructions: string;
   editingSpecInstructions: string;
   rules: string;
@@ -48,6 +50,122 @@ export interface ProductionRefinement {
   scriptReescrito: string;
   filmingGuide: string;
   editingSpec: string;
+}
+
+// ── Brief Document (schemaVersion 2 — JSON por brief em data/briefs/<id>.json) ──
+
+export interface SectionVersion<T = string> {
+  version: number;
+  timestamp: string;
+  userPrompt?: string;
+  content: T;
+}
+
+export type EditingElementKind = "overlay" | "animation" | "transition" | "caption_emphasis";
+
+export interface EditingElement {
+  id: string;
+  kind: EditingElementKind;
+  startSec: number;
+  durationSec: number;
+  /** Nome exacto da cena da Secção A (ou referência temporal do script se A não existir) */
+  sceneRef: string;
+  /** id de template do catálogo Remotion; null = elemento livre/custom */
+  suggestedTemplate: string | null;
+  /** Conteúdo concreto (proto-props): textos, valores, ícones */
+  content: Record<string, unknown>;
+  /** Como deve parecer — prosa PT-PT */
+  appearance: string;
+  /** Porque é que este elemento existe neste momento (obrigatório) */
+  reason: string;
+}
+
+export interface EditingSpecMusicSuggestion {
+  when: string;
+  overScenes: string[];
+  styleSuggestion: string;
+  notes?: string;
+}
+
+export interface EditingSpecJson {
+  version: 1;
+  visualSystem: "A" | "B" | "C";
+  /** Sugestões de música de fundo (sem SFX — o criador tem biblioteca própria) */
+  music: EditingSpecMusicSuggestion[];
+  elements: EditingElement[];
+}
+
+export interface BriefClip {
+  id: string;
+  /** EditingElement.id de origem */
+  elementId: string;
+  status: "pending" | "generated" | "rendered";
+  compositionId?: string;
+  customTsx?: string;
+  inputProps?: Record<string, unknown>;
+  durationInFrames?: number;
+  format: "mov" | "mp4" | "webm";
+  outputFile?: string;
+  lastError?: string;
+}
+
+export type EditPipelineStage =
+  | "idle"
+  | "uploaded"
+  | "transcribed"
+  | "planned"
+  | "linted"
+  | "preview"
+  | "approved"
+  | "final";
+
+export interface EditPipelineState {
+  stage: EditPipelineStage;
+  updatedAt: string;
+  errors: string[];
+}
+
+export interface BriefDocument {
+  schemaVersion: 2;
+  id: string;
+  dateGenerated: string;
+  scriptTitle: string;
+  /** JSON array string (mesmo formato do CSV) */
+  categoriesUsed: string;
+  videosUsed: number;
+  targetDuration: string;
+  platform: string;
+  mode: "com-script" | "do-zero";
+  briefHint?: string;
+  creativityLevel?: "fiel" | "equilibrado" | "criativo";
+  /** Filtro usado na geração: só vídeos com análise visual estruturada */
+  onlyStructured?: boolean;
+  readyForVideo: boolean;
+  /** Caminho preferido para este brief (informativo — ambos acessíveis) */
+  workflow?: "clips" | "edicao";
+  /** Secção 0 — três versões de script (texto puro com [pausa]) */
+  scriptVersions?: [string, string, string];
+  /** Script Final — combinação do José (manual ou assistida por AI, sempre editável) */
+  finalScript?: { text: string; savedAt: string; composedByAI?: boolean };
+  /** Secção A */
+  filmingGuide?: { current: string; history: SectionVersion[] };
+  /** Secção B — JSON canónico + markdown derivado */
+  editingSpec?: {
+    currentJson: EditingSpecJson;
+    currentMarkdown: string;
+    history: SectionVersion<{ json: EditingSpecJson; markdown: string }>[];
+  };
+  /** Fase 2 — clips do projecto */
+  clips?: BriefClip[];
+  /** Fase 3 — estado do pipeline de edição completa */
+  editPipeline?: EditPipelineState;
+  /** Presente quando o doc foi construído a partir de uma linha CSV antiga */
+  legacy?: {
+    scriptReescrito: string;
+    filmingGuide: string;
+    editingSpec: string;
+    refinements: ProductionRefinement[];
+  };
 }
 
 export interface Synthesis {

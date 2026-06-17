@@ -1,5 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { BrandProfile, Category, SynthesisTemplate, ProductionTemplate } from "./types";
+import type {
+  BrandProfile,
+  Category,
+  SynthesisTemplate,
+  ProductionTemplate,
+  VisualAnalysis,
+  EditingSpecJson,
+} from "./types";
+import { normalizeEditingSpec } from "./editing-spec";
+import { buildDesignRules } from "./design-rules";
+import { DEFAULT_BRAND_IDENTITY, type BrandIdentity } from "./brand-identity";
 
 async function callWithRetry(fn: () => Promise<Anthropic.Message>, retries = 2): Promise<Anthropic.Message> {
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -17,21 +27,17 @@ async function callWithRetry(fn: () => Promise<Anthropic.Message>, retries = 2):
   throw new Error("callWithRetry: unreachable");
 }
 
-export interface ProductionBriefParams {
-  frameworkContent: string;
-  brandProfile: BrandProfile;
-  template: ProductionTemplate;
-  scriptTitle: string;
-  scriptContent: string;
-  targetDuration: string;
-  platform: string;
-  creativityLevel?: "fiel" | "equilibrado" | "criativo";
-  categoryGroups: Array<{
-    displayName: string;
-    productionRole: string;
-    synthesisPrompt: string;
-    videos: Array<{ creator: string; views: number; analysis: string; visualAnalysis?: string }>;
-  }>;
+export interface InspirationVideoContext {
+  url: string;
+  weight: number; // 2.0 por defeito — 2x mais peso que vídeos normais
+  analysis: VisualAnalysis;
+}
+
+export interface CategoryGroup {
+  displayName: string;
+  productionRole: string;
+  synthesisPrompt: string;
+  videos: Array<{ creator: string; views: number; analysis: string; visualAnalysis?: string }>;
 }
 
 function formatBrandContext(brand: BrandProfile): string {
@@ -102,96 +108,342 @@ MAU: "A plataforma facilita a ligação entre proprietários e profissionais de 
 BOM: "Três profissionais verificados. Tu escolhes. O dinheiro só sai quando o trabalho está feito."
 PADRÃO: situação concreta + consequência curta. Zero filosofia.`;
 
-async function generateNaturalScript(
-  params: ProductionBriefParams,
-  client: Anthropic
-): Promise<string> {
-  const creativityNote =
-    params.creativityLevel === "fiel"
-      ? "Mantém o script quase inalterado. Só corrige linguagem óbviamente artificial. Preserva todas as frases originais."
-      : params.creativityLevel === "criativo"
-      ? "Reescreve completamente. Só o tema/assunto é obrigatório. Muda hook, estrutura, vocabulário, tudo."
-      : "Mantém o tema e CTA. Reescreve as falas para soarem coloquiais e directas como alguém a falar.";
-
-  // Pass top videos per category with truncated analysis for focus
-  const videoPatterns = params.categoryGroups
-    .map(({ displayName, productionRole, videos }) => {
-      const topVideos = videos.slice(0, 5);
-      const patternsText = topVideos
-        .map((v) => `@${v.creator} (${v.views.toLocaleString("pt-PT")} views):\n${v.analysis.slice(0, 600)}`)
-        .join("\n---\n");
-      return `CATEGORIA: ${displayName} | PAPEL: ${productionRole || "não definido"}\n${patternsText}`;
-    })
-    .join("\n\n════\n\n");
-
-  const prompt = `${params.template.rolePrompt}
-
-VOZ DO CRIADOR — José:
+const CREATOR_VOICE = `VOZ DO CRIADOR — José:
 Português europeu, Porto/Braga, ~30 anos, fundador de startup no sector de remodelação.
 Fala como um amigo de dentro do sector que te diz o que realmente precisas de saber.
 Frases curtas. Pausa antes de concluir. Nunca explica demais.
 Dados reais quando fazem sentido. Zero jargão de startup.
 Vocabulário coloquial PT europeu: "pá", "é que", "olha", "já sabes como é", "não brinques"
-Tom: sério mas próximo. Honesto. Directo.
+Tom: sério mas próximo. Honesto. Directo.`;
 
-CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
-O criador grava sozinho, sem equipa. Optimiza o script para que seja possível filmar tudo em 30–45 minutos, idealmente com um único setup de câmara. O script não deve exigir mais de 5–6 clips distintos no total.
+const SOLO_CONTEXT = `CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
+O criador grava sozinho, sem equipa, num bloco de 30–45 minutos. Máximo 6–8 clips filmados no total.
+Cada take deve ser usado de forma inteligente: a câmara pode mudar de posição/ângulo DENTRO do mesmo take
+(frente → baixo, lado → outro lado, aproximar → afastar) para os cortes serem feitos depois em edição.
+Reutiliza cenários, outfits e posições do corpo entre cenas para minimizar setup.`;
+
+function buildVideoPatterns(categoryGroups: CategoryGroup[]): string {
+  return categoryGroups
+    .map(({ displayName, productionRole, videos }) => {
+      const topVideos = videos.slice(0, 5);
+      const patternsText = topVideos
+        .map((v) => `@${v.creator} (${v.views.toLocaleString("pt-PT")} views):\n${v.analysis.slice(0, 600)}${formatVisualAnalysis(v.visualAnalysis, "filming")}`)
+        .join("\n---\n");
+      return `CATEGORIA: ${displayName} | PAPEL: ${productionRole || "não definido"}\n${patternsText}`;
+    })
+    .join("\n\n════\n\n");
+}
+
+export interface ScriptVersionsParams {
+  mode: "com-script" | "do-zero";
+  /** modo com-script */
+  scriptTitle?: string;
+  scriptContent?: string;
+  /** modo do-zero */
+  briefHint?: string;
+  brandProfile: BrandProfile;
+  template: ProductionTemplate;
+  targetDuration: string;
+  platform: string;
+  creativityLevel?: "fiel" | "equilibrado" | "criativo";
+  categoryGroups: CategoryGroup[];
+  inspirationVideos?: InspirationVideoContext[];
+}
+
+const VERSION_DELIMITER_RE = /===\s*VERS[ÃA]O\s*[123]\s*===/gi;
+
+function parseScriptVersions(text: string): [string, string, string] | null {
+  const parts = text.split(VERSION_DELIMITER_RE).map((p) => p.trim());
+  // parts[0] é o que vier antes da primeira versão (deve ser vazio)
+  const versions = parts.slice(1).filter(Boolean);
+  if (versions.length !== 3) return null;
+  return [versions[0], versions[1], versions[2]];
+}
+
+/**
+ * Secção 0 — gera TRÊS versões distintas de script numa única chamada.
+ * Output: texto puro de script com [pausa], sem racional nem headers extra.
+ */
+export async function generateScriptVersions(params: ScriptVersionsParams): Promise<[string, string, string]> {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
+  const client = new Anthropic({ apiKey });
+
+  const creativityNote =
+    params.mode === "do-zero"
+      ? params.creativityLevel === "fiel"
+        ? "Segue de perto a estrutura mais usada nos vídeos de referência. Mínima inventividade — replica o que funciona."
+        : params.creativityLevel === "criativo"
+        ? "Máxima liberdade criativa. Estrutura, hook e ritmo podem ser completamente originais — só o tema é fixo."
+        : "Adopta padrões de estrutura dos vídeos de referência mas adapta-os naturalmente ao tema e à marca."
+      : params.creativityLevel === "fiel"
+      ? "Mantém o script quase inalterado. Só corrige linguagem óbviamente artificial. Preserva todas as frases originais."
+      : params.creativityLevel === "criativo"
+      ? "Reescreve completamente. Só o tema/assunto é obrigatório. Muda hook, estrutura, vocabulário, tudo."
+      : "Mantém o tema e CTA. Reescreve as falas para soarem coloquiais e directas como alguém a falar.";
+
+  const sourceSection =
+    params.mode === "do-zero"
+      ? `INDICAÇÃO DO VÍDEO (tema + intenção):\n${params.briefHint ?? ""}`
+      : `SCRIPT BASE — ${params.scriptTitle ?? ""}:\n${params.scriptContent ?? ""}`;
+
+  const taskLine =
+    params.mode === "do-zero"
+      ? "Cria 3 scripts ORIGINAIS de raiz sobre a indicação acima — NÃO adaptação de vídeo existente."
+      : "Reescreve o script base em 3 versões distintas.";
+
+  const prompt = `${params.template.rolePrompt}
+
+${CREATOR_VOICE}
+
+${SOLO_CONTEXT}
 
 MARCA:
 ${formatBrandContext(params.brandProfile)}
 
-SCRIPT BASE — ${params.scriptTitle}:
-${params.scriptContent}
+${sourceSection}
 
 NÍVEL DE CRIATIVIDADE: ${creativityNote}
 
-VÍDEOS DE REFERÊNCIA — extrai padrões de estrutura e timing:
-${videoPatterns}
+VÍDEOS DE REFERÊNCIA — extrai padrões de estrutura e timing (em silêncio, não os escrevas):
+${buildVideoPatterns(params.categoryGroups)}${buildInspirationSection(params.inspirationVideos)}
 
 ${ANTI_SLOP_PATTERNS}
 
 ${FEW_SHOT_EXAMPLES}
 
-NATURAL SCRIPT — 4 PASSOS OBRIGATÓRIOS:
-1. OPENER: frase incompleta que força continuar (3 variantes, escolhe 1 — máx 12 palavras)
-2. PROBLEMA PARTILHADO: dor específica e acumulada — o espectador sente que falas com ele
-3. ACÇÃO E RESULTADO: prova concreta, resultado específico — não teoria
-4. FECHO: volta ao tema central — emocional, não CTA
+${params.template.scriptInstructions}
 
-REGRAS: cada fala ≤ 12 palavras | segunda pessoa (tu) | sem listas de 3 em paralelo | aplica PROIBIDO acima
+TAREFA: ${taskLine} Duração alvo de cada versão: ${params.targetDuration}.
 
-TAREFA: Escreve APENAS o script reescrito. Zero câmara ou edição.
-Pré-escrita — One Thing: ideia central em 1 frase ("Eu acredito que...").
-Opener — 3 variantes + qual escolhes e porquê (1 linha).
-Padrões — 3-5 padrões de estrutura/timing dos vídeos de referência.
-Script — linha a linha nos 4 passos acima.`;
+FORMATO DE OUTPUT — OBRIGATÓRIO E ESTRITO:
+- Escreve EXACTAMENTE três versões, cada uma precedida pelo delimitador numa linha própria:
+===VERSÃO 1===
+===VERSÃO 2===
+===VERSÃO 3===
+- Dentro de cada versão: APENAS o texto do script, linha a linha, com as pausas marcadas como [pausa].
+- ZERO racional, zero títulos, zero notas de câmara/edição, zero explicações de escolhas.
+- Todo o teu raciocínio (one thing, padrões, variantes de opener) acontece em silêncio antes de escreveres.`;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const message = await callWithRetry(() =>
+      client.messages.create({
+        model: "claude-sonnet-4-6",
+        max_tokens: 4096,
+        messages: [{ role: "user", content: prompt }],
+      })
+    );
+    const block = message.content[0];
+    const text = block.type === "text" ? block.text : "";
+    const versions = parseScriptVersions(text);
+    if (versions) return versions;
+  }
+  throw new Error("Não consegui obter 3 versões de script no formato esperado (após retry)");
+}
+
+/**
+ * Compõe o Script Final a partir das 3 versões segundo a instrução do José
+ * ("usa o hook da V1, o meio da V3…"). O resultado fica sempre editável na UI.
+ */
+export async function composeFinalScript(args: {
+  versions: [string, string, string];
+  instruction: string;
+  scriptTitle: string;
+  brandProfile: BrandProfile;
+}): Promise<string> {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
+  const client = new Anthropic({ apiKey });
+
+  const prompt = `Tens 3 versões de um script de Reel ("${args.scriptTitle}") escritas na voz do José.
+A tua única tarefa é MONTAR o script final combinando partes das versões conforme a instrução.
+NÃO escrevas frases novas — usa exclusivamente frases que existem nas versões (podes ajustar conectores mínimos para a junção fluir).
+
+${CREATOR_VOICE}
+
+VERSÃO 1:
+${args.versions[0]}
+
+VERSÃO 2:
+${args.versions[1]}
+
+VERSÃO 3:
+${args.versions[2]}
+
+INSTRUÇÃO DO JOSÉ:
+${args.instruction}
+
+OUTPUT: APENAS o texto do script final com [pausa] — sem comentários, sem headers.`;
 
   const message = await callWithRetry(() =>
     client.messages.create({
       model: "claude-sonnet-4-6",
-      max_tokens: 4096,
+      max_tokens: 2048,
       messages: [{ role: "user", content: prompt }],
     })
   );
-
   const block = message.content[0];
-  return block.type === "text" ? block.text : "";
+  return block.type === "text" ? block.text.trim() : "";
 }
 
-function buildTechnicalBriefContext(
-  params: ProductionBriefParams,
-  scriptReescrito: string
-): { categoriesSection: string; platformLabel: string; baseContext: string } {
+// Catálogo das compositions Remotion + regras do design system Apple-style.
+// Os valores (stiffness/damping/cores) espelham app/remotion/utils/*.
+export const REMOTION_BRIEF_CONTEXT = `SISTEMA DE CLIPS REMOTION (overlays animados gerados por código, compostos sobre a footage no CapCut/DaVinci):
+
+COMPOSITIONS DISPONÍVEIS (usa APENAS estas):
+- KineticTitle — texto cinético; props: text, subtitle?, highlightWord? (palavra com cor accent), springPreset
+- StatCard — card frosted glass com métrica; props: value ("83%", "2.4M"), label, context?, accentColor?
+- NotificationChip — pill de notificação; props: icon (emoji), text, subtext?, glowColor?
+- ProgressBar — barra de progresso animada; props: label, percentage (0-100), color?, animated, showGlow
+- SplitReveal — duas metades reveladas em sequência; props: topText, bottomText, delayBetweenHalves (frames)
+- LowerThird — legenda inferior broadcast; props: name, title, accentColor?, position (bottom-left/center/right)
+- IconGrid — grid de ícones com stagger; props: items [{icon, label}], columns (2-4), highlightIndex?
+
+VISUAL SYSTEMS (escolhe UM por vídeo — NUNCA misturar sistemas no mesmo vídeo):
+- A (Light/iOS): fundo #F5F5F7, texto #1d1d1f, accent #007AFF, frosted glass claro
+- B (Dark): fundo #0a0a0a, texto #F5F5F7, accent #007AFF, frosted glass escuro
+- C (Hero/Gradient): gradientes #6366F1→#8B5CF6→#EC4899, texto #FFFFFF, glow halo violeta
+
+SPRING PRESETS (valores exactos — usa estes nomes; para springs custom indica stiffness/damping/mass exactos):
+- Standard Entry: stiffness 180, damping 20, mass 1 (~600ms, 5% overshoot) — cards, widgets
+- Soft Pop: stiffness 260, damping 22, mass 1.1 (~450ms) — chips, badges, toggles
+- Heavy Settle: stiffness 140, damping 24, mass 1.3 (~800ms) — elementos hero
+- Saída: SEMPRE mais rápida que a entrada — bezier(0.32, 0, 0.67, 0), 250-300ms
+
+REGRAS DE ANIMAÇÃO (non-negotiable): nunca linear; scale+opacity em simultâneo; stagger obrigatório com 2+ elementos; anchor center-bottom ou center-center; bounce máx 3-8%.
+
+FORMATO DO AGENT BRIEF (bloco obrigatório em cada clip):
+SYSTEM: [A/B/C]
+CLOSEST REFERENCE: [Ref 01-11 do Style Bible, se aplicável]
+ENTRY MOTION: [from below / from centre / scale-in]
+SPRING: [Standard Entry / Soft Pop / Heavy Settle]
+SOUND: [tactile pop / whoosh / sub bump]
+CONTEXT: [overlay on footage / lower third]
+DURATION: [total em ms]
+EXTRA: [detalhes específicos]`;
+
+// Vocabulário de templates para o campo suggestedTemplate da Secção B.
+// Fase 1: as 8 compositions actuais. Fase 2 substitui pelo catálogo completo
+// (app/src/lib/template-catalog.ts) — injectado como parâmetro.
+export const DEFAULT_TEMPLATE_VOCABULARY = `TEMPLATES DISPONÍVEIS (valores válidos para suggestedTemplate — usa null quando nenhum servir e descreve em appearance):
+- KineticTitle — texto cinético com stagger por palavra (text, subtitle?, highlightWord?)
+- StatCard — card frosted glass com métrica (value, label, context?)
+- NotificationChip — pill de notificação com glow (icon emoji, text, subtext?)
+- ProgressBar — barra de progresso animada (label, percentage)
+- SplitReveal — duas metades reveladas em sequência (topText, bottomText)
+- LowerThird — legenda inferior broadcast (name, title)
+- IconGrid — grid de ícones com stagger (items [{icon,label}], columns)`;
+
+/**
+ * Extracto compacto e estruturado da visualAnalysis de um vídeo de referência.
+ * focus "filming" → câmara/cortes/pacing (Secção A); focus "editing" →
+ * elementos on-screen/legendas/cortes/pacing (Secção B).
+ */
+function formatVisualAnalysis(raw: string | undefined, focus: "filming" | "editing"): string {
+  if (!raw) return "";
+  let a: VisualAnalysis;
+  try {
+    a = JSON.parse(raw) as VisualAnalysis;
+  } catch {
+    return `\nANÁLISE VISUAL (raw):\n${raw.slice(0, 500)}`;
+  }
+  const lines: string[] = [];
+  const pacing = a.pacing_info
+    ? `Pacing: ${a.pacing_info.overall_pace ?? ""} (~${a.pacing_info.estimated_cuts_per_minute ?? "?"} cortes/min) — ${a.pacing_info.rhythm_description ?? ""}`
+    : "";
+
+  if (focus === "filming") {
+    if (a.camera_shots?.length) {
+      lines.push("Planos de câmara:");
+      for (const s of a.camera_shots.slice(0, 12)) {
+        lines.push(
+          `  [${s.timestamp}] ${s.shot_type} · ${s.framing} · ${s.movement}${s.movement_detail ? ` (${s.movement_detail})` : ""}`
+        );
+      }
+    }
+    if (a.cuts?.length) {
+      lines.push("Cortes:");
+      for (const c of a.cuts.slice(0, 12)) {
+        lines.push(`  [${c.timestamp}] ${c.cut_type}: ${c.from_scene} → ${c.to_scene} (${c.reason})`);
+      }
+    }
+  } else {
+    if (a.on_screen_elements?.length) {
+      lines.push("ELEMENTOS VISUAIS / ANIMAÇÕES ON-SCREEN (inspiração principal para a Secção B):");
+      for (const e of a.on_screen_elements.slice(0, 16)) {
+        lines.push(
+          `  [${e.timestamp}] ${e.type} — ${e.description}${e.animation ? ` · anim: ${e.animation}` : ""} · propósito: ${e.purpose}`
+        );
+      }
+    }
+    if (a.cuts?.length) {
+      const types = [...new Set(a.cuts.map((c) => c.cut_type))].join(", ");
+      lines.push(`Tipos de corte: ${types}`);
+    }
+  }
+  if (pacing) lines.push(pacing);
+  if (a.hook) {
+    lines.push(`Hook: ${a.hook.hook_type ?? ""} @ ${a.hook.timestamp ?? ""} — "${a.hook.visual_description ?? a.hook.visual ?? ""}"`);
+  }
+  return lines.length ? `\nANÁLISE VISUAL ESTRUTURADA:\n${lines.join("\n")}` : "";
+}
+
+function buildInspirationSection(inspirationVideos?: InspirationVideoContext[]): string {
+  if (!inspirationVideos?.length) return "";
+  const list = inspirationVideos
+    .map((v, i) => {
+      const a = v.analysis;
+      const cutTimestamps = a.cuts?.map((c) => c.timestamp).slice(0, 20).join(", ") ?? "";
+      const cutTypes = [...new Set(a.cuts?.map((c) => c.cut_type) ?? [])].join(", ");
+      const onScreen =
+        a.on_screen_elements
+          ?.slice(0, 16)
+          .map(
+            (e) =>
+              `    [${e.timestamp}] ${e.type} — ${e.description}${e.animation ? ` · anim: ${e.animation}` : ""} · propósito: ${e.purpose}`
+          )
+          .join("\n") ?? "";
+      return `--- INSPIRAÇÃO ${i + 1} (peso ${v.weight}x) — ${v.url}
+Hook: ${a.hook?.hook_type ?? ""} @ ${a.hook?.timestamp ?? ""} — "${a.hook?.visual_description ?? ""}"
+Estilo visual: ${a.visual_style?.aesthetic ?? ""} | ${a.visual_style?.color_palette ?? ""} | ${a.visual_style?.lighting ?? ""}
+Audio: ${a.audio?.music_genre ?? ""} — ${a.audio?.tempo_feel ?? ""} — ${a.audio?.music_mood ?? ""}
+Pacing: ${a.pacing_info?.overall_pace ?? ""} (~${a.pacing_info?.estimated_cuts_per_minute ?? ""} cortes/min) — ${a.pacing_info?.rhythm_description ?? ""}
+Cortes (timestamps): ${cutTimestamps}
+Tipos de corte: ${cutTypes}
+Elementos visuais / animações on-screen (inspiração principal para a Secção B):
+${onScreen}`;
+    })
+    .join("\n\n");
+  return `
+
+VÍDEOS DE INSPIRAÇÃO (PRIORIDADE MÁXIMA — peso ${inspirationVideos[0]?.weight ?? 2}x sobre os vídeos de referência por categoria; replica as técnicas e o ritmo destes vídeos antes de qualquer outro padrão):
+${list}`;
+}
+
+export interface SectionParams {
+  frameworkContent: string;
+  brandProfile: BrandProfile;
+  template: ProductionTemplate;
+  scriptTitle: string;
+  /** Script Final guardado pelo José — fonte única de timestamps e falas */
+  finalScript: string;
+  targetDuration: string;
+  platform: string;
+  categoryGroups: CategoryGroup[];
+  inspirationVideos?: InspirationVideoContext[];
+  /** Imagem de marca (cores/fonte/logo) — alimenta as regras de design */
+  brandIdentity?: BrandIdentity;
+}
+
+function buildSectionContext(params: SectionParams, focus: "filming" | "editing"): string {
   const categoriesSection = params.categoryGroups
     .map(({ displayName, productionRole, synthesisPrompt, videos }) => {
       const topVideos = videos.slice(0, 5);
       const videosText = topVideos
-        .map((v) => {
-          const visualSection = v.visualAnalysis
-            ? `\nANÁLISE VISUAL ESTRUTURADA:\n${v.visualAnalysis.slice(0, 500)}`
-            : "";
-          return `---\nCRIADOR: @${v.creator} | VIEWS: ${v.views.toLocaleString("pt-PT")}\nANÁLISE GEMINI:\n${v.analysis.slice(0, 1000)}${visualSection}`;
-        })
+        .map(
+          (v) =>
+            `---\nCRIADOR: @${v.creator} | VIEWS: ${v.views.toLocaleString("pt-PT")}\nANÁLISE GEMINI:\n${v.analysis.slice(0, 1000)}${formatVisualAnalysis(v.visualAnalysis, focus)}`
+        )
         .join("\n\n");
       return `CATEGORIA: ${displayName}
 PAPEL NA PRODUÇÃO: ${productionRole || "[Não configurado]"}
@@ -209,10 +461,9 @@ ${videosText}`;
       ? "TikTok"
       : "Instagram Reels e TikTok";
 
-  const baseContext = `${params.template.rolePrompt}
+  return `${params.template.rolePrompt}
 
-CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
-O José grava sozinho, sem equipa, num bloco de 30–45 minutos. O brief deve minimizar o número de clips distintos (máximo 5–6), evitar mudanças de outfit desnecessárias, preferir um único setup de câmara com cortes internos, e indicar quando clips podem ser gravados no mesmo take.
+${SOLO_CONTEXT}
 
 CONTEXTO DA MARCA:
 ${formatBrandContext(params.brandProfile)}
@@ -220,31 +471,45 @@ ${formatBrandContext(params.brandProfile)}
 FRAMEWORK ESTRATÉGICO:
 ${params.frameworkContent}
 
-SCRIPT APROVADO — ${params.scriptTitle}:
-(FIXO. NÃO alteres as falas. Usa como referência exacta para todos os timestamps e cenas.)
-${scriptReescrito}
+SCRIPT FINAL — ${params.scriptTitle}:
+(FIXO — combinado pelo José a partir das versões geradas. NÃO alteres as falas. Usa como referência exacta para todos os timestamps e cenas.)
+${params.finalScript}
 
 CATEGORIAS DE REFERÊNCIA (timing, cortes, enquadramentos):
-${categoriesSection}
+${categoriesSection}${buildInspirationSection(params.inspirationVideos)}
 
 DURAÇÃO ALVO: ${params.targetDuration}
 PLATAFORMA: ${platformLabel}`;
-
-  return { categoriesSection, platformLabel, baseContext };
 }
 
-async function generateFilmingGuide(
-  params: ProductionBriefParams,
-  scriptReescrito: string,
-  client: Anthropic
-): Promise<string> {
-  const { baseContext } = buildTechnicalBriefContext(params, scriptReescrito);
+/**
+ * Secção A — Guia de Filmagem simplificado: cenas com posição do corpo,
+ * enquadramento e movimento de câmara, 6–8 clips máx com uso inteligente
+ * de takes multi-posição, fortemente guiado pelas análises visuais.
+ */
+export async function generateFilmingGuideV2(params: SectionParams): Promise<string> {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
+  const client = new Anthropic({ apiKey });
 
-  const prompt = `${baseContext}
+  const prompt = `${buildSectionContext(params, "filming")}
 
-TUA TAREFA — GERA APENAS A SECÇÃO A:
+TUA TAREFA — GERA A SECÇÃO A: GUIA DE FILMAGEM
+*Todas as cenas que o José filma com o telemóvel para cobrir o Script Final, na íntegra.*
 
-SECÇÃO A — FILMING GUIDE
+PRINCÍPIOS OBRIGATÓRIOS:
+- MÁXIMO 6–8 clips filmados. Menos é melhor, desde que o vídeo final fique dinâmico.
+- USO INTELIGENTE DE TAKES: dentro do mesmo take a câmara pode mudar de posição (ex.: começa de frente, aproxima à cara, desce para ângulo baixo; ou começa de lado e roda para o outro lado) — os cortes são feitos depois em edição. Indica explicitamente estes movimentos dentro de cada take.
+- DINAMISMO INSPIRADO NAS REFERÊNCIAS: replica os padrões de planos de câmara, ângulos e cortes extraídos das análises visuais acima (e dos vídeos de inspiração com prioridade máxima). Sê criativo nos ângulos: frente, lado, baixo, por cima, próximo, afastado.
+- Reutiliza cenário, outfit e posição do corpo entre cenas sempre que possível — o José é principiante e grava sozinho.
+
+Estrutura obrigatória:
+### Cenas a filmar:
+Lista numerada — cada cena com **[Nome da cena]** seguido de: posição do corpo, enquadramento, ângulo, movimento de câmara dentro do take, o que dizer (palavra a palavra do Script Final) ou b-roll, expressão, outfit/cenário, takes.
+### Continuidade:
+Notas curtas sobre o que garantir entre cenas para os cortes funcionarem.
+
+DETALHE POR CENA:
 ${params.template.filmingGuideInstructions}
 
 REGRAS:
@@ -262,22 +527,107 @@ ${params.template.rules}`;
   return block.type === "text" ? block.text : "";
 }
 
-async function generateEditingSpec(
-  params: ProductionBriefParams,
-  scriptReescrito: string,
-  filmingGuide: string,
-  client: Anthropic
-): Promise<string> {
-  const { baseContext } = buildTechnicalBriefContext(params, scriptReescrito);
+const EDITING_SPEC_TOOL: Anthropic.Tool = {
+  name: "emit_editing_spec",
+  description:
+    "Emite o editing spec estruturado: OVERLAYS visuais ricos e ambiciosos (3D real, diagramas que se desenham, sequências com transições, redes/fluxos/esquemáticos, gráficos/data-viz animados, timelines, mockups de UI, bursts, animações de fundo) a sobrepor à footage filmada, mais sugestões opcionais de música de fundo. Texto a aparecer SOZINHO (legendas/títulos/bullets isolados) é feito na edição — micro-texto DENTRO de um visual é permitido. Tantos elementos quanto o ritmo do vídeo pedir. Sem efeitos sonoros.",
+  input_schema: {
+    type: "object",
+    required: ["visualSystem", "elements", "music"],
+    properties: {
+      visualSystem: {
+        type: "string",
+        enum: ["A", "B", "C"],
+        description: "Sistema visual único para todo o vídeo (A=Light/iOS, B=Dark, C=Hero/Gradient)",
+      },
+      music: {
+        type: "array",
+        description: "Sugestões de música de fundo (pode ser vazio). NUNCA efeitos sonoros.",
+        items: {
+          type: "object",
+          required: ["when", "styleSuggestion"],
+          properties: {
+            when: { type: "string", description: "Quando entra/muda (ex.: '0s — desde o início', 'no clímax aos 22s')" },
+            overScenes: { type: "array", items: { type: "string" }, description: "Nomes das cenas/clips cobertos" },
+            styleSuggestion: { type: "string", description: "Estilo/energia da música" },
+            notes: { type: "string", description: "Volume, fade, etc." },
+          },
+        },
+      },
+      elements: {
+        type: "array",
+        minItems: 1,
+        description: "Overlays visuais ricos difíceis de replicar num editor: 3D real (Orbit3D), diagramas que se desenham (DrawDiagram), sequências com transições (SequenceReveal), fluxos/redes, gráficos/data-viz animados, timelines, mockups de UI, bursts. Micro-texto dentro de um visual é OK; blocos de texto isolados não. Gera tantos quanto o ritmo pedir — sem teto.",
+        items: {
+          type: "object",
+          required: ["kind", "startSec", "durationSec", "sceneRef", "appearance", "reason"],
+          properties: {
+            id: { type: "string", description: "Identificador curto (el-1, el-2, …)" },
+            kind: { type: "string", enum: ["overlay", "animation", "transition"] },
+            startSec: { type: "number", description: "Segundo do vídeo em que aparece" },
+            durationSec: { type: "number", description: "Duração em segundos" },
+            sceneRef: { type: "string", description: "Nome exacto da cena da Secção A (ou referência temporal do script)" },
+            suggestedTemplate: {
+              type: ["string", "null"],
+              description: "Id de um template do catálogo que represente esta animação (PREFERIR SEMPRE). Usa null (livre/custom) APENAS em casos genuinamente únicos que nenhum template cobre — deve ser raro.",
+            },
+            content: {
+              type: "object",
+              description: "Conteúdo concreto: textos exactos, valores, ícones (proto-props do template)",
+            },
+            appearance: { type: "string", description: "Como aparece e se comporta visualmente — prosa PT-PT concreta" },
+            reason: { type: "string", description: "Porque é que este elemento existe neste momento (obrigatório)" },
+          },
+        },
+      },
+    },
+  },
+};
 
-  const prompt = `${baseContext}
+/**
+ * Secção B — Editing Spec estruturado via forced tool use. Foco exclusivo em
+ * elementos visuais extra (sem SFX); música apenas como sugestão.
+ */
+export async function generateEditingSpecV2(
+  params: SectionParams & { filmingGuide?: string; templateCatalog?: string }
+): Promise<EditingSpecJson> {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
+  const client = new Anthropic({ apiKey });
 
-FILMING GUIDE JÁ GERADO — os src= da Editing Spec devem bater EXACTAMENTE com os filenames da tabela de shots abaixo:
-${filmingGuide}
+  const filmingSection = params.filmingGuide
+    ? `\nSECÇÃO A (GUIA DE FILMAGEM) JÁ GERADA — usa os nomes EXACTOS destas cenas em sceneRef:\n${params.filmingGuide}\n`
+    : `\n(Secção A ainda não gerada — em sceneRef usa referências temporais do Script Final, ex.: "hook 0–3s".)\n`;
 
-TUA TAREFA — GERA APENAS A SECÇÃO B:
+  const prompt = `${buildSectionContext(params, "editing")}
 
-SECÇÃO B — EDITING SPEC
+${params.templateCatalog ?? DEFAULT_TEMPLATE_VOCABULARY}
+
+${buildDesignRules(params.brandIdentity ?? DEFAULT_BRAND_IDENTITY)}
+
+(Cada elemento do spec — em appearance e reason — tem de refletir estas REGRAS DE DESIGN: spring preset concreto, stagger entre elementos, duração de entrada/saída, UM único Visual System no vídeo inteiro, paleta/fonte da marca, ícones SVG (sem emojis), glows contidos e transparência. Não especifiques animações que violem estas regras.)
+${filmingSection}
+TUA TAREFA — GERA A SECÇÃO B: EDITING SPEC (via tool emit_editing_spec)
+
+FILOSOFIA: estes elementos são OVERLAYS TRANSPARENTES que o José sobrepõe à footage no editor. O objetivo é tirar partido MÁXIMO do Remotion — animações ricas, complexas e memoráveis que seriam impossíveis ou demoradíssimas de fazer à mão. Pensa como um motion designer de topo, não como quem preenche checkboxes.
+
+ÂMBITO — VISUAIS DE ALTO VALOR (não texto trivial):
+- Texto a aparecer SOZINHO (uma palavra/frase/bullet/legenda/título/CTA solto) continua a ser melhor no editor — NÃO cries elementos que sejam só isso. MAS micro-texto DENTRO de um visual rico (rótulo de nó, label de barra, passo de uma sequência) é parte do visual e é bem-vindo.
+- CRIA elementos para visuais trabalhosos e impactantes: 3D real (objetos/órbitas com profundidade), diagramas que se DESENHAM (linhas a evoluir), fluxos/redes/esquemáticos, sequências coreografadas com transições reais (slide/fade/wipe), gráficos e data-viz animados, timelines, mockups de UI/dispositivos (notificação, chat, dashboard, terminal, ticker), bursts de logos/avatars, e tabelas de comparação.
+- QUANTIDADE: gera TANTOS elementos quanto o ritmo do vídeo pedir — não há teto. Vídeos com pacing rápido (vê os cortes/min das inspirações) pedem MAIS elementos, bem distribuídos ao longo do Script Final. Não enchas de lixo, mas não sejas tímido: um bom Reel tem visuais a acontecer com frequência. Evita só sobreposição temporal de dois visuais pesados ao mesmo tempo.
+- CAPACIDADES NOVAS a explorar quando encaixarem no conteúdo:
+  · **Orbit3D** — 3D real (three.js): núcleo geométrico + satélites em órbita, câmara a rodar. Para momentos "sistema/ecossistema/tecnologia/produto".
+  · **DrawDiagram** — diagrama cujas ligações se DESENHAM sozinhas. Para "X liga a Y liga a Z", arquitecturas, relações.
+  · **SequenceReveal** — passos/ideias que se sucedem com transições reais. Para enumerações faseadas e micro-histórias.
+- INSPIRAÇÃO VISUAL (o mais importante): estuda os "ELEMENTOS VISUAIS / ANIMAÇÕES ON-SCREEN" das análises (vídeos analisados + inspirações com prioridade máxima) e ADAPTA com ambição essas técnicas ao Script Final. É daqui que tiras a criatividade — não te limites a replicar, ELEVA.
+- TEMPLATES vs CUSTOM: para a maioria dos elementos escolhe um suggestedTemplate do catálogo (fiável e on-brand). Para conceitos GENUINAMENTE únicos que nenhum template cobre, usa suggestedTemplate: null (custom TSX) — é um caminho de PRIMEIRA classe, não uma exceção rara; quando o usares, descreve a animação em DETALHE no appearance (movimento, timing, materiais, profundidade) para o gerador de código a construir bem.
+- NÃO sugiras templates que dependam de imagens/screenshots externos (não temos esses assets).
+- NÃO incluir efeitos sonoros — o José tem biblioteca própria de SFX.
+- Música de fundo: apenas sugestões (estilo, quando entra, sobre que cenas) no campo music.
+- Cada elemento precisa de reason concreto que CITE a origem da inspiração (ex.: "réplica do on-screen [@criador 0:12]" ou "pacing rápido das inspirações ~36 cortes/min") — prova que usaste as análises visuais; nada de decoração gratuita.
+- Timing em segundos alinhado com o Script Final; escolhe UM visualSystem para o vídeo inteiro.
+
+DIRECTRIZES ADICIONAIS DO TEMPLATE:
 ${params.template.editingSpecInstructions}
 
 REGRAS:
@@ -287,152 +637,74 @@ ${params.template.rules}`;
     client.messages.create({
       model: "claude-sonnet-4-6",
       max_tokens: 8192,
+      tools: [EDITING_SPEC_TOOL],
+      tool_choice: { type: "tool", name: "emit_editing_spec" },
       messages: [{ role: "user", content: prompt }],
     })
   );
 
-  const block = message.content[0];
-  return block.type === "text" ? block.text : "";
+  const toolBlock = message.content.find((b) => b.type === "tool_use");
+  if (!toolBlock || toolBlock.type !== "tool_use") {
+    throw new Error("Claude não emitiu o editing spec estruturado");
+  }
+  return normalizeEditingSpec(toolBlock.input);
 }
 
-async function generateTechnicalBrief(
-  params: ProductionBriefParams,
-  scriptReescrito: string,
-  client: Anthropic
-): Promise<{ filmingGuide: string; editingSpec: string }> {
-  const filmingGuide = await generateFilmingGuide(params, scriptReescrito, client);
-  const editingSpec = await generateEditingSpec(params, scriptReescrito, filmingGuide, client);
-  return { filmingGuide, editingSpec };
-}
-
-export async function generateProductionBrief(
-  params: ProductionBriefParams
-): Promise<{ scriptReescrito: string; filmingGuide: string; editingSpec: string }> {
+/**
+ * Refinamento da Secção B: regenera o JSON aplicando as instruções do José
+ * sobre o spec actual, preservando tudo o resto (regra de fidelidade).
+ */
+export async function refineEditingSpecJson(args: {
+  /** Spec actual estruturado; ausente em briefs legacy (usa currentText) */
+  currentJson?: EditingSpecJson;
+  /** Spec legacy em texto — é convertido para o formato estruturado ao refinar */
+  currentText?: string;
+  instructions: string;
+  scriptTitle: string;
+  finalScript?: string;
+  filmingGuide?: string;
+  templateCatalog?: string;
+  brandIdentity?: BrandIdentity;
+}): Promise<EditingSpecJson> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
-
   const client = new Anthropic({ apiKey });
 
-  // Step 1: focused script generation (small prompt, language-only task)
-  const scriptReescrito = await generateNaturalScript(params, client);
+  const prompt = `Tens o editing spec estruturado (Secção B) do vídeo "${args.scriptTitle}".
 
-  // Step 2: technical brief from approved script (no language creativity needed)
-  const { filmingGuide, editingSpec } = await generateTechnicalBrief(params, scriptReescrito, client);
+REGRA FUNDAMENTAL — FIDELIDADE AO ORIGINAL:
+Este é um refinamento cirúrgico, não uma reescrita criativa. Preserva todos os elementos, timings e conteúdos que o utilizador NÃO pediu explicitamente para mudar. Em dúvida, preserva o original.
 
-  return { scriptReescrito, filmingGuide, editingSpec };
-}
+${args.templateCatalog ?? DEFAULT_TEMPLATE_VOCABULARY}
 
-export interface ScriptFromScratchParams {
-  briefHint: string;
-  frameworkContent: string;
-  brandProfile: BrandProfile;
-  template: ProductionTemplate;
-  targetDuration: string;
-  platform: string;
-  creativityLevel?: "fiel" | "equilibrado" | "criativo";
-  categoryGroups: Array<{
-    displayName: string;
-    productionRole: string;
-    synthesisPrompt: string;
-    videos: Array<{ creator: string; views: number; analysis: string; visualAnalysis?: string }>;
-  }>;
-}
+${buildDesignRules(args.brandIdentity ?? DEFAULT_BRAND_IDENTITY)}
 
-async function generateScriptFromScratch(
-  params: ScriptFromScratchParams,
-  client: Anthropic
-): Promise<string> {
-  const videoPatterns = params.categoryGroups
-    .map(({ displayName, productionRole, videos }) => {
-      const topVideos = videos.slice(0, 5);
-      const patternsText = topVideos
-        .map((v) => `@${v.creator} (${v.views.toLocaleString("pt-PT")} views):\n${v.analysis.slice(0, 600)}`)
-        .join("\n---\n");
-      return `CATEGORIA: ${displayName} | PAPEL: ${productionRole || "não definido"}\n${patternsText}`;
-    })
-    .join("\n\n════\n\n");
+(As modificações têm de continuar a cumprir estas REGRAS DE DESIGN — springs, stagger, durações, sistema visual único, paleta/fonte da marca, ícones SVG, glows contidos, transparência.)
 
-  const creativityNote =
-    params.creativityLevel === "fiel"
-      ? "Segue de perto a estrutura mais usada nos vídeos de referência. Mínima inventividade — replica o que funciona."
-      : params.creativityLevel === "criativo"
-      ? "Máxima liberdade criativa. Estrutura, hook e ritmo podem ser completamente originais — só o tema é fixo."
-      : "Adopta padrões de estrutura dos vídeos de referência mas adapta-os naturalmente ao tema e à marca.";
+${args.finalScript ? `SCRIPT FINAL (referência de timing):\n${args.finalScript}\n` : ""}${args.filmingGuide ? `GUIA DE FILMAGEM (nomes de cena para sceneRef):\n${args.filmingGuide.slice(0, 2000)}\n` : ""}
+EDITING SPEC ACTUAL${args.currentJson ? " (JSON)" : " (texto legacy — converte para o formato estruturado preservando o conteúdo)"}:
+${args.currentJson ? JSON.stringify(args.currentJson, null, 2) : (args.currentText ?? "(vazio)")}
 
-  const prompt = `${params.template.rolePrompt}
+INSTRUÇÕES DO UTILIZADOR:
+${args.instructions}
 
-VOZ DO CRIADOR — José:
-Português europeu, Porto/Braga, ~30 anos, fundador de startup no sector de remodelação.
-Fala como um amigo de dentro do sector que te diz o que realmente precisas de saber.
-Frases curtas. Pausa antes de concluir. Nunca explica demais.
-Dados reais quando fazem sentido. Zero jargão de startup.
-Vocabulário coloquial PT europeu: "pá", "é que", "olha", "já sabes como é", "não brinques"
-Tom: sério mas próximo. Honesto. Directo.
-
-CONTEXTO DE PRODUÇÃO — CRIADOR SOLO/INICIANTE:
-O criador grava sozinho, sem equipa. Optimiza o script para que seja possível filmar tudo em 30–45 minutos, idealmente com um único setup de câmara. O script não deve exigir mais de 5–6 clips distintos no total.
-
-MARCA:
-${formatBrandContext(params.brandProfile)}
-
-INDICAÇÃO DO VÍDEO (tema + intenção):
-${params.briefHint}
-
-NÍVEL DE CRIATIVIDADE: ${creativityNote}
-
-VÍDEOS DE REFERÊNCIA — extrai padrões de estrutura e timing:
-${videoPatterns}
-
-${ANTI_SLOP_PATTERNS}
-
-${FEW_SHOT_EXAMPLES}
-
-NATURAL SCRIPT — 4 PASSOS OBRIGATÓRIOS:
-1. OPENER: frase incompleta que força continuar (3 variantes, escolhe 1 — máx 12 palavras)
-2. PROBLEMA PARTILHADO: dor específica e acumulada — o espectador sente que falas com ele
-3. ACÇÃO E RESULTADO: prova concreta, resultado específico — não teoria
-4. FECHO: volta ao tema central — emocional, não CTA
-
-REGRAS: cada fala ≤ 12 palavras | segunda pessoa (tu) | sem listas de 3 em paralelo | aplica PROIBIDO acima
-
-TAREFA: Cria um script ORIGINAL de raiz. Zero câmara ou edição.
-Pré-escrita — One Thing: ideia central em 1 frase ("Eu acredito que...").
-Opener — 3 variantes + qual escolhes e porquê (1 linha).
-Padrões — 3-5 padrões de estrutura/timing dos vídeos de referência.
-Script — linha a linha nos 4 passos acima. Duração alvo: ${params.targetDuration}. Script totalmente original — NÃO adaptação de vídeo existente.`;
+Aplica APENAS as modificações pedidas e emite o spec completo actualizado via tool emit_editing_spec. Sem efeitos sonoros; música só como sugestão. NÃO introduzas novos blocos de texto/legendas/títulos — esses são feitos na edição; foca-te em animações visuais (diagramas, gráficos, bullets animados, fundos, mockups).`;
 
   const message = await callWithRetry(() =>
     client.messages.create({
       model: "claude-sonnet-4-6",
-      max_tokens: 4096,
+      max_tokens: 8192,
+      tools: [EDITING_SPEC_TOOL],
+      tool_choice: { type: "tool", name: "emit_editing_spec" },
       messages: [{ role: "user", content: prompt }],
     })
   );
 
-  const block = message.content[0];
-  return block.type === "text" ? block.text : "";
-}
-
-export async function generateProductionBriefFromScratch(
-  params: ScriptFromScratchParams
-): Promise<{ scriptReescrito: string; filmingGuide: string; editingSpec: string }> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
-
-  const client = new Anthropic({ apiKey });
-
-  // Step 1: generate original script from hint + viral patterns
-  const scriptReescrito = await generateScriptFromScratch(params, client);
-
-  // Step 2: technical brief using the generated script (same flow as regular brief)
-  const briefParams: ProductionBriefParams = {
-    ...params,
-    scriptTitle: `Do Zero — ${params.briefHint.slice(0, 50)}`,
-    scriptContent: scriptReescrito,
-  };
-  const { filmingGuide, editingSpec } = await generateTechnicalBrief(briefParams, scriptReescrito, client);
-
-  return { scriptReescrito, filmingGuide, editingSpec };
+  const toolBlock = message.content.find((b) => b.type === "tool_use");
+  if (!toolBlock || toolBlock.type !== "tool_use") {
+    throw new Error("Claude não emitiu o editing spec estruturado");
+  }
+  return normalizeEditingSpec(toolBlock.input);
 }
 
 export async function generateSynthesis(

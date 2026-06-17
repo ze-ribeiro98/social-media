@@ -373,3 +373,109 @@ export async function analyzeVideoStructured(
 
   throw new Error("Gemini structured analysis failed after retries");
 }
+
+// ---------------------------------------------------------------------------
+// Análise de vídeos de inspiração — focada em TÉCNICAS de produção (não em
+// geração de conceitos). Alimenta o editing brief com peso extra.
+// ---------------------------------------------------------------------------
+
+export interface InspirationAnalysis {
+  hook_timestamps: number[];
+  cut_timestamps: number[];
+  pacing_bpm?: number;
+  text_on_screen: string[];
+  transitions: string[];
+  visual_style: string;
+  key_techniques: string[];
+  why_viral: string;
+}
+
+const INSPIRATION_ANALYSIS_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    hook_timestamps: { type: "ARRAY", items: { type: "NUMBER" } },
+    cut_timestamps: { type: "ARRAY", items: { type: "NUMBER" } },
+    pacing_bpm: { type: "NUMBER" },
+    text_on_screen: { type: "ARRAY", items: { type: "STRING" } },
+    transitions: { type: "ARRAY", items: { type: "STRING" } },
+    visual_style: { type: "STRING" },
+    key_techniques: { type: "ARRAY", items: { type: "STRING" } },
+    why_viral: { type: "STRING" },
+  },
+  required: [
+    "hook_timestamps",
+    "cut_timestamps",
+    "text_on_screen",
+    "transitions",
+    "visual_style",
+    "key_techniques",
+    "why_viral",
+  ],
+};
+
+const INSPIRATION_ANALYSIS_PROMPT = `Analisa este vídeo de forma extremamente detalhada para identificar TÉCNICAS de produção.
+Retorna um JSON estruturado com:
+{
+  "hook_timestamps": [segundos onde há hooks visuais fortes],
+  "cut_timestamps": [todos os cortes em segundos],
+  "pacing_bpm": [batidas por minuto estimadas],
+  "text_on_screen": ["todos os textos visíveis"],
+  "transitions": ["tipo de transição em cada corte"],
+  "visual_style": "descrição do estilo visual em 2-3 frases",
+  "key_techniques": ["lista das 5-7 técnicas mais importantes"],
+  "why_viral": "explicação em 2-3 frases do porque é viral"
+}
+Responde APENAS com o JSON, sem texto adicional.`;
+
+export async function analyzeInspirationVideo(
+  fileUri: string,
+  mimeType: string,
+  maxRetries = 3
+): Promise<InspirationAnalysis> {
+  const key = getApiKey();
+
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      const response = await fetch(`${GEMINI_GENERATE_URL}?key=${key}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { fileData: { fileUri, mimeType } },
+                { text: INSPIRATION_ANALYSIS_PROMPT },
+              ],
+            },
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: INSPIRATION_ANALYSIS_SCHEMA,
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        const text = await response.text();
+        if (attempt < maxRetries - 1) {
+          await new Promise((r) => setTimeout(r, 5000));
+          continue;
+        }
+        throw new Error(`Gemini inspiration analysis error ${response.status}: ${text}`);
+      }
+
+      const data = await response.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      return JSON.parse(rawText) as InspirationAnalysis;
+    } catch (error) {
+      if (attempt < maxRetries - 1) {
+        await new Promise((r) => setTimeout(r, 5000));
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw new Error("Gemini inspiration analysis failed after retries");
+}
