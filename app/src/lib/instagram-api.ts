@@ -38,6 +38,10 @@ interface InstagramClipItem {
     like_count?: number;
     comment_count?: number;
     taken_at?: number;
+    // Non-empty (contains the creator's own user id) when the reel is pinned
+    // to the top of the profile's Reels tab. Pinned reels are returned FIRST
+    // regardless of date, so they must not drive the newest-first cutoff logic.
+    clips_tab_pinned_user_ids?: number[];
     user?: {
       username?: string;
     };
@@ -213,6 +217,9 @@ export async function scrapeInstagramProfileReels(
   const userId = await getInstagramUserId(clean, auth);
   const cutoff = new Date(Date.now() - nDays * 24 * 60 * 60 * 1000);
   const videos: YtdlpScrapedVideo[] = [];
+  // A pinned reel that is also recent appears twice (pinned slot + chronological
+  // position), so dedupe by postUrl.
+  const seen = new Set<string>();
   let maxId = "";
   // Safety limit: at 50 per page, 20 pages = 1 000 reels per creator max.
   // This prevents runaway loops on very prolific creators.
@@ -245,12 +252,31 @@ export async function scrapeInstagramProfileReels(
       const video = clipToVideo(item, clean);
       if (!video) continue;
 
-      // The API returns newest-first. Once we see a reel older than the
-      // cutoff all subsequent reels will also be older, so we can stop.
-      if (video.datePosted && new Date(video.datePosted) < cutoff) {
+      // Pinned reels are returned FIRST regardless of date, so they break the
+      // "newest-first" assumption. A creator can pin up to 3 old reels to the
+      // top of their Reels tab — if we let an old pinned reel trigger the
+      // cutoff break we'd abort the scan before reaching the genuinely recent
+      // reels and return 0 results. So pinned reels never drive the cutoff:
+      // include them only if they fall within the window, but keep scanning.
+      const pinned = (item.media?.clips_tab_pinned_user_ids?.length ?? 0) > 0;
+      const isOld = !!video.datePosted && new Date(video.datePosted) < cutoff;
+
+      if (pinned) {
+        if (!isOld && !seen.has(video.postUrl)) {
+          seen.add(video.postUrl);
+          videos.push(video);
+        }
+        continue;
+      }
+
+      // Non-pinned reels are strictly newest-first. Once we see one older than
+      // the cutoff, all subsequent (non-pinned) reels are older too — stop.
+      if (isOld) {
         hitCutoff = true;
         break;
       }
+      if (seen.has(video.postUrl)) continue;
+      seen.add(video.postUrl);
       videos.push(video);
     }
 

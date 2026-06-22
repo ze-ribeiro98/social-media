@@ -33,7 +33,23 @@ import {
   Trash2,
   X,
   Eye,
+  Download,
 } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import {
+  downloadMarkdown,
+  videoToMarkdown,
+  videosToMarkdown,
+  exportFilename,
+  type ExportSection,
+} from "@/lib/export-video";
 import { MarkdownContent } from "@/components/markdown-content";
 import { PageBanner } from "@/components/page-banner";
 import { PipelineProgressPanel } from "@/components/pipeline-progress-panel";
@@ -167,6 +183,20 @@ function VideosContent() {
 
   const selectAll = () => setSelectedIds(new Set(filtered.map((v) => v.id)));
   const clearSelection = () => setSelectedIds(new Set());
+
+  // Export a single video (modal download menu)
+  const exportSingle = (video: Video, section: ExportSection) => {
+    downloadMarkdown(exportFilename(video.creator || "video", section), videoToMarkdown(video, section));
+  };
+
+  // Bulk export — selected videos if any, else the current filtered set.
+  // Only analyzed videos carry content worth exporting.
+  const bulkTargets = (selectedIds.size > 0 ? selectedAll : filtered).filter(isAnalyzed);
+  const exportBulk = (section: ExportSection) => {
+    if (bulkTargets.length === 0) return;
+    const scope = selectedIds.size > 0 ? "selecionados" : filterCreator !== "all" ? filterCreator : "export";
+    downloadMarkdown(exportFilename(scope, section), videosToMarkdown(bulkTargets, section));
+  };
 
   // Delete single video — optimistic, no confirm
   const deleteOne = async (id: string) => {
@@ -481,12 +511,42 @@ function VideosContent() {
           </div>
         )}
 
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              disabled={bulkTargets.length === 0}
+              className="ml-auto rounded-xl h-10 glass border-white/[0.08] text-muted-foreground hover:text-foreground gap-1.5 text-xs disabled:opacity-40"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {selectedIds.size > 0 ? `Exportar selecionados (${bulkTargets.length})` : `Exportar (${bulkTargets.length})`}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-[11rem]">
+            <DropdownMenuLabel className="text-xs text-muted-foreground">Exportar como .md</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => exportBulk("analysis")} className="gap-2 text-sm">
+              <Search className="h-3.5 w-3.5 text-purple-400" />Análise
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => exportBulk("visual")} className="gap-2 text-sm">
+              <LayoutList className="h-3.5 w-3.5 text-teal-400" />Visual
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => exportBulk("concepts")} className="gap-2 text-sm">
+              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />Conceitos
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => exportBulk("all")} className="gap-2 text-sm font-medium">
+              <Download className="h-3.5 w-3.5" />Tudo
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
         {legacyCount > 0 && (
           <Button
             variant="ghost"
             onClick={clearLegacyVideos}
             disabled={clearingLegacy}
-            className="ml-auto rounded-xl h-10 glass border-white/[0.08] text-red-400/80 hover:text-red-300 gap-1.5 text-xs"
+            className="rounded-xl h-10 glass border-white/[0.08] text-red-400/80 hover:text-red-300 gap-1.5 text-xs"
           >
             {clearingLegacy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
             Limpar antigos ({legacyCount})
@@ -634,40 +694,72 @@ function VideosContent() {
           </DialogTitle>
           {modalVideo && (
             <>
-              <div className="flex items-center gap-4 p-5 border-b border-white/[0.06]">
-                <div className="relative h-16 w-12 shrink-0 rounded-lg overflow-hidden bg-white/[0.02]">
-                  {modalVideo.thumbnail ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/api/proxy-image?url=${encodeURIComponent(modalVideo.thumbnail)}`} alt={`@${modalVideo.creator}`} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center"><Film className="h-4 w-4 text-muted-foreground/30" /></div>
-                  )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold">@{modalVideo.creator}</p>
-                    <a href={modalVideo.link} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-purple-400 transition-colors">
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+              <div className="flex flex-col gap-4 p-5 pr-12 border-b border-white/[0.06]">
+                {/* Row 1 — identity */}
+                <div className="flex items-center gap-4">
+                  <div className="relative h-16 w-12 shrink-0 rounded-lg overflow-hidden bg-white/[0.02]">
+                    {modalVideo.thumbnail ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={`/api/proxy-image?url=${encodeURIComponent(modalVideo.thumbnail)}`} alt={`@${modalVideo.creator}`} className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center"><Film className="h-4 w-4 text-muted-foreground/30" /></div>
+                    )}
                   </div>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1"><Play className="h-3 w-3 fill-current" />{formatViews(modalVideo.views)}</span>
-                    <span className="inline-flex items-center gap-1"><Heart className="h-3 w-3" />{formatViews(modalVideo.likes)}</span>
-                    <span className="inline-flex items-center gap-1"><MessageCircle className="h-3 w-3" />{formatViews(modalVideo.comments)}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-semibold truncate">@{modalVideo.creator}</p>
+                      <a href={modalVideo.link} target="_blank" rel="noopener noreferrer" className="shrink-0 text-muted-foreground hover:text-purple-400 transition-colors">
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-3 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1"><Play className="h-3 w-3 fill-current" />{formatViews(modalVideo.views)}</span>
+                      <span className="inline-flex items-center gap-1"><Heart className="h-3 w-3" />{formatViews(modalVideo.likes)}</span>
+                      <span className="inline-flex items-center gap-1"><MessageCircle className="h-3 w-3" />{formatViews(modalVideo.comments)}</span>
+                    </div>
                   </div>
                 </div>
-                <div className="flex gap-1.5 shrink-0 flex-wrap justify-end">
-                  <Button variant="ghost" size="sm" onClick={() => setModalSection("analysis")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "analysis" ? "bg-purple-500/15 text-purple-300 border border-purple-500/20" : "text-muted-foreground hover:text-foreground"}`}>
-                    <Search className="h-3 w-3" />Analysis
-                  </Button>
-                  {parseVisualAnalysis(modalVideo.visualAnalysis) && (
-                    <Button variant="ghost" size="sm" onClick={() => setModalSection("visual")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "visual" ? "bg-teal-500/15 text-teal-300 border border-teal-500/20" : "text-muted-foreground hover:text-foreground"}`}>
-                      <LayoutList className="h-3 w-3" />Visual
+                {/* Row 2 — section tabs + download */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex gap-1.5 min-w-0 flex-wrap">
+                    <Button variant="ghost" size="sm" onClick={() => setModalSection("analysis")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "analysis" ? "bg-purple-500/15 text-purple-300 border border-purple-500/20" : "text-muted-foreground hover:text-foreground"}`}>
+                      <Search className="h-3 w-3" />Analysis
                     </Button>
-                  )}
-                  <Button variant="ghost" size="sm" onClick={() => setModalSection("concepts")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "concepts" ? "bg-indigo-500/15 text-indigo-300 border border-indigo-500/20" : "text-muted-foreground hover:text-foreground"}`}>
-                    <Sparkles className="h-3 w-3" />Concepts
-                  </Button>
+                    {parseVisualAnalysis(modalVideo.visualAnalysis) && (
+                      <Button variant="ghost" size="sm" onClick={() => setModalSection("visual")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "visual" ? "bg-teal-500/15 text-teal-300 border border-teal-500/20" : "text-muted-foreground hover:text-foreground"}`}>
+                        <LayoutList className="h-3 w-3" />Visual
+                      </Button>
+                    )}
+                    <Button variant="ghost" size="sm" onClick={() => setModalSection("concepts")} className={`rounded-xl text-xs h-8 gap-1.5 ${modalSection === "concepts" ? "bg-indigo-500/15 text-indigo-300 border border-indigo-500/20" : "text-muted-foreground hover:text-foreground"}`}>
+                      <Sparkles className="h-3 w-3" />Concepts
+                    </Button>
+                  </div>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="shrink-0 rounded-xl text-xs h-8 gap-1.5 glass border border-white/[0.08] text-muted-foreground hover:text-foreground">
+                        <Download className="h-3 w-3" />Download
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="min-w-[11rem]">
+                      <DropdownMenuLabel className="text-xs text-muted-foreground">Exportar como .md</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => exportSingle(modalVideo, "analysis")} className="gap-2 text-sm">
+                        <Search className="h-3.5 w-3.5 text-purple-400" />Análise
+                      </DropdownMenuItem>
+                      {parseVisualAnalysis(modalVideo.visualAnalysis) && (
+                        <DropdownMenuItem onClick={() => exportSingle(modalVideo, "visual")} className="gap-2 text-sm">
+                          <LayoutList className="h-3.5 w-3.5 text-teal-400" />Visual
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuItem onClick={() => exportSingle(modalVideo, "concepts")} className="gap-2 text-sm">
+                        <Sparkles className="h-3.5 w-3.5 text-indigo-400" />Conceitos
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => exportSingle(modalVideo, "all")} className="gap-2 text-sm font-medium">
+                        <Download className="h-3.5 w-3.5" />Tudo
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
               <div className="overflow-y-auto max-h-[calc(90vh-100px)] p-6">
