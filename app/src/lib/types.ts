@@ -1,12 +1,11 @@
 export interface BrandProfile {
   name: string;
-  shortDescription: string;
-  mission: string;
-  positioning: string;
-  targetAudience: string;
-  differentials: string;
-  toneOfVoice: string;
-  extraContext: string;
+  /** Identidade, Posicionamento & Diferenciais */
+  identity: string;
+  /** Público-alvo */
+  audience: string;
+  /** Tom de Voz, Estratégia (Framework DOORS) & Contexto */
+  strategy: string;
 }
 
 export interface Category {
@@ -19,12 +18,11 @@ export interface Category {
 }
 
 export interface ProductionTemplate {
-  rolePrompt: string;
+  /** Papel do Claude + Regras aplicadas a todas as secções */
+  roleAndRules: string;
   /** Instruções para a Secção 0 — geração das 3 versões de script */
   scriptInstructions: string;
   filmingGuideInstructions: string;
-  editingSpecInstructions: string;
-  rules: string;
 }
 
 export interface ProductionBrief {

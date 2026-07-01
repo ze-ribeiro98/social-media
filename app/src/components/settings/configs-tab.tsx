@@ -23,7 +23,8 @@ const emptyConfig = {
   analysisInstruction: "",
   newConceptsInstruction: "",
   structuredAnalysis: true,
-  visualAnalysisPrompt: DEFAULT_VISUAL_ANALYSIS_PROMPT,
+  // Override opcional — em branco usa o prompt padrão (DEFAULT_VISUAL_ANALYSIS_PROMPT).
+  visualAnalysisPrompt: "",
 };
 
 export function ConfigsTab() {
@@ -58,7 +59,7 @@ export function ConfigsTab() {
       analysisInstruction: config.analysisInstruction,
       newConceptsInstruction: config.newConceptsInstruction,
       structuredAnalysis: true,
-      visualAnalysisPrompt: config.visualAnalysisPrompt?.trim() || DEFAULT_VISUAL_ANALYSIS_PROMPT,
+      visualAnalysisPrompt: config.visualAnalysisPrompt?.trim() || "",
     });
     setDialogOpen(true);
   };
@@ -153,7 +154,7 @@ export function ConfigsTab() {
                 <div className="flex items-center justify-between mb-1">
                   <Label className="text-xs text-muted-foreground flex items-center gap-1.5">
                     <Eye className="h-3 w-3 text-teal-400" />
-                    Prompt — Análise Visual Estruturada (Gemini)
+                    Prompt — Análise Visual Estruturada (Gemini) · opcional
                   </Label>
                   <button
                     type="button"
@@ -161,16 +162,17 @@ export function ConfigsTab() {
                     className="flex items-center gap-1 text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    Reset ao padrão
+                    Inserir prompt padrão
                   </button>
                 </div>
                 <p className="text-xs text-muted-foreground/50 mb-1.5">
-                  Instrui o Gemini sobre o que analisar: câmara, cortes, captions, áudio, pacing. Edita livremente.
+                  <strong className="text-foreground/60">Deixa em branco para usar o prompt padrão.</strong> Preenche só se quiseres personalizar o que o Gemini analisa (câmara, cortes, captions, áudio, pacing).
                 </p>
                 <Textarea
                   value={form.visualAnalysisPrompt}
                   onChange={(e) => setForm({ ...form, visualAnalysisPrompt: e.target.value })}
-                  rows={18}
+                  rows={10}
+                  placeholder="Em branco = usa o prompt padrão. Clica &quot;Inserir prompt padrão&quot; para partir dele e editar."
                   className="rounded-xl glass border-white/[0.08] font-mono text-xs leading-relaxed"
                 />
               </div>

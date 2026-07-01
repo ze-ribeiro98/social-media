@@ -9,19 +9,17 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ProductionTemplate } from "@/lib/types";
 
 const EMPTY_TEMPLATE: ProductionTemplate = {
-  rolePrompt: "",
+  roleAndRules: "",
   scriptInstructions: "",
   filmingGuideInstructions: "",
-  editingSpecInstructions: "",
-  rules: "",
 };
 
 const TEMPLATE_FIELDS: { key: keyof ProductionTemplate; label: string; rows: number; hint: string }[] = [
   {
-    key: "rolePrompt",
-    label: "Papel do Claude (director criativo)",
-    rows: 4,
-    hint: "Quem é o Claude nesta tarefa, o que não deve inventar, que tom usar.",
+    key: "roleAndRules",
+    label: "Papel & Regras do Claude",
+    rows: 8,
+    hint: "Quem é o Claude nesta tarefa, o que não deve inventar, e as regras aplicadas a todas as secções (ritmo, língua, escada de CTA, fidelidade ao script).",
   },
   {
     key: "scriptInstructions",
@@ -35,37 +33,23 @@ const TEMPLATE_FIELDS: { key: keyof ProductionTemplate; label: string; rows: num
     rows: 8,
     hint: "O que indicar por cena: posição do corpo, enquadramento, ângulo, movimento de câmara no take, diálogo, outfit, takes. Máx 6–8 clips e tabela-checklist são fixos no prompt.",
   },
-  {
-    key: "editingSpecInstructions",
-    label: "Instruções — Secção B: Editing Spec (elementos visuais)",
-    rows: 10,
-    hint: "Directrizes para os elementos visuais extra (overlays, animações, transições). Sem SFX; música só como sugestão. O formato estruturado e o catálogo de templates são fixos no prompt.",
-  },
-  {
-    key: "rules",
-    label: "Regras (aplicadas a todas as secções)",
-    rows: 6,
-    hint: "Restrições de ritmo, língua, CTA ladder, fidelidade ao script.",
-  },
 ];
 
 export function ProducaoTab() {
   const [template, setTemplate] = useState<ProductionTemplate>(EMPTY_TEMPLATE);
-  const [framework, setFramework] = useState("");
   const [loading, setLoading] = useState(true);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/api/production/template").then((r) => r.json()),
-      fetch("/api/production/framework").then((r) => r.json()),
-    ]).then(([tmpl, fw]: [ProductionTemplate, { content: string }]) => {
-      setTemplate(tmpl);
-      setFramework(fw.content);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    fetch("/api/production/template")
+      .then((r) => r.json())
+      .then((tmpl: ProductionTemplate) => {
+        setTemplate(tmpl);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
   function updateTemplate(field: keyof ProductionTemplate, value: string) {
@@ -74,26 +58,13 @@ export function ProducaoTab() {
     setSaved(false);
   }
 
-  function updateFramework(value: string) {
-    setFramework(value);
-    setDirty(true);
-    setSaved(false);
-  }
-
   async function handleSave() {
     setSaving(true);
-    await Promise.all([
-      fetch("/api/production/template", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(template),
-      }),
-      fetch("/api/production/framework", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: framework }),
-      }),
-    ]);
+    await fetch("/api/production/template", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(template),
+    });
     setSaving(false);
     setDirty(false);
     setSaved(true);
@@ -114,8 +85,7 @@ export function ProducaoTab() {
       <div>
         <h2 className="text-lg font-semibold">Template de Produção</h2>
         <p className="mt-1 text-sm text-muted-foreground max-w-2xl">
-          Define o framework estratégico e como o Claude gera os Production Briefs. Estes campos
-          são injectados directamente no prompt de geração.
+          Define como o Claude gera os Production Briefs. Estes campos são injectados directamente no prompt de geração.
         </p>
       </div>
 
@@ -125,40 +95,14 @@ export function ProducaoTab() {
           O que o Claude recebe automaticamente
         </p>
         <p>
-          <strong className="text-foreground/70">Marca</strong> (brand.json) ·{" "}
-          <strong className="text-foreground/70">Framework</strong> (abaixo) ·{" "}
+          <strong className="text-foreground/70">Marca</strong> (identidade, público, tom &amp; estratégia) ·{" "}
           <strong className="text-foreground/70">Script escolhido</strong> ·{" "}
           <strong className="text-foreground/70">Papel na Produção</strong> de cada categoria ·{" "}
           <strong className="text-foreground/70">Análises Gemini</strong> dos top vídeos ·{" "}
           <strong className="text-foreground/70">Template</strong> (abaixo).
-          Edita na tab <em>Marca</em>, <em>Categorias</em> ou <em>Scripts</em> conforme o campo.
+          Edita na tab <em>Marca</em> ou <em>Categorias</em> conforme o campo.
         </p>
       </div>
-
-      {/* Framework */}
-      <Card>
-        <CardHeader className="pb-3 flex-row items-center gap-2">
-          <span className="text-lg">🧭</span>
-          <p className="text-sm font-medium">Framework Estratégico DOORS</p>
-        </CardHeader>
-        <CardContent className="space-y-3 border-t border-white/[0.06] pt-5">
-          <p className="text-xs text-muted-foreground/70">
-            Contexto estratégico da marca: modos de conteúdo, escada de CTA, as duas dores, posicionamento, tom de voz e público.
-            É injectado no prompt antes do script.
-          </p>
-          {loading ? (
-            <p className="text-xs text-muted-foreground">A carregar...</p>
-          ) : (
-            <Textarea
-              value={framework}
-              onChange={(e) => updateFramework(e.target.value)}
-              rows={16}
-              className="font-mono text-xs leading-relaxed"
-              placeholder="# DOORS — Framework Estratégico de Conteúdo&#10;&#10;## Os 4 Modos de Conteúdo..."
-            />
-          )}
-        </CardContent>
-      </Card>
 
       {/* Template fields */}
       <Card>
@@ -198,11 +142,11 @@ export function ProducaoTab() {
           {saved ? (
             <><CheckCircle2 className="h-3.5 w-3.5" /> Guardado</>
           ) : (
-            <><Save className="h-3.5 w-3.5" /> {saving ? "A guardar..." : "Guardar tudo"}</>
+            <><Save className="h-3.5 w-3.5" /> {saving ? "A guardar..." : "Guardar"}</>
           )}
         </Button>
         <Button size="sm" variant="outline" onClick={handleReset} className="gap-1.5">
-          <RotateCcw className="h-3.5 w-3.5" /> Repor template (mantém framework)
+          <RotateCcw className="h-3.5 w-3.5" /> Repor template
         </Button>
         {dirty && (
           <span className="text-xs text-amber-500/80 self-center">Alterações por guardar</span>

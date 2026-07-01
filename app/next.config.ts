@@ -6,7 +6,6 @@ import { config } from "dotenv";
 config({ path: path.join(__dirname, "..", ".env") });
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@remotion/renderer", "@remotion/bundler"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.cdninstagram.com" },

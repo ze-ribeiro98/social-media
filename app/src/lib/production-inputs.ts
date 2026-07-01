@@ -1,17 +1,8 @@
-import { readFileSync, existsSync } from "fs";
-import path from "path";
 import { readBrandProfile, readCategories, readVideos } from "./csv";
-import { readBrandIdentity } from "./brand-identity";
 import { readProductionTemplate } from "./production-template";
 import { readyInspirationVideos } from "./inspiration";
 import type { CategoryGroup, InspirationVideoContext, SectionParams } from "./claude";
 import type { BriefDocument } from "./types";
-
-const FRAMEWORK_FILE = path.join(process.cwd(), "..", "data", "strategy", "framework.md");
-
-export function readFrameworkContent(): string {
-  return existsSync(FRAMEWORK_FILE) ? readFileSync(FRAMEWORK_FILE, "utf-8") : "";
-}
 
 /** Top 7 vídeos analisados por views em cada categoria seleccionada. */
 export function buildCategoryGroups(categories: string[], onlyStructured: boolean): CategoryGroup[] {
@@ -77,7 +68,6 @@ export function buildSectionParamsFromDoc(doc: BriefDocument): SectionParams {
     throw new Error("Sem vídeos analisados nas categorias deste brief");
   }
   return {
-    frameworkContent: readFrameworkContent(),
     brandProfile: readBrandProfile(),
     template: readProductionTemplate(),
     scriptTitle: doc.scriptTitle,
@@ -86,6 +76,5 @@ export function buildSectionParamsFromDoc(doc: BriefDocument): SectionParams {
     platform: doc.platform,
     categoryGroups,
     inspirationVideos: gatherInspiration(),
-    brandIdentity: readBrandIdentity(),
   };
 }

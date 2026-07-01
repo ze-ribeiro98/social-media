@@ -5,11 +5,7 @@ import type {
   SynthesisTemplate,
   ProductionTemplate,
   VisualAnalysis,
-  EditingSpecJson,
 } from "./types";
-import { normalizeEditingSpec } from "./editing-spec";
-import { buildDesignRules } from "./design-rules";
-import { DEFAULT_BRAND_IDENTITY, type BrandIdentity } from "./brand-identity";
 
 async function callWithRetry(fn: () => Promise<Anthropic.Message>, retries = 2): Promise<Anthropic.Message> {
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -42,13 +38,9 @@ export interface CategoryGroup {
 
 function formatBrandContext(brand: BrandProfile): string {
   return `Nome: ${brand.name}
-Descrição: ${brand.shortDescription}
-Missão: ${brand.mission}
-Posicionamento: ${brand.positioning}
-Público-alvo: ${brand.targetAudience}
-Diferenciais: ${brand.differentials}
-Tom de voz: ${brand.toneOfVoice}
-Contexto adicional: ${brand.extraContext}`;
+Identidade, Posicionamento & Diferenciais: ${brand.identity}
+Público-alvo: ${brand.audience}
+Tom de Voz, Estratégia & Contexto: ${brand.strategy}`;
 }
 
 export async function generateNewConcepts(
@@ -192,7 +184,7 @@ export async function generateScriptVersions(params: ScriptVersionsParams): Prom
       ? "Cria 3 scripts ORIGINAIS de raiz sobre a indicação acima — NÃO adaptação de vídeo existente."
       : "Reescreve o script base em 3 versões distintas.";
 
-  const prompt = `${params.template.rolePrompt}
+  const prompt = `${params.template.roleAndRules}
 
 ${CREATOR_VOICE}
 
@@ -322,18 +314,6 @@ CONTEXT: [overlay on footage / lower third]
 DURATION: [total em ms]
 EXTRA: [detalhes específicos]`;
 
-// Vocabulário de templates para o campo suggestedTemplate da Secção B.
-// Fase 1: as 8 compositions actuais. Fase 2 substitui pelo catálogo completo
-// (app/src/lib/template-catalog.ts) — injectado como parâmetro.
-export const DEFAULT_TEMPLATE_VOCABULARY = `TEMPLATES DISPONÍVEIS (valores válidos para suggestedTemplate — usa null quando nenhum servir e descreve em appearance):
-- KineticTitle — texto cinético com stagger por palavra (text, subtitle?, highlightWord?)
-- StatCard — card frosted glass com métrica (value, label, context?)
-- NotificationChip — pill de notificação com glow (icon emoji, text, subtext?)
-- ProgressBar — barra de progresso animada (label, percentage)
-- SplitReveal — duas metades reveladas em sequência (topText, bottomText)
-- LowerThird — legenda inferior broadcast (name, title)
-- IconGrid — grid de ícones com stagger (items [{icon,label}], columns)`;
-
 /**
  * Extracto compacto e estruturado da visualAnalysis de um vídeo de referência.
  * focus "filming" → câmara/cortes/pacing (Secção A); focus "editing" →
@@ -421,7 +401,6 @@ ${list}`;
 }
 
 export interface SectionParams {
-  frameworkContent: string;
   brandProfile: BrandProfile;
   template: ProductionTemplate;
   scriptTitle: string;
@@ -431,8 +410,6 @@ export interface SectionParams {
   platform: string;
   categoryGroups: CategoryGroup[];
   inspirationVideos?: InspirationVideoContext[];
-  /** Imagem de marca (cores/fonte/logo) — alimenta as regras de design */
-  brandIdentity?: BrandIdentity;
 }
 
 function buildSectionContext(params: SectionParams, focus: "filming" | "editing"): string {
@@ -461,15 +438,12 @@ ${videosText}`;
       ? "TikTok"
       : "Instagram Reels e TikTok";
 
-  return `${params.template.rolePrompt}
+  return `${params.template.roleAndRules}
 
 ${SOLO_CONTEXT}
 
 CONTEXTO DA MARCA:
 ${formatBrandContext(params.brandProfile)}
-
-FRAMEWORK ESTRATÉGICO:
-${params.frameworkContent}
 
 SCRIPT FINAL — ${params.scriptTitle}:
 (FIXO — combinado pelo José a partir das versões geradas. NÃO alteres as falas. Usa como referência exacta para todos os timestamps e cenas.)
@@ -510,10 +484,7 @@ Lista numerada — cada cena com **[Nome da cena]** seguido de: posição do cor
 Notas curtas sobre o que garantir entre cenas para os cortes funcionarem.
 
 DETALHE POR CENA:
-${params.template.filmingGuideInstructions}
-
-REGRAS:
-${params.template.rules}`;
+${params.template.filmingGuideInstructions}`;
 
   const message = await callWithRetry(() =>
     client.messages.create({
@@ -527,185 +498,6 @@ ${params.template.rules}`;
   return block.type === "text" ? block.text : "";
 }
 
-const EDITING_SPEC_TOOL: Anthropic.Tool = {
-  name: "emit_editing_spec",
-  description:
-    "Emite o editing spec estruturado: OVERLAYS visuais ricos e ambiciosos (3D real, diagramas que se desenham, sequências com transições, redes/fluxos/esquemáticos, gráficos/data-viz animados, timelines, mockups de UI, bursts, animações de fundo) a sobrepor à footage filmada, mais sugestões opcionais de música de fundo. Texto a aparecer SOZINHO (legendas/títulos/bullets isolados) é feito na edição — micro-texto DENTRO de um visual é permitido. Tantos elementos quanto o ritmo do vídeo pedir. Sem efeitos sonoros.",
-  input_schema: {
-    type: "object",
-    required: ["visualSystem", "elements", "music"],
-    properties: {
-      visualSystem: {
-        type: "string",
-        enum: ["A", "B", "C"],
-        description: "Sistema visual único para todo o vídeo (A=Light/iOS, B=Dark, C=Hero/Gradient)",
-      },
-      music: {
-        type: "array",
-        description: "Sugestões de música de fundo (pode ser vazio). NUNCA efeitos sonoros.",
-        items: {
-          type: "object",
-          required: ["when", "styleSuggestion"],
-          properties: {
-            when: { type: "string", description: "Quando entra/muda (ex.: '0s — desde o início', 'no clímax aos 22s')" },
-            overScenes: { type: "array", items: { type: "string" }, description: "Nomes das cenas/clips cobertos" },
-            styleSuggestion: { type: "string", description: "Estilo/energia da música" },
-            notes: { type: "string", description: "Volume, fade, etc." },
-          },
-        },
-      },
-      elements: {
-        type: "array",
-        minItems: 1,
-        description: "Overlays visuais ricos difíceis de replicar num editor: 3D real (Orbit3D), diagramas que se desenham (DrawDiagram), sequências com transições (SequenceReveal), fluxos/redes, gráficos/data-viz animados, timelines, mockups de UI, bursts. Micro-texto dentro de um visual é OK; blocos de texto isolados não. Gera tantos quanto o ritmo pedir — sem teto.",
-        items: {
-          type: "object",
-          required: ["kind", "startSec", "durationSec", "sceneRef", "appearance", "reason"],
-          properties: {
-            id: { type: "string", description: "Identificador curto (el-1, el-2, …)" },
-            kind: { type: "string", enum: ["overlay", "animation", "transition"] },
-            startSec: { type: "number", description: "Segundo do vídeo em que aparece" },
-            durationSec: { type: "number", description: "Duração em segundos" },
-            sceneRef: { type: "string", description: "Nome exacto da cena da Secção A (ou referência temporal do script)" },
-            suggestedTemplate: {
-              type: ["string", "null"],
-              description: "Id de um template do catálogo que represente esta animação (PREFERIR SEMPRE). Usa null (livre/custom) APENAS em casos genuinamente únicos que nenhum template cobre — deve ser raro.",
-            },
-            content: {
-              type: "object",
-              description: "Conteúdo concreto: textos exactos, valores, ícones (proto-props do template)",
-            },
-            appearance: { type: "string", description: "Como aparece e se comporta visualmente — prosa PT-PT concreta" },
-            reason: { type: "string", description: "Porque é que este elemento existe neste momento (obrigatório)" },
-          },
-        },
-      },
-    },
-  },
-};
-
-/**
- * Secção B — Editing Spec estruturado via forced tool use. Foco exclusivo em
- * elementos visuais extra (sem SFX); música apenas como sugestão.
- */
-export async function generateEditingSpecV2(
-  params: SectionParams & { filmingGuide?: string; templateCatalog?: string }
-): Promise<EditingSpecJson> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
-  const client = new Anthropic({ apiKey });
-
-  const filmingSection = params.filmingGuide
-    ? `\nSECÇÃO A (GUIA DE FILMAGEM) JÁ GERADA — usa os nomes EXACTOS destas cenas em sceneRef:\n${params.filmingGuide}\n`
-    : `\n(Secção A ainda não gerada — em sceneRef usa referências temporais do Script Final, ex.: "hook 0–3s".)\n`;
-
-  const prompt = `${buildSectionContext(params, "editing")}
-
-${params.templateCatalog ?? DEFAULT_TEMPLATE_VOCABULARY}
-
-${buildDesignRules(params.brandIdentity ?? DEFAULT_BRAND_IDENTITY)}
-
-(Cada elemento do spec — em appearance e reason — tem de refletir estas REGRAS DE DESIGN: spring preset concreto, stagger entre elementos, duração de entrada/saída, UM único Visual System no vídeo inteiro, paleta/fonte da marca, ícones SVG (sem emojis), glows contidos e transparência. Não especifiques animações que violem estas regras.)
-${filmingSection}
-TUA TAREFA — GERA A SECÇÃO B: EDITING SPEC (via tool emit_editing_spec)
-
-FILOSOFIA: estes elementos são OVERLAYS TRANSPARENTES que o José sobrepõe à footage no editor. O objetivo é tirar partido MÁXIMO do Remotion — animações ricas, complexas e memoráveis que seriam impossíveis ou demoradíssimas de fazer à mão. Pensa como um motion designer de topo, não como quem preenche checkboxes.
-
-ÂMBITO — VISUAIS DE ALTO VALOR (não texto trivial):
-- Texto a aparecer SOZINHO (uma palavra/frase/bullet/legenda/título/CTA solto) continua a ser melhor no editor — NÃO cries elementos que sejam só isso. MAS micro-texto DENTRO de um visual rico (rótulo de nó, label de barra, passo de uma sequência) é parte do visual e é bem-vindo.
-- CRIA elementos para visuais trabalhosos e impactantes: 3D real (objetos/órbitas com profundidade), diagramas que se DESENHAM (linhas a evoluir), fluxos/redes/esquemáticos, sequências coreografadas com transições reais (slide/fade/wipe), gráficos e data-viz animados, timelines, mockups de UI/dispositivos (notificação, chat, dashboard, terminal, ticker), bursts de logos/avatars, e tabelas de comparação.
-- QUANTIDADE: gera TANTOS elementos quanto o ritmo do vídeo pedir — não há teto. Vídeos com pacing rápido (vê os cortes/min das inspirações) pedem MAIS elementos, bem distribuídos ao longo do Script Final. Não enchas de lixo, mas não sejas tímido: um bom Reel tem visuais a acontecer com frequência. Evita só sobreposição temporal de dois visuais pesados ao mesmo tempo.
-- CAPACIDADES NOVAS a explorar quando encaixarem no conteúdo:
-  · **Orbit3D** — 3D real (three.js): núcleo geométrico + satélites em órbita, câmara a rodar. Para momentos "sistema/ecossistema/tecnologia/produto".
-  · **DrawDiagram** — diagrama cujas ligações se DESENHAM sozinhas. Para "X liga a Y liga a Z", arquitecturas, relações.
-  · **SequenceReveal** — passos/ideias que se sucedem com transições reais. Para enumerações faseadas e micro-histórias.
-- INSPIRAÇÃO VISUAL (o mais importante): estuda os "ELEMENTOS VISUAIS / ANIMAÇÕES ON-SCREEN" das análises (vídeos analisados + inspirações com prioridade máxima) e ADAPTA com ambição essas técnicas ao Script Final. É daqui que tiras a criatividade — não te limites a replicar, ELEVA.
-- TEMPLATES vs CUSTOM: para a maioria dos elementos escolhe um suggestedTemplate do catálogo (fiável e on-brand). Para conceitos GENUINAMENTE únicos que nenhum template cobre, usa suggestedTemplate: null (custom TSX) — é um caminho de PRIMEIRA classe, não uma exceção rara; quando o usares, descreve a animação em DETALHE no appearance (movimento, timing, materiais, profundidade) para o gerador de código a construir bem.
-- NÃO sugiras templates que dependam de imagens/screenshots externos (não temos esses assets).
-- NÃO incluir efeitos sonoros — o José tem biblioteca própria de SFX.
-- Música de fundo: apenas sugestões (estilo, quando entra, sobre que cenas) no campo music.
-- Cada elemento precisa de reason concreto que CITE a origem da inspiração (ex.: "réplica do on-screen [@criador 0:12]" ou "pacing rápido das inspirações ~36 cortes/min") — prova que usaste as análises visuais; nada de decoração gratuita.
-- Timing em segundos alinhado com o Script Final; escolhe UM visualSystem para o vídeo inteiro.
-
-DIRECTRIZES ADICIONAIS DO TEMPLATE:
-${params.template.editingSpecInstructions}
-
-REGRAS:
-${params.template.rules}`;
-
-  const message = await callWithRetry(() =>
-    client.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      tools: [EDITING_SPEC_TOOL],
-      tool_choice: { type: "tool", name: "emit_editing_spec" },
-      messages: [{ role: "user", content: prompt }],
-    })
-  );
-
-  const toolBlock = message.content.find((b) => b.type === "tool_use");
-  if (!toolBlock || toolBlock.type !== "tool_use") {
-    throw new Error("Claude não emitiu o editing spec estruturado");
-  }
-  return normalizeEditingSpec(toolBlock.input);
-}
-
-/**
- * Refinamento da Secção B: regenera o JSON aplicando as instruções do José
- * sobre o spec actual, preservando tudo o resto (regra de fidelidade).
- */
-export async function refineEditingSpecJson(args: {
-  /** Spec actual estruturado; ausente em briefs legacy (usa currentText) */
-  currentJson?: EditingSpecJson;
-  /** Spec legacy em texto — é convertido para o formato estruturado ao refinar */
-  currentText?: string;
-  instructions: string;
-  scriptTitle: string;
-  finalScript?: string;
-  filmingGuide?: string;
-  templateCatalog?: string;
-  brandIdentity?: BrandIdentity;
-}): Promise<EditingSpecJson> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
-  const client = new Anthropic({ apiKey });
-
-  const prompt = `Tens o editing spec estruturado (Secção B) do vídeo "${args.scriptTitle}".
-
-REGRA FUNDAMENTAL — FIDELIDADE AO ORIGINAL:
-Este é um refinamento cirúrgico, não uma reescrita criativa. Preserva todos os elementos, timings e conteúdos que o utilizador NÃO pediu explicitamente para mudar. Em dúvida, preserva o original.
-
-${args.templateCatalog ?? DEFAULT_TEMPLATE_VOCABULARY}
-
-${buildDesignRules(args.brandIdentity ?? DEFAULT_BRAND_IDENTITY)}
-
-(As modificações têm de continuar a cumprir estas REGRAS DE DESIGN — springs, stagger, durações, sistema visual único, paleta/fonte da marca, ícones SVG, glows contidos, transparência.)
-
-${args.finalScript ? `SCRIPT FINAL (referência de timing):\n${args.finalScript}\n` : ""}${args.filmingGuide ? `GUIA DE FILMAGEM (nomes de cena para sceneRef):\n${args.filmingGuide.slice(0, 2000)}\n` : ""}
-EDITING SPEC ACTUAL${args.currentJson ? " (JSON)" : " (texto legacy — converte para o formato estruturado preservando o conteúdo)"}:
-${args.currentJson ? JSON.stringify(args.currentJson, null, 2) : (args.currentText ?? "(vazio)")}
-
-INSTRUÇÕES DO UTILIZADOR:
-${args.instructions}
-
-Aplica APENAS as modificações pedidas e emite o spec completo actualizado via tool emit_editing_spec. Sem efeitos sonoros; música só como sugestão. NÃO introduzas novos blocos de texto/legendas/títulos — esses são feitos na edição; foca-te em animações visuais (diagramas, gráficos, bullets animados, fundos, mockups).`;
-
-  const message = await callWithRetry(() =>
-    client.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      tools: [EDITING_SPEC_TOOL],
-      tool_choice: { type: "tool", name: "emit_editing_spec" },
-      messages: [{ role: "user", content: prompt }],
-    })
-  );
-
-  const toolBlock = message.content.find((b) => b.type === "tool_use");
-  if (!toolBlock || toolBlock.type !== "tool_use") {
-    throw new Error("Claude não emitiu o editing spec estruturado");
-  }
-  return normalizeEditingSpec(toolBlock.input);
-}
 
 export async function generateSynthesis(
   categoryGroups: Array<{

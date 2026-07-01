@@ -216,21 +216,36 @@ const BRAND_FILE = path.join(DATA_DIR, "brand.json");
 
 const DEFAULT_BRAND: BrandProfile = {
   name: "DOORS",
-  shortDescription:
-    "A DOORS é uma plataforma digital portuguesa end-to-end para arquitetura, remodelação, construção nova, design de interiores e smart home, com foco em confiança, transparência, coordenação e pagamentos protegidos.",
-  mission:
-    "Tornar os projetos de casa em Portugal mais simples, transparentes e confiáveis, ligando clientes a profissionais de confiança através de uma experiência digital end-to-end que reduz risco, fricção e desperdício de tempo.",
-  positioning:
-    "A DOORS não é apenas um marketplace de leads. É uma camada de confiança e execução para projetos de casa, ligando clientes a profissionais certificados, com workflow integrado, propostas cegas, matching curado, contratos por fases, pagamentos protegidos e reputação verificável.",
-  targetAudience:
+  identity:
+    "A DOORS é uma plataforma digital portuguesa end-to-end para arquitetura, remodelação, construção nova, design de interiores e smart home, com foco em confiança, transparência, coordenação e pagamentos protegidos.\n\nMissão: tornar os projetos de casa em Portugal mais simples, transparentes e confiáveis, ligando clientes a profissionais de confiança através de uma experiência digital end-to-end que reduz risco, fricção e desperdício de tempo.\n\nPosicionamento: a DOORS não é apenas um marketplace de leads. É uma camada de confiança e execução para projetos de casa, com workflow integrado, propostas cegas, matching curado, contratos por fases, pagamentos protegidos e reputação verificável.\n\nDiferenciais: propostas cegas (sem guerra de preços), matching curado top-3, pagamentos protegidos por fases, workflow ponta-a-ponta desde briefing até avaliação final, profissionais verificados, ferramentas de gestão para profissionais, reputação baseada em projetos reais.",
+  audience:
     "Particulares mid-market, investidores imobiliários e estrangeiros/não residentes em Portugal que precisam de renovação ou construção nova. Do lado da oferta: arquitetos, empreiteiros e designers de interiores.",
-  differentials:
-    "Propostas cegas (sem guerra de preços), matching curado top-3, pagamentos protegidos por fases, workflow ponta-a-ponta desde briefing até avaliação final, profissionais verificados, ferramentas de gestão para profissionais, reputação baseada em projetos reais.",
-  toneOfVoice:
-    "Sério, confiável e próximo. Português europeu. Sem jargão técnico excessivo. Foca em confiança, transparência e resultado. Evitar linguagem de startup inflacionada.",
-  extraContext:
-    "Produto em fase de lançamento controlado. Cerca de 75% desenvolvido. 5 empresas beta validadas. 1 piloto concluído. Stack: Next.js, Supabase, Stripe Connect. Mercado total endereçável: ~3,2 mil milhões de euros em Portugal.",
+  strategy:
+    "Tom de voz: sério, confiável e próximo. Português europeu. Sem jargão técnico excessivo. Foca em confiança, transparência e resultado. Evitar linguagem de startup inflacionada.\n\nContexto: produto em fase de lançamento controlado. Cerca de 75% desenvolvido. 5 empresas beta validadas. 1 piloto concluído. Stack: Next.js, Supabase, Stripe Connect. Mercado total endereçável: ~3,2 mil milhões de euros em Portugal.",
 };
+
+/** Migra o brand.json do schema antigo (8 campos + framework.md) para o novo (4 campos). */
+function migrateBrandProfile(raw: Record<string, unknown>): BrandProfile {
+  const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const identity = [
+    s(raw.shortDescription),
+    s(raw.mission) && `Missão: ${s(raw.mission)}`,
+    s(raw.positioning) && `Posicionamento: ${s(raw.positioning)}`,
+    s(raw.differentials) && `Diferenciais: ${s(raw.differentials)}`,
+  ].filter(Boolean).join("\n\n");
+
+  let framework = "";
+  const frameworkFile = path.join(DATA_DIR, "strategy", "framework.md");
+  if (existsSync(frameworkFile)) framework = readFileSync(frameworkFile, "utf-8").trim();
+
+  const strategy = [
+    s(raw.toneOfVoice) && `Tom de voz: ${s(raw.toneOfVoice)}`,
+    s(raw.extraContext) && `Contexto: ${s(raw.extraContext)}`,
+    framework && `Framework estratégico:\n${framework}`,
+  ].filter(Boolean).join("\n\n");
+
+  return { name: s(raw.name), identity, audience: s(raw.targetAudience), strategy };
+}
 
 export function readBrandProfile(): BrandProfile {
   ensureDataDir();
@@ -238,7 +253,14 @@ export function readBrandProfile(): BrandProfile {
     writeFileSync(BRAND_FILE, JSON.stringify(DEFAULT_BRAND, null, 2), "utf-8");
     return DEFAULT_BRAND;
   }
-  return JSON.parse(readFileSync(BRAND_FILE, "utf-8")) as BrandProfile;
+  const raw = JSON.parse(readFileSync(BRAND_FILE, "utf-8")) as Record<string, unknown>;
+  // Schema antigo detetado → migrar e regravar (preserva o conteúdo existente).
+  if ("shortDescription" in raw || "toneOfVoice" in raw) {
+    const migrated = migrateBrandProfile(raw);
+    writeFileSync(BRAND_FILE, JSON.stringify(migrated, null, 2), "utf-8");
+    return migrated;
+  }
+  return raw as unknown as BrandProfile;
 }
 
 export function writeBrandProfile(brand: BrandProfile) {

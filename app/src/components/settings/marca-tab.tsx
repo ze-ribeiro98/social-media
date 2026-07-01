@@ -11,13 +11,9 @@ import type { BrandProfile } from "@/lib/types";
 
 const EMPTY: BrandProfile = {
   name: "",
-  shortDescription: "",
-  mission: "",
-  positioning: "",
-  targetAudience: "",
-  differentials: "",
-  toneOfVoice: "",
-  extraContext: "",
+  identity: "",
+  audience: "",
+  strategy: "",
 };
 
 export function MarcaTab() {
@@ -29,7 +25,7 @@ export function MarcaTab() {
   useEffect(() => {
     fetch("/api/brand")
       .then((r) => r.json())
-      .then((data: BrandProfile) => { setForm(data); setLoading(false); })
+      .then((data: BrandProfile) => { setForm({ ...EMPTY, ...data }); setLoading(false); })
       .catch(() => setLoading(false));
   }, []);
 
@@ -62,7 +58,7 @@ export function MarcaTab() {
     <div className="max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground max-w-lg">
-          Contexto da tua marca — usado em conceitos novos (Recolher) e na Síntese.
+          Contexto da tua marca — usado em conceitos novos (Recolher), nos Production Briefs e na Síntese.
         </p>
         <Button onClick={handleSave} disabled={saving} className="gap-2">
           {saved ? (
@@ -75,93 +71,51 @@ export function MarcaTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Identidade</CardTitle>
+          <CardTitle className="text-sm">Marca</CardTitle>
           <CardDescription className="text-xs">
-            O essencial da marca — aparece em todos os prompts de geração de conceitos
+            Quatro campos que alimentam todos os prompts de geração. Escreve à vontade — quanto mais rico, melhores os outputs.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-5">
           <div className="space-y-1.5">
             <Label className="text-xs">Nome da marca</Label>
             <Input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Ex: DOORS" />
           </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">Descrição curta</Label>
-            <Textarea
-              value={form.shortDescription}
-              onChange={(e) => set("shortDescription", e.target.value)}
-              placeholder="1-2 frases que descrevem o que é a marca"
-              rows={3}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">Missão</Label>
-            <Textarea
-              value={form.mission}
-              onChange={(e) => set("mission", e.target.value)}
-              placeholder="O propósito da empresa"
-              rows={2}
-            />
-          </div>
-        </CardContent>
-      </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-sm">Posicionamento e Audiência</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
           <div className="space-y-1.5">
-            <Label className="text-xs">Posicionamento</Label>
+            <Label className="text-xs">Identidade, Posicionamento &amp; Diferenciais</Label>
+            <p className="text-xs text-muted-foreground/70">
+              O que é a marca, a missão, como te posicionas e o que te torna único.
+            </p>
             <Textarea
-              value={form.positioning}
-              onChange={(e) => set("positioning", e.target.value)}
-              placeholder="Como te diferencias da concorrência"
-              rows={3}
+              value={form.identity}
+              onChange={(e) => set("identity", e.target.value)}
+              placeholder="Descrição, missão, posicionamento e diferenciais principais..."
+              rows={8}
             />
           </div>
+
           <div className="space-y-1.5">
             <Label className="text-xs">Público-alvo</Label>
             <Textarea
-              value={form.targetAudience}
-              onChange={(e) => set("targetAudience", e.target.value)}
-              placeholder="Quem são os teus clientes ideais"
-              rows={2}
+              value={form.audience}
+              onChange={(e) => set("audience", e.target.value)}
+              placeholder="Quem são os teus clientes ideais (procura e oferta)..."
+              rows={4}
             />
           </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">Diferenciais principais</Label>
-            <Textarea
-              value={form.differentials}
-              onChange={(e) => set("differentials", e.target.value)}
-              placeholder="O que te torna único — lista os 3-5 diferenciais mais importantes"
-              rows={3}
-            />
-          </div>
-        </CardContent>
-      </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-sm">Tom de Voz e Contexto Adicional</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
           <div className="space-y-1.5">
-            <Label className="text-xs">Tom de voz</Label>
+            <Label className="text-xs">Tom de Voz, Estratégia &amp; Contexto</Label>
+            <p className="text-xs text-muted-foreground/70">
+              Como comunicas, o framework estratégico (modos de conteúdo, escada de CTA, dores) e qualquer contexto extra relevante.
+            </p>
             <Textarea
-              value={form.toneOfVoice}
-              onChange={(e) => set("toneOfVoice", e.target.value)}
-              placeholder="Como comunicas — ex: sério mas próximo, em português, sem jargão..."
-              rows={2}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">Contexto adicional</Label>
-            <Textarea
-              value={form.extraContext}
-              onChange={(e) => set("extraContext", e.target.value)}
-              placeholder="Qualquer informação extra relevante para os outputs — estado do produto, mercado, contexto estratégico..."
-              rows={5}
+              value={form.strategy}
+              onChange={(e) => set("strategy", e.target.value)}
+              placeholder="Tom de voz + framework estratégico (DOORS) + estado do produto/mercado..."
+              rows={12}
+              className="font-mono text-xs leading-relaxed"
             />
           </div>
         </CardContent>

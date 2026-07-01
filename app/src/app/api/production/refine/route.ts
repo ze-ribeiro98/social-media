@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { readBriefDocument, writeBriefDocument } from "@/lib/briefs";
-import { refineEditingSpecJson } from "@/lib/claude";
-import { renderEditingSpecMarkdown } from "@/lib/editing-spec";
-import { buildEditingTemplateCatalogContext } from "@/lib/template-catalog";
-import { readBrandIdentity } from "@/lib/brand-identity";
 
 export const maxDuration = 300;
 
@@ -19,7 +15,7 @@ interpreta como "reproduz fielmente o conteúdo existente, corrigindo formataç�
 NÃO como licença para inventar novas histórias, novos exemplos ou novos ângulos.
 Quando estiveres em dúvida se algo foi pedido: preserva o original.`;
 
-type Section = "finalScript" | "filming" | "editing";
+type Section = "finalScript" | "filming";
 
 async function refineText(args: {
   label: string;
@@ -59,7 +55,7 @@ ${ANTI_SLOP_BRIEF}`,
 
 /**
  * POST /api/production/refine — refinamento por secção com histórico de versões.
- * Body: { briefId, section: "finalScript"|"filming"|"editing", instructions }
+ * Body: { briefId, section: "finalScript"|"filming", instructions }
  * Briefs legacy são materializados em data/briefs/<id>.json no primeiro refinamento.
  */
 export async function POST(request: Request) {
@@ -71,7 +67,7 @@ export async function POST(request: Request) {
     };
 
     if (!body.briefId) return NextResponse.json({ error: "briefId em falta" }, { status: 400 });
-    if (!body.section || !["finalScript", "filming", "editing"].includes(body.section)) {
+    if (!body.section || !["finalScript", "filming"].includes(body.section)) {
       return NextResponse.json({ error: "section inválida" }, { status: 400 });
     }
     if (!body.instructions?.trim()) {
@@ -97,58 +93,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ finalScript: doc.finalScript });
     }
 
-    if (body.section === "filming") {
-      const current = doc.filmingGuide?.current || doc.legacy?.filmingGuide || "";
-      if (!current) return NextResponse.json({ error: "Sem guia de filmagem para refinar" }, { status: 400 });
-      const refined = await refineText({
-        label: "o Guia de Filmagem (Secção A)",
-        current,
-        instructions: body.instructions,
-        scriptTitle: doc.scriptTitle,
-        extraContext: doc.finalScript?.text
-          ? `SCRIPT FINAL (referência de timestamps e falas):\n${doc.finalScript.text}`
-          : undefined,
-      });
-      const history = doc.filmingGuide?.history ?? [];
-      doc.filmingGuide = {
-        current: refined,
-        history: [
-          ...history,
-          { version: history.length + 1, timestamp, userPrompt: body.instructions, content: refined },
-        ],
-      };
-      writeBriefDocument(doc);
-      return NextResponse.json({ filmingGuide: doc.filmingGuide.current, version: doc.filmingGuide.history.length });
-    }
-
-    // section === "editing"
-    const currentJson = doc.editingSpec?.currentJson;
-    const currentText = doc.legacy?.editingSpec;
-    if (!currentJson && !currentText) {
-      return NextResponse.json({ error: "Sem editing spec para refinar" }, { status: 400 });
-    }
-    const json = await refineEditingSpecJson({
-      currentJson,
-      currentText: currentJson ? undefined : currentText,
+    // section === "filming"
+    const current = doc.filmingGuide?.current || doc.legacy?.filmingGuide || "";
+    if (!current) return NextResponse.json({ error: "Sem guia de filmagem para refinar" }, { status: 400 });
+    const refined = await refineText({
+      label: "o Guia de Filmagem (Secção A)",
+      current,
       instructions: body.instructions,
       scriptTitle: doc.scriptTitle,
-      finalScript: doc.finalScript?.text,
-      filmingGuide: doc.filmingGuide?.current || doc.legacy?.filmingGuide,
-      templateCatalog: buildEditingTemplateCatalogContext(),
-      brandIdentity: readBrandIdentity(),
+      extraContext: doc.finalScript?.text
+        ? `SCRIPT FINAL (referência de timestamps e falas):\n${doc.finalScript.text}`
+        : undefined,
     });
-    const markdown = renderEditingSpecMarkdown(json);
-    const history = doc.editingSpec?.history ?? [];
-    doc.editingSpec = {
-      currentJson: json,
-      currentMarkdown: markdown,
+    const history = doc.filmingGuide?.history ?? [];
+    doc.filmingGuide = {
+      current: refined,
       history: [
         ...history,
-        { version: history.length + 1, timestamp, userPrompt: body.instructions, content: { json, markdown } },
+        { version: history.length + 1, timestamp, userPrompt: body.instructions, content: refined },
       ],
     };
     writeBriefDocument(doc);
-    return NextResponse.json({ editingSpec: { json, markdown }, version: doc.editingSpec.history.length });
+    return NextResponse.json({ filmingGuide: doc.filmingGuide.current, version: doc.filmingGuide.history.length });
   } catch (err) {
     console.error("[/api/production/refine] Error:", err);
     const msg = err instanceof Error ? err.message : String(err);

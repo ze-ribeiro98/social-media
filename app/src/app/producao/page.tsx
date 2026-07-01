@@ -14,7 +14,6 @@ import {
   ArrowRight,
   ExternalLink,
   Map,
-  Video,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,6 @@ import {
 import { InspirationSection } from "@/components/inspiration-section";
 import { ScriptSection } from "@/components/producao/script-section";
 import { FilmingSection } from "@/components/producao/filming-section";
-import { EditingSection } from "@/components/producao/editing-section";
 import type { Category, BriefDocument } from "@/lib/types";
 
 type CategoryWithCount = Category & { creatorsCount: number };
@@ -125,32 +123,24 @@ function BriefListRow({
   doc,
   onSelect,
   onDelete,
-  onToggleReady,
 }: {
   doc: BriefDocument;
   onSelect: () => void;
   onDelete: () => void;
-  onToggleReady: () => void;
 }) {
   const cats: string[] = (() => { try { return JSON.parse(doc.categoriesUsed) as string[]; } catch { return [doc.categoriesUsed]; } })();
   const hasScriptVersions = !!doc.scriptVersions;
   const hasFinalScript = !!doc.finalScript?.text;
   const hasFilming = !!doc.filmingGuide?.current;
-  const hasEditing = !!doc.editingSpec?.currentJson;
   const isLegacy = !!doc.legacy;
 
   return (
-    <Card className={`group cursor-pointer hover:border-white/20 transition-colors ${doc.readyForVideo ? "ring-1 ring-purple-500/30" : ""}`}>
+    <Card className="group cursor-pointer hover:border-white/20 transition-colors">
       <CardHeader className="pb-2">
         <div className="flex items-start justify-between gap-2">
           <button type="button" onClick={onSelect} className="flex-1 min-w-0 text-left">
             <div className="flex items-center gap-2">
               <p className="text-sm font-medium truncate">{doc.scriptTitle}</p>
-              {doc.readyForVideo && (
-                <Badge className="text-xs bg-purple-500/20 text-purple-300 border-purple-500/30 shrink-0">
-                  Pronto para Vídeo
-                </Badge>
-              )}
               {isLegacy && (
                 <Badge variant="outline" className="text-xs text-zinc-400 border-zinc-600/40 shrink-0">legado</Badge>
               )}
@@ -170,7 +160,6 @@ function BriefListRow({
                   { label: "3 versões", done: hasScriptVersions },
                   { label: "Script Final", done: hasFinalScript },
                   { label: "Secção A", done: hasFilming },
-                  { label: "Secção B", done: hasEditing },
                 ].map(({ label, done }) => (
                   <span key={label} className={`flex items-center gap-1 text-xs px-1.5 py-0.5 rounded border ${done ? "border-green-500/30 bg-green-500/5 text-green-400/70" : "border-white/10 text-white/20"}`}>
                     {done ? <CheckCircle2 className="h-2.5 w-2.5" /> : <Circle className="h-2.5 w-2.5" />}
@@ -181,16 +170,6 @@ function BriefListRow({
             )}
           </button>
           <div className="flex items-center gap-1 shrink-0">
-            <Button
-              size="sm"
-              variant={doc.readyForVideo ? "default" : "outline"}
-              className={`h-7 px-2 text-xs gap-1 transition-all ${doc.readyForVideo ? "bg-purple-600 hover:bg-purple-500 text-white" : "opacity-0 group-hover:opacity-100"}`}
-              onClick={(e) => { e.stopPropagation(); onToggleReady(); }}
-              title={doc.readyForVideo ? "Remover marcação" : "Marcar como Pronto para Vídeo"}
-            >
-              <Video className="h-3 w-3" />
-              {doc.readyForVideo ? "Pronto" : "→ Clips"}
-            </Button>
             <Button
               size="sm" variant="ghost"
               className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-400 transition-opacity"
@@ -243,36 +222,15 @@ function ActiveBriefView({
       {/* Secção 0 */}
       <ScriptSection doc={doc} onDocChange={onDocChange} />
 
-      {/* Secções A + B */}
+      {/* Secção A */}
       <div className={`space-y-4 transition-opacity ${hasFinalScript ? "opacity-100" : "opacity-60"}`}>
         {!hasFinalScript && (
           <p className="text-xs text-center text-muted-foreground/50 py-1">
-            As secções A e B ficam disponíveis após guardar o Script Final acima.
-            Depois podes gerá-las em paralelo.
+            A secção A fica disponível após guardar o Script Final acima.
           </p>
         )}
         <FilmingSection doc={doc} onDocChange={onDocChange} />
-        <EditingSection doc={doc} onDocChange={onDocChange} />
       </div>
-
-      {/* Workflow links — informative, both always accessible */}
-      {hasFinalScript && (
-        <div className="glass rounded-2xl px-4 py-3 space-y-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Próximo passo</p>
-          <div className="flex flex-wrap gap-2">
-            <a href={`/video/${doc.id}`}>
-              <Button size="sm" variant="outline" className="gap-1.5 text-xs">
-                <span>🎬</span> Criar Clips (Remotion)
-              </Button>
-            </a>
-            <a href={`/edicao/${doc.id}`}>
-              <Button size="sm" variant="outline" className="gap-1.5 text-xs">
-                <span>✂️</span> Edição Completa
-              </Button>
-            </a>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -348,19 +306,6 @@ export default function ProducaoPage() {
     if (activeBriefId === id) { setActiveBriefId(null); setActiveDoc(null); }
   }
 
-  async function handleToggleReady(id: string) {
-    const res = await fetch("/api/production", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    const data = await res.json();
-    if (res.ok) {
-      setBriefs((prev) => prev.map((b) => b.id === id ? { ...b, readyForVideo: data.readyForVideo } : b));
-      if (activeDoc?.id === id) setActiveDoc((d) => d ? { ...d, readyForVideo: data.readyForVideo } : d);
-    }
-  }
-
   async function handleGenerate() {
     if (generationMode === "do-zero") {
       if (!briefHint.trim()) { setGenError("Escreve uma indicação para o vídeo."); return; }
@@ -432,7 +377,7 @@ export default function ProducaoPage() {
         <div>
           <h1 className="text-lg font-semibold">Produção</h1>
           <p className="text-xs text-muted-foreground">
-            Gera 3 versões de script → combina o Script Final → Guia de Filmagem + Editing Spec
+            Gera 3 versões de script → combina o Script Final → Guia de Filmagem
           </p>
         </div>
       </div>
@@ -705,7 +650,6 @@ export default function ProducaoPage() {
                   doc={brief}
                   onSelect={() => handleSelectBrief(brief.id)}
                   onDelete={() => handleDelete(brief.id)}
-                  onToggleReady={() => handleToggleReady(brief.id)}
                 />
               ))}
             </div>

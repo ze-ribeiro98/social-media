@@ -1,4 +1,3 @@
-import remotionPlugin from "@remotion/eslint-plugin";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
@@ -13,12 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "remotion-bundle/**",
   ]),
-  {
-    files: ["remotion/**/*.{ts,tsx}"],
-    ...remotionPlugin.flatPlugin,
-  },
 ]);
 
 export default eslintConfig;
